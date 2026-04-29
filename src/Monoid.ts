@@ -172,7 +172,7 @@ export const tuple = <A extends ReadonlyArray<unknown>>(
 ): Monoid<Readonly<A>> =>
   ({
     concat: Se.tuple(...(monoids as any)).concat,
-    empty: monoids.map((m) => m.empty)
+    empty: monoids.map((m) => { throw new Error("STUB"); })
   } as any)
 
 // -------------------------------------------------------------------------------------
@@ -311,7 +311,7 @@ export const getFunctionMonoid: <M>(M: Monoid<M>) => <A = never>() => Monoid<(a:
  * @since 2.0.0
  * @deprecated
  */
-export const getEndomorphismMonoid = <A = never>(): Monoid<Endomorphism<A>> => reverse(getEM())
+export const getEndomorphismMonoid = <A = never>(): Monoid<Endomorphism<A>> => { throw new Error("STUB"); }
 
 /**
  * Use [`Monoid`](./string.ts.html#monoid) instead.

@@ -36,7 +36,7 @@ export interface Eq<A> {
  * @since 2.0.0
  */
 export const fromEquals = <A>(equals: Eq<A>['equals']): Eq<A> => ({
-  equals: (x, y) => x === y || equals(x, y)
+  equals: (x, y) => { throw new Error("STUB"); }
 })
 
 // -------------------------------------------------------------------------------------
@@ -48,12 +48,7 @@ export const fromEquals = <A>(equals: Eq<A>['equals']): Eq<A> => ({
  */
 export const struct = <A>(eqs: { [K in keyof A]: Eq<A[K]> }): Eq<{ readonly [K in keyof A]: A[K] }> =>
   fromEquals((first, second) => {
-    for (const key in eqs) {
-      if (!eqs[key].equals(first[key], second[key])) {
-        return false
-      }
-    }
-    return true
+      throw new Error("STUB");
   })
 
 /**
@@ -74,10 +69,10 @@ export const struct = <A>(eqs: { [K in keyof A]: Eq<A[K]> }): Eq<{ readonly [K i
  * @since 2.10.0
  */
 export const tuple = <A extends ReadonlyArray<unknown>>(...eqs: { [K in keyof A]: Eq<A[K]> }): Eq<Readonly<A>> =>
-  fromEquals((first, second) => eqs.every((E, i) => E.equals(first[i], second[i])))
+  fromEquals((first, second) => { throw new Error("STUB"); })
 
 /* istanbul ignore next */
-const contramap_: <A, B>(fa: Eq<A>, f: (b: B) => A) => Eq<B> = (fa, f) => pipe(fa, contramap(f))
+const contramap_: <A, B>(fa: Eq<A>, f: (b: B) => A) => Eq<B> = (fa, f) => { throw new Error("STUB"); }
 
 /**
  * A typical use case for `contramap` would be like, given some `User` type, to construct an `Eq<User>`.
@@ -129,7 +124,7 @@ const contramap_: <A, B>(fa: Eq<A>, f: (b: B) => A) => Eq<B> = (fa, f) => pipe(f
  * @since 2.0.0
  */
 export const contramap: <A, B>(f: (b: B) => A) => (fa: Eq<A>) => Eq<B> = (f) => (fa) =>
-  fromEquals((x, y) => fa.equals(f(x), f(y)))
+  { throw new Error("STUB"); }
 
 /**
  * @category type lambdas
@@ -154,11 +149,11 @@ declare module './HKT' {
  * @since 2.5.0
  */
 export const eqStrict: Eq<unknown> = {
-  equals: (a, b) => a === b
+  equals: (a, b) => { throw new Error("STUB"); }
 }
 
 const empty: Eq<unknown> = {
-  equals: () => true
+  equals: () => { throw new Error("STUB"); }
 }
 
 /**
@@ -166,7 +161,7 @@ const empty: Eq<unknown> = {
  * @since 2.10.0
  */
 export const getSemigroup = <A>(): Semigroup<Eq<A>> => ({
-  concat: (x, y) => fromEquals((a, b) => x.equals(a, b) && y.equals(a, b))
+  concat: (x, y) => { throw new Error("STUB"); }
 })
 
 /**
@@ -266,5 +261,5 @@ export const eqNumber: Eq<number> = eqStrict
  * @deprecated
  */
 export const eqDate: Eq<Date> = {
-  equals: (first, second) => first.valueOf() === second.valueOf()
+  equals: (first, second) => { throw new Error("STUB"); }
 }

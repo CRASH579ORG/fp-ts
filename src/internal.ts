@@ -145,21 +145,13 @@ export interface FromReader<F extends TypeLambda> extends TypeClass<F> {
 export const liftNullable =
   <F extends TypeLambda>(F: FromEither<F>) =>
   <A extends ReadonlyArray<unknown>, B, E>(f: (...a: A) => B | null | undefined, onNullable: (...a: A) => E) =>
-  <R, O>(...a: A): Kind<F, R, O, E, NonNullable<B>> => {
-    const o = f(...a)
-    return F.fromEither<R, O, E, NonNullable<B>>(
-      o == null ? left(onNullable(...a)) : right<NonNullable<B>, E>(o as any)
-    )
-  }
+  { throw new Error("STUB"); }
 
 /** @internal */
 export const liftOption =
   <F extends TypeLambda>(F: FromEither<F>) =>
   <A extends ReadonlyArray<unknown>, B, E>(f: (...a: A) => Option<B>, onNone: (...a: A) => E) =>
-  <R, O>(...a: A): Kind<F, R, O, E, B> => {
-    const o = f(...a)
-    return F.fromEither(isNone(o) ? left(onNone(...a)) : right(o.value))
-  }
+  { throw new Error("STUB"); }
 
 /** @internal */
 export interface FlatMap<F extends TypeLambda> extends TypeClass<F> {
@@ -200,7 +192,7 @@ export const flatMapNullable = <F extends TypeLambda>(
       f: (a: A) => B | null | undefined,
       onNullable: (a: A) => E2
     ): Kind<F, R, O, E1 | E2, NonNullable<B>> =>
-      M.flatMap<R, O, E1, A, R, O, E2, NonNullable<B>>(self, liftNullable(F)(f, onNullable))
+      { throw new Error("STUB"); }
   )
 }
 
@@ -226,7 +218,7 @@ export const flatMapOption = <F extends TypeLambda>(
       self: Kind<F, R, O, E1, A>,
       f: (a: A) => Option<B>,
       onNone: (a: A) => E2
-    ): Kind<F, R, O, E1 | E2, B> => M.flatMap<R, O, E1, A, R, O, E2, B>(self, liftOption(F)(f, onNone))
+    ): Kind<F, R, O, E1 | E2, B> => { throw new Error("STUB"); }
   )
 }
 
@@ -241,7 +233,7 @@ export const flatMapEither = <F extends TypeLambda>(
   return /*#__PURE__*/ dual(
     2,
     <R, O, E1, A, E2, B>(self: Kind<F, R, O, E1, A>, f: (a: A) => Either<E2, B>): Kind<F, R, O, E1 | E2, B> =>
-      M.flatMap(self, (a) => F.fromEither(f(a)))
+      { throw new Error("STUB"); }
   )
 }
 
@@ -256,7 +248,7 @@ export const flatMapIO = <F extends TypeLambda>(
   return /*#__PURE__*/ dual(
     2,
     <R, O, E, A, B>(self: Kind<F, R, O, E, A>, f: (a: A) => IO<B>): Kind<F, R, O, E, B> =>
-      M.flatMap(self, (a) => F.fromIO(f(a)))
+      { throw new Error("STUB"); }
   )
 }
 
@@ -271,7 +263,7 @@ export const flatMapTask = <F extends TypeLambda>(
   return /*#__PURE__*/ dual(
     2,
     <R, O, E, A, B>(self: Kind<F, R, O, E, A>, f: (a: A) => Task<B>): Kind<F, R, O, E, B> =>
-      M.flatMap(self, (a) => F.fromTask(f(a)))
+      { throw new Error("STUB"); }
   )
 }
 
@@ -286,6 +278,6 @@ export const flatMapReader = <F extends TypeLambda>(
   return /*#__PURE__*/ dual(
     2,
     <R1, O, E, A, R2, B>(self: Kind<F, R1, O, E, A>, f: (a: A) => Reader<R2, B>): Kind<F, R1 & R2, O, E, B> =>
-      M.flatMap(self, (a) => F.fromReader(f(a)))
+      { throw new Error("STUB"); }
   )
 }

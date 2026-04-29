@@ -17,14 +17,7 @@ import { Semiring } from './Semiring'
  */
 export const getBooleanAlgebra =
   <B>(B: BooleanAlgebra<B>) =>
-  <A = never>(): BooleanAlgebra<(a: A) => B> => ({
-    meet: (x, y) => (a) => B.meet(x(a), y(a)),
-    join: (x, y) => (a) => B.join(x(a), y(a)),
-    zero: () => B.zero,
-    one: () => B.one,
-    implies: (x, y) => (a) => B.implies(x(a), y(a)),
-    not: (x) => (a) => B.not(x(a))
-  })
+  { throw new Error("STUB"); }
 
 /**
  * Unary functions form a semigroup as long as you can provide a semigroup for the codomain.
@@ -51,9 +44,7 @@ export const getBooleanAlgebra =
  */
 export const getSemigroup =
   <S>(S: Semigroup<S>) =>
-  <A = never>(): Semigroup<(a: A) => S> => ({
-    concat: (f, g) => (a) => S.concat(f(a), g(a))
-  })
+  <A = never>(): Semigroup<(a: A) => S> => { throw new Error("STUB"); }
 
 /**
  * Unary functions form a monoid as long as you can provide a monoid for the codomain.
@@ -81,10 +72,7 @@ export const getSemigroup =
  */
 export const getMonoid = <M>(M: Monoid<M>): (<A = never>() => Monoid<(a: A) => M>) => {
   const getSemigroupM = getSemigroup(M)
-  return <A>() => ({
-    concat: getSemigroupM<A>().concat,
-    empty: () => M.empty
-  })
+  return <A>() => { throw new Error("STUB"); }
 }
 
 /**
@@ -92,10 +80,10 @@ export const getMonoid = <M>(M: Monoid<M>): (<A = never>() => Monoid<(a: A) => M
  * @since 2.10.0
  */
 export const getSemiring = <A, B>(S: Semiring<B>): Semiring<(a: A) => B> => ({
-  add: (f, g) => (x) => S.add(f(x), g(x)),
-  zero: () => S.zero,
-  mul: (f, g) => (x) => S.mul(f(x), g(x)),
-  one: () => S.one
+  add: (f, g) => { throw new Error("STUB"); },
+  zero: () => { throw new Error("STUB"); },
+  mul: (f, g) => { throw new Error("STUB"); },
+  one: () => { throw new Error("STUB"); }
 })
 
 /**
@@ -103,14 +91,7 @@ export const getSemiring = <A, B>(S: Semiring<B>): Semiring<(a: A) => B> => ({
  * @since 2.10.0
  */
 export const getRing = <A, B>(R: Ring<B>): Ring<(a: A) => B> => {
-  const S = getSemiring<A, B>(R)
-  return {
-    add: S.add,
-    mul: S.mul,
-    one: S.one,
-    zero: S.zero,
-    sub: (f, g) => (x) => R.sub(f(x), g(x))
-  }
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -123,7 +104,7 @@ export const getRing = <A, B>(R: Ring<B>): Ring<(a: A) => B> => {
 export const apply =
   <A>(a: A) =>
   <B>(f: (a: A) => B): B =>
-    f(a)
+    { throw new Error("STUB"); }
 
 /**
  * @example
@@ -153,7 +134,7 @@ export const unsafeCoerce: <A, B>(a: A) => B = identity as any
  * @since 2.0.0
  */
 export function constant<A>(a: A): LazyArg<A> {
-  return () => a
+  return () => { throw new Error("STUB"); }
 }
 
 /**
@@ -208,11 +189,7 @@ export function flip<A, B, C>(f: (a: A) => (b: B) => C): (b: B) => (a: A) => C
 export function flip<A, B, C>(f: (a: A, b: B) => C): (b: B, a: A) => C
 export function flip(f: Function): Function {
   return (...args: Array<any>) => {
-    if (args.length > 1) {
-      return f(args[1], args[0])
-    }
-
-    return (a: any) => f(a)(args[0])
+      throw new Error("STUB");
   }
 }
 
@@ -307,35 +284,35 @@ export function flow(
       return ab
     case 2:
       return function (this: unknown) {
-        return bc!(ab.apply(this, arguments))
+          throw new Error("STUB");
       }
     case 3:
       return function (this: unknown) {
-        return cd!(bc!(ab.apply(this, arguments)))
+          throw new Error("STUB");
       }
     case 4:
       return function (this: unknown) {
-        return de!(cd!(bc!(ab.apply(this, arguments))))
+          throw new Error("STUB");
       }
     case 5:
       return function (this: unknown) {
-        return ef!(de!(cd!(bc!(ab.apply(this, arguments)))))
+          throw new Error("STUB");
       }
     case 6:
       return function (this: unknown) {
-        return fg!(ef!(de!(cd!(bc!(ab.apply(this, arguments))))))
+          throw new Error("STUB");
       }
     case 7:
       return function (this: unknown) {
-        return gh!(fg!(ef!(de!(cd!(bc!(ab.apply(this, arguments)))))))
+          throw new Error("STUB");
       }
     case 8:
       return function (this: unknown) {
-        return hi!(gh!(fg!(ef!(de!(cd!(bc!(ab.apply(this, arguments))))))))
+          throw new Error("STUB");
       }
     case 9:
       return function (this: unknown) {
-        return ij!(hi!(gh!(fg!(ef!(de!(cd!(bc!(ab.apply(this, arguments)))))))))
+          throw new Error("STUB");
       }
   }
   return
@@ -352,21 +329,21 @@ export function tuple<T extends ReadonlyArray<any>>(...t: T): T {
  * @since 2.0.0
  */
 export function increment(n: number): number {
-  return n + 1
+    throw new Error("STUB");
 }
 
 /**
  * @since 2.0.0
  */
 export function decrement(n: number): number {
-  return n - 1
+    throw new Error("STUB");
 }
 
 /**
  * @since 2.0.0
  */
 export function absurd<A>(_: never): A {
-  throw new Error('Called `absurd` function which should be uncallable')
+    throw new Error("STUB");
 }
 
 /**
@@ -382,7 +359,7 @@ export function absurd<A>(_: never): A {
  * @since 2.4.0
  */
 export function tupled<A extends ReadonlyArray<unknown>, B>(f: (...a: A) => B): (a: A) => B {
-  return (a) => f(...a)
+  return (a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -391,7 +368,7 @@ export function tupled<A extends ReadonlyArray<unknown>, B>(f: (...a: A) => B): 
  * @since 2.4.0
  */
 export function untupled<A extends ReadonlyArray<unknown>, B>(f: (a: A) => B): (...a: A) => B {
-  return (...a) => f(a)
+  return (...a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -698,7 +675,7 @@ export const hole: <T>() => T = absurd as any
 /**
  * @since 2.11.0
  */
-export const SK = <A, B>(_: A, b: B): B => b
+export const SK = <A, B>(_: A, b: B): B => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // deprecated
@@ -734,7 +711,7 @@ export interface Predicate<A> {
  * @deprecated
  */
 export function not<A>(predicate: Predicate<A>): Predicate<A> {
-  return (a) => !predicate(a)
+  return (a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -755,10 +732,7 @@ export interface Endomorphism<A> {
  * @since 2.10.0
  * @deprecated
  */
-export const getEndomorphismMonoid = <A = never>(): Monoid<Endomorphism<A>> => ({
-  concat: (first, second) => flow(first, second),
-  empty: identity
-})
+export const getEndomorphismMonoid = <A = never>(): Monoid<Endomorphism<A>> => { throw new Error("STUB"); }
 
 /**
  * A lazy argument.
@@ -780,13 +754,9 @@ export const dual: {
     body: DataFirst
   ): DataLast & DataFirst
 } = (arity: any, body: any) => {
-  const isDataFirst: (args: IArguments) => boolean = typeof arity === 'number' ? (args) => args.length >= arity : arity
+  const isDataFirst: (args: IArguments) => boolean = typeof arity === 'number' ? (args) => { throw new Error("STUB"); } : arity
   return function (this: any) {
-    const args = Array.from(arguments)
-    if (isDataFirst(arguments)) {
-      return body.apply(this, args)
-    }
-    return (self: any) => body(self, ...args)
+      throw new Error("STUB");
   }
 }
 

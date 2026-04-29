@@ -45,9 +45,7 @@ export const make: <E, A = never>(e: E) => Const<E, A> = unsafeCoerce
  * @since 2.0.0
  */
 export function getShow<E, A>(S: Show<E>): Show<Const<E, A>> {
-  return {
-    show: (c) => `make(${S.show(c)})`
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -113,7 +111,7 @@ export function getApply<E>(S: Semigroup<E>): Apply2C<URI, E> {
     URI,
     _E: undefined as any,
     map: _map,
-    ap: (fab, fa) => make(S.concat(fab, fa))
+    ap: (fab, fa) => { throw new Error("STUB"); }
   }
 }
 
@@ -122,17 +120,10 @@ export function getApply<E>(S: Semigroup<E>): Apply2C<URI, E> {
  * @since 2.0.0
  */
 export function getApplicative<E>(M: Monoid<E>): Applicative2C<URI, E> {
-  const A = getApply(M)
-  return {
-    URI,
-    _E: undefined as any,
-    map: A.map,
-    ap: A.ap,
-    of: () => make(M.empty)
-  }
+    throw new Error("STUB");
 }
 
-const _contramap: Contravariant2<URI>['contramap'] = (fa, f) => pipe(fa, contramap(f))
+const _contramap: Contravariant2<URI>['contramap'] = (fa, f) => { throw new Error("STUB"); }
 /* istanbul ignore next */
 const _map: Functor2<URI>['map'] = (fa, f) => pipe(fa, map(f))
 /* istanbul ignore next */
@@ -161,7 +152,7 @@ export const map: <A, B>(f: (a: A) => B) => <E>(fa: Const<E, A>) => Const<E, B> 
  * @since 2.6.2
  */
 export const bimap: <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (fa: Const<E, A>) => Const<G, B> = (f) => (fa) =>
-  make(f(fa))
+  { throw new Error("STUB"); }
 
 /**
  * Map a function over the first type argument of a bifunctor.
@@ -169,7 +160,7 @@ export const bimap: <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (fa: Const<E
  * @category error handling
  * @since 2.6.2
  */
-export const mapLeft: <E, G>(f: (e: E) => G) => <A>(fa: Const<E, A>) => Const<G, A> = (f) => (fa) => make(f(fa))
+export const mapLeft: <E, G>(f: (e: E) => G) => <A>(fa: Const<E, A>) => Const<G, A> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category type lambdas

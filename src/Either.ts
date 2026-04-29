@@ -164,7 +164,7 @@ export const flatMap: {
   <E1, A, E2, B>(ma: Either<E1, A>, f: (a: A) => Either<E2, B>): Either<E1 | E2, B>
 } = /*#__PURE__*/ dual(
   2,
-  <E1, A, E2, B>(ma: Either<E1, A>, f: (a: A) => Either<E2, B>): Either<E1 | E2, B> => (isLeft(ma) ? ma : f(ma.right))
+  <E1, A, E2, B>(ma: Either<E1, A>, f: (a: A) => Either<E2, B>): Either<E1 | E2, B> => { throw new Error("STUB"); }
 )
 
 const _map: Monad2<URI>['map'] = (fa, f) => pipe(fa, map(f))
@@ -173,8 +173,7 @@ const _ap: Monad2<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
 const _reduce: Foldable2<URI>['reduce'] = (fa, b, f) => pipe(fa, reduce(b, f))
 /* istanbul ignore next */
 const _foldMap: Foldable2<URI>['foldMap'] = (M) => (fa, f) => {
-  const foldMapM = foldMap(M)
-  return pipe(fa, foldMapM(f))
+    throw new Error("STUB");
 }
 /* istanbul ignore next */
 const _reduceRight: Foldable2<URI>['reduceRight'] = (fa, b, f) => pipe(fa, reduceRight(b, f))
@@ -182,18 +181,16 @@ const _traverse = <F>(
   F: ApplicativeHKT<F>
 ): (<E, A, B>(ta: Either<E, A>, f: (a: A) => HKT<F, B>) => HKT<F, Either<E, B>>) => {
   const traverseF = traverse(F)
-  return (ta, f) => pipe(ta, traverseF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 const _bimap: Bifunctor2<URI>['bimap'] = (fa, f, g) => pipe(fa, bimap(f, g))
 const _mapLeft: Bifunctor2<URI>['mapLeft'] = (fa, f) => pipe(fa, mapLeft(f))
 /* istanbul ignore next */
-const _alt: Alt2<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt2<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 /* istanbul ignore next */
-const _extend: Extend2<URI>['extend'] = (wa, f) => pipe(wa, extend(f))
+const _extend: Extend2<URI>['extend'] = (wa, f) => { throw new Error("STUB"); }
 const _chainRec: ChainRec2<URI>['chainRec'] = (a, f) =>
-  tailRec(f(a), (e) =>
-    isLeft(e) ? right(left(e.left)) : isLeft(e.right) ? left(f(e.right.left)) : right(right(e.right.right))
-  )
+  { throw new Error("STUB"); }
 
 /**
  * @category type lambdas
@@ -217,9 +214,7 @@ declare module './HKT' {
  * @category instances
  * @since 2.0.0
  */
-export const getShow = <E, A>(SE: Show<E>, SA: Show<A>): Show<Either<E, A>> => ({
-  show: (ma) => (isLeft(ma) ? `left(${SE.show(ma.left)})` : `right(${SA.show(ma.right)})`)
-})
+export const getShow = <E, A>(SE: Show<E>, SA: Show<A>): Show<Either<E, A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -227,7 +222,7 @@ export const getShow = <E, A>(SE: Show<E>, SA: Show<A>): Show<Either<E, A>> => (
  */
 export const getEq = <E, A>(EL: Eq<E>, EA: Eq<A>): Eq<Either<E, A>> => ({
   equals: (x, y) =>
-    x === y || (isLeft(x) ? isLeft(y) && EL.equals(x.left, y.left) : isRight(y) && EA.equals(x.right, y.right))
+    { throw new Error("STUB"); }
 })
 
 /**
@@ -248,7 +243,7 @@ export const getEq = <E, A>(EL: Eq<E>, EA: Eq<A>): Eq<Either<E, A>> => ({
  * @since 2.0.0
  */
 export const getSemigroup = <E, A>(S: Semigroup<A>): Semigroup<Either<E, A>> => ({
-  concat: (x, y) => (isLeft(y) ? x : isLeft(x) ? y : right(S.concat(x.right, y.right)))
+  concat: (x, y) => { throw new Error("STUB"); }
 })
 
 /**
@@ -262,13 +257,9 @@ export const getCompactable = <E>(M: Monoid<E>): Compactable2C<URI, E> => {
   return {
     URI,
     _E: undefined as any,
-    compact: (ma) => (isLeft(ma) ? ma : ma.right._tag === 'None' ? empty : right(ma.right.value)),
+    compact: (ma) => { throw new Error("STUB"); },
     separate: (ma) =>
-      isLeft(ma)
-        ? separated(ma, ma)
-        : isLeft(ma.right)
-        ? separated(right(ma.right.left), empty)
-        : separated(empty, right(ma.right.right))
+      { throw new Error("STUB"); }
   }
 }
 
@@ -302,19 +293,11 @@ export const getFilterable = <E>(M: Monoid<E>): Filterable2C<URI, E> => {
     separate,
     filter,
     filterMap: (ma, f) => {
-      if (isLeft(ma)) {
-        return ma
-      }
-      const ob = f(ma.right)
-      return ob._tag === 'None' ? empty : right(ob.value)
+        throw new Error("STUB");
     },
     partition,
     partitionMap: (ma, f) => {
-      if (isLeft(ma)) {
-        return separated(ma, ma)
-      }
-      const e = f(ma.right)
-      return isLeft(e) ? separated(right(e.left), empty) : separated(empty, right(e.right))
+        throw new Error("STUB");
     }
   }
 }
@@ -326,26 +309,7 @@ export const getFilterable = <E>(M: Monoid<E>): Filterable2C<URI, E> => {
  * @since 2.0.0
  */
 export const getWitherable = <E>(M: Monoid<E>): Witherable2C<URI, E> => {
-  const F_ = getFilterable(M)
-  const C = getCompactable(M)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    compact: F_.compact,
-    separate: F_.separate,
-    filter: F_.filter,
-    filterMap: F_.filterMap,
-    partition: F_.partition,
-    partitionMap: F_.partitionMap,
-    traverse: _traverse,
-    sequence,
-    reduce: _reduce,
-    foldMap: _foldMap,
-    reduceRight: _reduceRight,
-    wither: witherDefault(Traversable, C),
-    wilt: wiltDefault(Traversable, C)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -406,13 +370,7 @@ export const getApplicativeValidation = <E>(SE: Semigroup<E>): Applicative2C<URI
   _E: undefined as any,
   map: _map,
   ap: (fab, fa) =>
-    isLeft(fab)
-      ? isLeft(fa)
-        ? left(SE.concat(fab.left, fa.left))
-        : fab
-      : isLeft(fa)
-      ? fa
-      : right(fab.right(fa.right)),
+    { throw new Error("STUB"); },
   of
 })
 
@@ -455,11 +413,7 @@ export const getAltValidation = <E>(SE: Semigroup<E>): Alt2C<URI, E> => ({
   _E: undefined as any,
   map: _map,
   alt: (me, that) => {
-    if (isRight(me)) {
-      return me
-    }
-    const ea = that()
-    return isLeft(ea) ? left(SE.concat(me.left, ea.left)) : ea
+      throw new Error("STUB");
   }
 })
 
@@ -468,7 +422,7 @@ export const getAltValidation = <E>(SE: Semigroup<E>): Alt2C<URI, E> => ({
  * @since 2.0.0
  */
 export const map: <A, B>(f: (a: A) => B) => <E>(fa: Either<E, A>) => Either<E, B> = (f) => (fa) =>
-  isLeft(fa) ? fa : right(f(fa.right))
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -521,8 +475,7 @@ export const Pointed: Pointed2<URI> = {
  * @since 2.8.0
  */
 export const apW: <E2, A>(fa: Either<E2, A>) => <E1, B>(fab: Either<E1, (a: A) => B>) => Either<E1 | E2, B> =
-  (fa) => (fab) =>
-    isLeft(fab) ? fab : isLeft(fa) ? fa : right(fab.right(fa.right))
+  (fa) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -597,7 +550,7 @@ export const Monad: Monad2<URI> = {
  * @since 2.0.0
  */
 export const reduce: <A, B>(b: B, f: (b: B, a: A) => B) => <E>(fa: Either<E, A>) => B = (b, f) => (fa) =>
-  isLeft(fa) ? b : f(b, fa.right)
+  { throw new Error("STUB"); }
 
 /**
  * Map each element of the structure to a monoid, and combine the results.
@@ -622,8 +575,7 @@ export const reduce: <A, B>(b: B, f: (b: B, a: A) => B) => <E>(fa: Either<E, A>)
  * @category folding
  * @since 2.0.0
  */
-export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => <E>(fa: Either<E, A>) => M = (M) => (f) => (fa) =>
-  isLeft(fa) ? M.empty : f(fa.right)
+export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => <E>(fa: Either<E, A>) => M = (M) => (f) => { throw new Error("STUB"); }
 
 /**
  * Right-associative fold of a structure.
@@ -649,7 +601,7 @@ export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => <E>(fa: Either
  * @since 2.0.0
  */
 export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => <E>(fa: Either<E, A>) => B = (b, f) => (fa) =>
-  isLeft(fa) ? b : f(fa.right, b)
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -687,8 +639,7 @@ export const Foldable: Foldable2<URI> = {
 export const traverse: PipeableTraverse2<URI> =
   <F>(F: ApplicativeHKT<F>) =>
   <A, B>(f: (a: A) => HKT<F, B>) =>
-  <E>(ta: Either<E, A>): HKT<F, Either<E, B>> =>
-    isLeft(ta) ? F.of(left(ta.left)) : F.map<B, Either<E, B>>(f(ta.right), right)
+  { throw new Error("STUB"); }
 
 /**
  * Evaluate each monadic action in the structure from left to right, and collect the results.
@@ -714,7 +665,7 @@ export const traverse: PipeableTraverse2<URI> =
 export const sequence: Traversable2<URI>['sequence'] =
   <F>(F: ApplicativeHKT<F>) =>
   <E, A>(ma: Either<E, HKT<F, A>>): HKT<F, Either<E, A>> => {
-    return isLeft(ma) ? F.of(left(ma.left)) : F.map<A, Either<E, A>>(ma.right, right)
+      throw new Error("STUB");
   }
 
 /**
@@ -739,7 +690,7 @@ export const Traversable: Traversable2<URI> = {
  */
 export const bimap: <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (fa: Either<E, A>) => Either<G, B> =
   (f, g) => (fa) =>
-    isLeft(fa) ? left(f(fa.left)) : right(g(fa.right))
+    { throw new Error("STUB"); }
 
 /**
  * Map a function over the first type argument of a bifunctor.
@@ -748,7 +699,7 @@ export const bimap: <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (fa: Either<
  * @since 2.0.0
  */
 export const mapLeft: <E, G>(f: (e: E) => G) => <A>(fa: Either<E, A>) => Either<G, A> = (f) => (fa) =>
-  isLeft(fa) ? left(f(fa.left)) : fa
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -770,7 +721,7 @@ export const Bifunctor: Bifunctor2<URI> = {
  */
 export const altW: <E2, B>(that: LazyArg<Either<E2, B>>) => <E1, A>(fa: Either<E1, A>) => Either<E2, A | B> =
   (that) => (fa) =>
-    isLeft(fa) ? that() : fa
+    { throw new Error("STUB"); }
 
 /**
  * Identifies an associative operation on a type constructor. It is similar to `Semigroup`, except that it applies to
@@ -837,7 +788,7 @@ export const Alt: Alt2<URI> = {
  * @since 2.0.0
  */
 export const extend: <E, A, B>(f: (wa: Either<E, A>) => B) => (wa: Either<E, A>) => Either<E, B> = (f) => (wa) =>
-  isLeft(wa) ? wa : right(f(wa))
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -984,8 +935,7 @@ export const isRight: <A>(ma: Either<unknown, A>) => ma is Right<A> = _.isRight
  */
 export const matchW =
   <E, B, A, C>(onLeft: (e: E) => B, onRight: (a: A) => C) =>
-  (ma: Either<E, A>): B | C =>
-    isLeft(ma) ? onLeft(ma.left) : onRight(ma.right)
+  { throw new Error("STUB"); }
 
 /**
  * Alias of [`matchW`](#matchw).
@@ -1050,7 +1000,7 @@ export const fold: <E, A, B>(onLeft: (e: E) => B, onRight: (a: A) => B) => (ma: 
 export const getOrElseW =
   <E, B>(onLeft: (e: E) => B) =>
   <A>(ma: Either<E, A>): A | B =>
-    isLeft(ma) ? onLeft(ma.left) : ma.right
+    { throw new Error("STUB"); }
 
 /**
  * Returns the wrapped value if it's a `Right` or a default value if is a `Left`.
@@ -1335,7 +1285,7 @@ export const swap = <E, A>(ma: Either<E, A>): Either<A, E> => (isLeft(ma) ? righ
 export const orElseW =
   <E1, E2, B>(onLeft: (e: E1) => Either<E2, B>) =>
   <A>(ma: Either<E1, A>): Either<E2, A | B> =>
-    isLeft(ma) ? onLeft(ma.left) : ma
+    { throw new Error("STUB"); }
 
 /**
  * Useful for recovering from errors.
@@ -1363,7 +1313,7 @@ export const orElse: <E1, A, E2>(onLeft: (e: E1) => Either<E2, A>) => (ma: Eithe
 export const fromNullable =
   <E>(e: E) =>
   <A>(a: A): Either<E, NonNullable<A>> =>
-    a == null ? left(e) : right(a as NonNullable<A>)
+    { throw new Error("STUB"); }
 
 /**
  * Constructs a new `Either` from a function that might throw.
@@ -1409,8 +1359,7 @@ export const tryCatchK =
     f: (...a: A) => B,
     onThrow: (error: unknown) => E
   ): ((...a: A) => Either<E, B>) =>
-  (...a) =>
-    tryCatch(() => f(...a), onThrow)
+  { throw new Error("STUB"); }
 
 /**
  * Use `liftNullable`.
@@ -1424,7 +1373,7 @@ export const fromNullableK = <E>(
   f: (...a: A) => B | null | undefined
 ) => (...a: A) => Either<E, NonNullable<B>>) => {
   const from = fromNullable(e)
-  return (f) => flow(f, from)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1437,7 +1386,7 @@ export const chainNullableK = <E>(
   e: E
 ): (<A, B>(f: (a: A) => B | null | undefined) => (ma: Either<E, A>) => Either<E, NonNullable<B>>) => {
   const from = fromNullableK(e)
-  return (f) => flatMap(from(f))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1456,11 +1405,7 @@ export const toUnion: <E, A>(fa: Either<E, A>) => E | A = /*#__PURE__*/ foldW(id
  * @since 2.0.0
  */
 export function toError(e: unknown): Error {
-  try {
-    return e instanceof Error ? e : new Error(String(e))
-  } catch (error) {
-    return new Error()
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -1472,11 +1417,7 @@ export function elem<A>(E: Eq<A>): {
 }
 export function elem<A>(E: Eq<A>): <E>(a: A, ma?: Either<E, A>) => boolean | ((ma: Either<E, A>) => boolean) {
   return (a, ma?) => {
-    if (ma === undefined) {
-      const elemE = elem(E)
-      return (ma) => elemE(a, ma)
-    }
-    return isLeft(ma) ? false : E.equals(a, ma.right)
+      throw new Error("STUB");
   }
 }
 
@@ -1497,7 +1438,7 @@ export function elem<A>(E: Eq<A>): <E>(a: A, ma?: Either<E, A>) => boolean | ((m
 export const exists =
   <A>(predicate: Predicate<A>) =>
   (ma: Either<unknown, A>): boolean =>
-    isLeft(ma) ? false : predicate(ma.right)
+    { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // do notation
@@ -1581,19 +1522,7 @@ export const ApT: Either<never, readonly []> = /*#__PURE__*/ of(_.emptyReadonlyA
 export const traverseReadonlyNonEmptyArrayWithIndex =
   <A, E, B>(f: (index: number, a: A) => Either<E, B>) =>
   (as: ReadonlyNonEmptyArray<A>): Either<E, ReadonlyNonEmptyArray<B>> => {
-    const e = f(0, _.head(as))
-    if (isLeft(e)) {
-      return e
-    }
-    const out: NonEmptyArray<B> = [e.right]
-    for (let i = 1; i < as.length; i++) {
-      const e = f(i, as[i])
-      if (isLeft(e)) {
-        return e
-      }
-      out.push(e.right)
-    }
-    return right(out)
+      throw new Error("STUB");
   }
 
 /**
@@ -1606,7 +1535,7 @@ export const traverseReadonlyArrayWithIndex = <A, E, B>(
   f: (index: number, a: A) => Either<E, B>
 ): ((as: ReadonlyArray<A>) => Either<E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1627,7 +1556,7 @@ export const traverseArrayWithIndex: <E, A, B>(
  */
 export const traverseArray = <E, A, B>(
   f: (a: A) => Either<E, B>
-): ((as: ReadonlyArray<A>) => Either<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => Either<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -1715,7 +1644,7 @@ export interface JsonArray extends ReadonlyArray<Json> {}
  * @deprecated
  */
 export function parseJSON<E>(s: string, onError: (reason: unknown) => E): Either<E, Json> {
-  return tryCatch(() => JSON.parse(s), onError)
+    throw new Error("STUB");
 }
 
 /**
@@ -1727,11 +1656,7 @@ export function parseJSON<E>(s: string, onError: (reason: unknown) => E): Either
  */
 export const stringifyJSON = <E>(u: unknown, onError: (reason: unknown) => E): Either<E, string> =>
   tryCatch(() => {
-    const s = JSON.stringify(u)
-    if (typeof s !== 'string') {
-      throw new Error('Converting unsupported structure to JSON')
-    }
-    return s
+      throw new Error("STUB");
   }, onError)
 
 /**
@@ -1800,7 +1725,7 @@ export const getApplyMonoid: <E, A>(M: Monoid<A>) => Monoid<Either<E, A>> =
  * @deprecated
  */
 export const getValidationSemigroup = <E, A>(SE: Semigroup<E>, SA: Semigroup<A>): Semigroup<Either<E, A>> =>
-  getApplySemigroup_(getApplicativeValidation(SE))(SA)
+  { throw new Error("STUB"); }
 
 /**
  * Use [`getApplicativeMonoid`](./Applicative.ts.html#getapplicativemonoid) instead.
@@ -1810,7 +1735,7 @@ export const getValidationSemigroup = <E, A>(SE: Semigroup<E>, SA: Semigroup<A>)
  * @deprecated
  */
 export const getValidationMonoid = <E, A>(SE: Semigroup<E>, MA: Monoid<A>): Monoid<Either<E, A>> =>
-  getApplicativeMonoid(getApplicativeValidation(SE))(MA)
+  { throw new Error("STUB"); }
 
 /**
  * Use [`getApplicativeValidation`](#getapplicativevalidation) and [`getAltValidation`](#getaltvalidation) instead.

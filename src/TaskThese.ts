@@ -263,7 +263,7 @@ export const getApply = <E>(A: Apply1<T.URI>, S: Semigroup<E>): Apply2C<URI, E> 
     URI,
     _E: undefined as any,
     map: _map,
-    ap: (fab, fa) => pipe(fab, ap(fa))
+    ap: (fab, fa) => { throw new Error("STUB"); }
   }
 }
 
@@ -272,14 +272,7 @@ export const getApply = <E>(A: Apply1<T.URI>, S: Semigroup<E>): Apply2C<URI, E> 
  * @since 2.7.0
  */
 export function getApplicative<E>(A: Apply1<T.URI>, S: Semigroup<E>): Applicative2C<URI, E> {
-  const { ap } = getApply(A, S)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap,
-    of
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -294,7 +287,7 @@ export function getChain<E>(S: Semigroup<E>): Chain2C<URI, E> {
     _E: undefined as any,
     map: _map,
     ap: A.ap,
-    chain: (ma, f) => pipe(ma, chain(f))
+    chain: (ma, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -303,18 +296,7 @@ export function getChain<E>(S: Semigroup<E>): Chain2C<URI, E> {
  * @since 2.4.0
  */
 export function getMonad<E>(S: Semigroup<E>): Monad2C<URI, E> & MonadTask2C<URI, E> {
-  const A = getApplicative(T.ApplicativePar, S)
-  const C = getChain(S)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: A.ap,
-    of,
-    chain: C.chain,
-    fromIO,
-    fromTask
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -469,7 +451,7 @@ export const traverseReadonlyNonEmptyArrayWithIndex = <E>(
   f: (index: number, a: A) => TaskThese<E, B>
 ) => (as: ReadonlyNonEmptyArray<A>) => TaskThese<E, ReadonlyNonEmptyArray<B>>) => {
   const g = TH.traverseReadonlyNonEmptyArrayWithIndex(S)
-  return (f) => flow(T.traverseReadonlyNonEmptyArrayWithIndex(f), T.map(g(SK)))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -481,8 +463,7 @@ export const traverseReadonlyNonEmptyArrayWithIndex = <E>(
 export const traverseReadonlyArrayWithIndex =
   <E>(S: Semigroup<E>) =>
   <A, B>(f: (index: number, a: A) => TaskThese<E, B>): ((as: ReadonlyArray<A>) => TaskThese<E, ReadonlyArray<B>>) => {
-    const g = traverseReadonlyNonEmptyArrayWithIndex(S)(f)
-    return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+      throw new Error("STUB");
   }
 
 /**
@@ -494,28 +475,7 @@ export const traverseReadonlyArrayWithIndex =
 export const traverseReadonlyNonEmptyArrayWithIndexSeq =
   <E>(S: Semigroup<E>) =>
   <A, B>(f: (index: number, a: A) => TaskThese<E, B>) =>
-  (as: ReadonlyNonEmptyArray<A>): TaskThese<E, ReadonlyNonEmptyArray<B>> =>
-  () =>
-    _.tail(as).reduce<Promise<These<E, NonEmptyArray<B>>>>(
-      (acc, a, i) =>
-        acc.then((ebs) =>
-          TH.isLeft(ebs)
-            ? acc
-            : f(i + 1, a)().then((eb) => {
-                if (TH.isLeft(eb)) {
-                  return eb
-                }
-                if (TH.isBoth(eb)) {
-                  const right = ebs.right
-                  right.push(eb.right)
-                  return TH.isBoth(ebs) ? TH.both(S.concat(ebs.left, eb.left), right) : TH.both(eb.left, right)
-                }
-                ebs.right.push(eb.right)
-                return ebs
-              })
-        ),
-      f(0, _.head(as))().then(TH.map(_.singleton))
-    )
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(getApplicative(T.ApplicativeSeq, S))`.
@@ -526,8 +486,7 @@ export const traverseReadonlyNonEmptyArrayWithIndexSeq =
 export const traverseReadonlyArrayWithIndexSeq =
   <E>(S: Semigroup<E>) =>
   <A, B>(f: (index: number, a: A) => TaskThese<E, B>): ((as: ReadonlyArray<A>) => TaskThese<E, ReadonlyArray<B>>) => {
-    const g = traverseReadonlyNonEmptyArrayWithIndexSeq(S)(f)
-    return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+      throw new Error("STUB");
   }
 
 // -------------------------------------------------------------------------------------
@@ -567,10 +526,7 @@ export const bifunctorTaskThese: Bifunctor2<URI> = {
  * @deprecated
  */
 export const toTuple = <E, A>(e: E, a: A): ((fa: TaskThese<E, A>) => Task<[E, A]>) =>
-  toTuple2(
-    () => e,
-    () => a
-  ) as any
+  { throw new Error("STUB"); }
 
 /**
  * This instance is deprecated, use small, specific instances instead.

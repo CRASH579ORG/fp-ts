@@ -329,7 +329,7 @@ const _map: Functor1<URI>['map'] = (fa, f) => pipe(fa, map(f))
 /* istanbul ignore next */
 const _ap: Apply1<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
 /* istanbul ignore next */
-const _alt: Alt1<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt1<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 /* istanbul ignore next */
 const _filter: Filterable1<URI>['filter'] = <A>(fa: IOOption<A>, predicate: Predicate<A>) => pipe(fa, filter(predicate))
 /* istanbul ignore next */
@@ -666,7 +666,7 @@ export const flatMapOption: {
   <A, B>(self: IOOption<A>, f: (a: A) => Option<B>): IOOption<B>
 } = /*#__PURE__*/ dual(
   2,
-  <A, B>(self: IOOption<A>, f: (a: A) => Option<B>): IOOption<B> => flatMap(self, fromOptionK(f))
+  <A, B>(self: IOOption<A>, f: (a: A) => Option<B>): IOOption<B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -687,7 +687,7 @@ export const flatMapNullable: {
   <A, B>(self: IOOption<A>, f: (a: A) => B | null | undefined): IOOption<B>
 } = /*#__PURE__*/ dual(
   2,
-  <A, B>(self: IOOption<A>, f: (a: A) => B | null | undefined): IOOption<B> => flatMap(self, fromNullableK(f))
+  <A, B>(self: IOOption<A>, f: (a: A) => B | null | undefined): IOOption<B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -813,7 +813,7 @@ export const traverseReadonlyArrayWithIndex = <A, B>(
   f: (index: number, a: A) => IOOption<B>
 ): ((as: ReadonlyArray<A>) => IOOption<ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------

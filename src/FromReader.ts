@@ -74,7 +74,7 @@ export function ask<F extends URIS3, E>(F: FromReader3C<F, E>): <R>() => Kind3<F
 export function ask<F extends URIS2>(F: FromReader2<F>): <R>() => Kind2<F, R, R>
 export function ask<F>(F: FromReader<F>): <R>() => HKT2<F, R, R>
 export function ask<F>(F: FromReader<F>): <R>() => HKT2<F, R, R> {
-  return () => F.fromReader(R.ask())
+  return () => { throw new Error("STUB"); }
 }
 
 /**
@@ -87,7 +87,7 @@ export function asks<F extends URIS3, E>(F: FromReader3C<F, E>): <R, A>(f: (r: R
 export function asks<F extends URIS2>(F: FromReader2<F>): <R, A>(f: (r: R) => A) => Kind2<F, R, A>
 export function asks<F>(F: FromReader<F>): <R, A>(f: (r: R) => A) => HKT2<F, R, A>
 export function asks<F>(F: FromReader<F>): <R, A>(f: (r: R) => A) => HKT2<F, R, A> {
-  return F.fromReader
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -115,7 +115,7 @@ export function fromReaderK<F>(
 export function fromReaderK<F>(
   F: FromReader<F>
 ): <A extends ReadonlyArray<unknown>, R, B>(f: (...a: A) => Reader<R, B>) => (...a: A) => HKT2<F, R, B> {
-  return (f) => flow(f, F.fromReader)
+    throw new Error("STUB");
 }
 
 /**
@@ -145,8 +145,7 @@ export function chainReaderK<M extends URIS2>(
   F: FromReader2<M>,
   M: Chain2<M>
 ): <A, R, B>(f: (a: A) => Reader<R, B>) => (ma: Kind2<M, R, A>) => Kind2<M, R, B> {
-  const fromReaderKF = fromReaderK(F)
-  return (f) => (ma) => M.chain(ma, fromReaderKF(f))
+    throw new Error("STUB");
 }
 
 /**
@@ -176,8 +175,7 @@ export function chainFirstReaderK<M extends URIS2>(
   F: FromReader2<M>,
   M: Chain2<M>
 ): <A, R, B>(f: (a: A) => Reader<R, B>) => (ma: Kind2<M, R, A>) => Kind2<M, R, A> {
-  const tapM = tapReader(F, M)
-  return (f) => (self) => tapM(self, f)
+    throw new Error("STUB");
 }
 
 /** @internal */
@@ -209,6 +207,5 @@ export function tapReader<M extends URIS2>(
   F: FromReader2<M>,
   M: Chain2<M>
 ): <A, R, B>(self: Kind2<M, R, A>, f: (a: A) => Reader<R, B>) => Kind2<M, R, A> {
-  const tapM = tap(M)
-  return (self, f) => tapM(self, flow(f, F.fromReader))
+    throw new Error("STUB");
 }

@@ -34,14 +34,14 @@ import Option = O.Option
  * @category conversions
  * @since 2.5.0
  */
-export const fromMap = <K, A>(m: Map<K, A>): ReadonlyMap<K, A> => new Map(m)
+export const fromMap = <K, A>(m: Map<K, A>): ReadonlyMap<K, A> => { throw new Error("STUB"); }
 
 /**
  * @category conversions
  * @since 2.5.0
  */
 export function toMap<K, A>(m: ReadonlyMap<K, A>): Map<K, A> {
-  return new Map(m)
+    throw new Error("STUB");
 }
 
 /**
@@ -49,15 +49,7 @@ export function toMap<K, A>(m: ReadonlyMap<K, A>): Map<K, A> {
  * @since 2.5.0
  */
 export function getShow<K, A>(SK: Show<K>, SA: Show<A>): Show<ReadonlyMap<K, A>> {
-  return {
-    show: (m) => {
-      const entries: Array<string> = []
-      m.forEach((a, k) => {
-        entries.push(`[${SK.show(k)}, ${SA.show(a)}]`)
-      })
-      return `new Map([${entries.sort().join(', ')}])`
-    }
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -65,7 +57,7 @@ export function getShow<K, A>(SK: Show<K>, SA: Show<A>): Show<ReadonlyMap<K, A>>
  *
  * @since 2.5.0
  */
-export const size = <K, A>(m: ReadonlyMap<K, A>): number => m.size
+export const size = <K, A>(m: ReadonlyMap<K, A>): number => { throw new Error("STUB"); }
 
 /**
  * Test whether or not a map is empty
@@ -87,11 +79,7 @@ export function member<K>(E: Eq<K>): {
 export function member<K>(E: Eq<K>): <A>(k: K, m?: ReadonlyMap<K, A>) => boolean | ((m: ReadonlyMap<K, A>) => boolean) {
   const lookupE = lookup(E)
   return (k, m?) => {
-    if (m === undefined) {
-      const memberE = member(E)
-      return (m) => memberE(k, m)
-    }
-    return _.isSome(lookupE(k, m))
+      throw new Error("STUB");
   }
 }
 
@@ -109,19 +97,7 @@ export function elem<A>(E: Eq<A>): {
 }
 export function elem<A>(E: Eq<A>): <K>(a: A, m?: ReadonlyMap<K, A>) => boolean | ((m: ReadonlyMap<K, A>) => boolean) {
   return (a, m?) => {
-    if (m === undefined) {
-      const elemE = elem(E)
-      return (m) => elemE(a, m)
-    }
-    const values = m.values()
-    let e: Next<A>
-    while (!(e = values.next()).done) {
-      const v = e.value
-      if (E.equals(a, v)) {
-        return true
-      }
-    }
-    return false
+      throw new Error("STUB");
   }
 }
 
@@ -133,7 +109,7 @@ export function elem<A>(E: Eq<A>): <K>(a: A, m?: ReadonlyMap<K, A>) => boolean |
 export const keys =
   <K>(O: Ord<K>) =>
   <A>(m: ReadonlyMap<K, A>): ReadonlyArray<K> =>
-    Array.from(m.keys()).sort(O.compare)
+    { throw new Error("STUB"); }
 
 /**
  * Get a sorted `ReadonlyArray` of the values contained in a `ReadonlyMap`.
@@ -143,7 +119,7 @@ export const keys =
 export const values =
   <A>(O: Ord<A>) =>
   <K>(m: ReadonlyMap<K, A>): ReadonlyArray<A> =>
-    Array.from(m.values()).sort(O.compare)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.5.0
@@ -151,14 +127,7 @@ export const values =
 export function collect<K>(O: Ord<K>): <A, B>(f: (k: K, a: A) => B) => (m: ReadonlyMap<K, A>) => ReadonlyArray<B> {
   const keysO = keys(O)
   return <A, B>(f: (k: K, a: A) => B) =>
-    (m: ReadonlyMap<K, A>): ReadonlyArray<B> => {
-      const out: Array<B> = []
-      const ks = keysO(m)
-      for (const key of ks) {
-        out.push(f(key, m.get(key)!))
-      }
-      return out
-    }
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -168,7 +137,7 @@ export function collect<K>(O: Ord<K>): <A, B>(f: (k: K, a: A) => B) => (m: Reado
  * @since 2.5.0
  */
 export const toReadonlyArray = <K>(O: Ord<K>): (<A>(m: ReadonlyMap<K, A>) => ReadonlyArray<readonly [K, A]>) =>
-  collect(O)((k, a) => [k, a] as const)
+  collect(O)((k, a) => { throw new Error("STUB"); })
 
 /**
  * Unfolds a map into a list of key/value pairs
@@ -187,9 +156,7 @@ export function toUnfoldable<K, F>(
 ): <A>(d: ReadonlyMap<K, A>) => HKT<F, readonly [K, A]> {
   const toReadonlyArrayO = toReadonlyArray(ord)
   return (d) => {
-    const kas = toReadonlyArrayO(d)
-    const len = kas.length
-    return U.unfold(0, (b) => (b < len ? _.some([kas[b], b + 1]) : _.none))
+      throw new Error("STUB");
   }
 }
 
@@ -199,23 +166,7 @@ export function toUnfoldable<K, F>(
  * @since 2.10.0
  */
 export const upsertAt = <K>(E: Eq<K>): (<A>(k: K, a: A) => (m: ReadonlyMap<K, A>) => ReadonlyMap<K, A>) => {
-  const lookupWithKeyE = lookupWithKey(E)
-  return (k, a) => {
-    const lookupWithKeyEk = lookupWithKeyE(k)
-    return (m) => {
-      const found = lookupWithKeyEk(m)
-      if (_.isNone(found)) {
-        const out = new Map(m)
-        out.set(k, a)
-        return out
-      } else if (found.value[1] !== a) {
-        const out = new Map(m)
-        out.set(found.value[0], a)
-        return out
-      }
-      return m
-    }
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -225,15 +176,7 @@ export const upsertAt = <K>(E: Eq<K>): (<A>(k: K, a: A) => (m: ReadonlyMap<K, A>
  */
 export const deleteAt = <K>(E: Eq<K>): ((k: K) => <A>(m: ReadonlyMap<K, A>) => ReadonlyMap<K, A>) => {
   const lookupWithKeyE = lookupWithKey(E)
-  return (k) => (m) => {
-    const found = lookupWithKeyE(k, m)
-    if (_.isSome(found)) {
-      const r = new Map(m)
-      r.delete(found.value[0])
-      return r
-    }
-    return m
-  }
+  return (k) => { throw new Error("STUB"); }
 }
 
 /**
@@ -241,7 +184,7 @@ export const deleteAt = <K>(E: Eq<K>): ((k: K) => <A>(m: ReadonlyMap<K, A>) => R
  */
 export const updateAt = <K>(E: Eq<K>): (<A>(k: K, a: A) => (m: ReadonlyMap<K, A>) => Option<ReadonlyMap<K, A>>) => {
   const modifyAtE = modifyAt(E)
-  return (k, a) => modifyAtE(k, () => a)
+  return (k, a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -251,20 +194,7 @@ export const modifyAt = <K>(
   E: Eq<K>
 ): (<A>(k: K, f: (a: A) => A) => (m: ReadonlyMap<K, A>) => Option<ReadonlyMap<K, A>>) => {
   const lookupWithKeyE = lookupWithKey(E)
-  return (k, f) => (m) => {
-    const found = lookupWithKeyE(k, m)
-    if (_.isNone(found)) {
-      return _.none
-    }
-    const [fk, fv] = found.value
-    const next = f(fv)
-    if (next === fv) {
-      return _.some(m)
-    }
-    const r = new Map(m)
-    r.set(fk, next)
-    return _.some(r)
-  }
+  return (k, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -276,12 +206,7 @@ export function pop<K>(E: Eq<K>): (k: K) => <A>(m: ReadonlyMap<K, A>) => Option<
   const lookupE = lookup(E)
   const deleteAtE = deleteAt(E)
   return (k) => {
-    const deleteAtEk = deleteAtE(k)
-    return (m) =>
-      pipe(
-        lookupE(k, m),
-        O.map((a) => [a, deleteAtEk(m)])
-      )
+      throw new Error("STUB");
   }
 }
 
@@ -300,19 +225,7 @@ export function lookupWithKey<K>(
   E: Eq<K>
 ): <A>(k: K, m?: ReadonlyMap<K, A>) => Option<readonly [K, A]> | ((m: ReadonlyMap<K, A>) => Option<readonly [K, A]>) {
   return <A>(k: K, m?: ReadonlyMap<K, A>) => {
-    if (m === undefined) {
-      const lookupWithKeyE = lookupWithKey(E)
-      return (m) => lookupWithKeyE(k, m)
-    }
-    const entries = m.entries()
-    let e: Next<readonly [K, A]>
-    while (!(e = entries.next()).done) {
-      const [ka, a] = e.value
-      if (E.equals(ka, k)) {
-        return _.some([ka, a])
-      }
-    }
-    return _.none
+      throw new Error("STUB");
   }
 }
 
@@ -331,14 +244,7 @@ export function lookup<K>(
 ): <A>(k: K, m?: ReadonlyMap<K, A>) => Option<A> | ((m: ReadonlyMap<K, A>) => Option<A>) {
   const lookupWithKeyE = lookupWithKey(E)
   return (k, m?) => {
-    if (m === undefined) {
-      const lookupE = lookup(E)
-      return (m) => lookupE(k, m)
-    }
-    return pipe(
-      lookupWithKeyE(k, m),
-      O.map(([_, a]) => a)
-    )
+      throw new Error("STUB");
   }
 }
 
@@ -361,20 +267,7 @@ export function isSubmap<K, A>(
 ): (me: ReadonlyMap<K, A>, that?: ReadonlyMap<K, A>) => boolean | ((me: ReadonlyMap<K, A>) => boolean) {
   const lookupWithKeyS = lookupWithKey(SK)
   return (me: ReadonlyMap<K, A>, that?: ReadonlyMap<K, A>) => {
-    if (that === undefined) {
-      const isSubmapSKSA = isSubmap(SK, SA)
-      return (that) => isSubmapSKSA(that, me)
-    }
-    const entries = me.entries()
-    let e: Next<readonly [K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      const d2OptA = lookupWithKeyS(k, that)
-      if (_.isNone(d2OptA) || !SK.equals(k, d2OptA.value[0]) || !SA.equals(a, d2OptA.value[1])) {
-        return false
-      }
-    }
-    return true
+      throw new Error("STUB");
   }
 }
 
@@ -391,7 +284,7 @@ export const empty: ReadonlyMap<never, never> =
  */
 export function getEq<K, A>(SK: Eq<K>, SA: Eq<A>): Eq<ReadonlyMap<K, A>> {
   const isSubmapSKSA = isSubmap(SK, SA)
-  return fromEquals((x, y) => isSubmapSKSA(x, y) && isSubmapSKSA(y, x))
+  return fromEquals((x, y) => { throw new Error("STUB"); })
 }
 
 /**
@@ -404,26 +297,8 @@ export function getMonoid<K, A>(SK: Eq<K>, SA: Semigroup<A>): Monoid<ReadonlyMap
   const lookupWithKeyS = lookupWithKey(SK)
   return {
     concat: (mx, my) => {
-      if (isEmpty(mx)) {
-        return my
-      }
-      if (isEmpty(my)) {
-        return mx
-      }
-      const r = new Map(mx)
-      const entries = my.entries()
-      let e: Next<readonly [K, A]>
-      while (!(e = entries.next()).done) {
-        const [k, a] = e.value
-        const mxOptA = lookupWithKeyS(k, mx)
-        if (_.isSome(mxOptA)) {
-          r.set(mxOptA.value[0], SA.concat(mxOptA.value[1], a))
-        } else {
-          r.set(k, a)
-        }
-      }
-      return r
-    },
+          throw new Error("STUB");
+      },
     empty
   }
 }
@@ -469,16 +344,7 @@ export function fromFoldable<F, K, A>(
   F: Foldable<F>
 ): (fka: HKT<F, readonly [K, A]>) => ReadonlyMap<K, A> {
   return (fka: HKT<F, readonly [K, A]>) => {
-    const lookupWithKeyE = lookupWithKey(E)
-    return F.reduce<readonly [K, A], Map<K, A>>(fka, new Map<K, A>(), (b, [k, a]) => {
-      const bOpt = lookupWithKeyE(k, b)
-      if (_.isSome(bOpt)) {
-        b.set(bOpt.value[0], M.concat(bOpt.value[1], a))
-      } else {
-        b.set(k, a)
-      }
-      return b
-    })
+      throw new Error("STUB");
   }
 }
 
@@ -499,20 +365,7 @@ const _mapWithIndex = <K, A, B>(fa: ReadonlyMap<K, A>, f: (k: K, a: A) => B): Re
 export const partitionMapWithIndex =
   <K, A, B, C>(f: (k: K, a: A) => Either<B, C>) =>
   (fa: ReadonlyMap<K, A>): Separated<ReadonlyMap<K, B>, ReadonlyMap<K, C>> => {
-    const left = new Map<K, B>()
-    const right = new Map<K, C>()
-    const entries = fa.entries()
-    let e: Next<readonly [K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      const ei = f(k, a)
-      if (_.isLeft(ei)) {
-        left.set(k, ei.left)
-      } else {
-        right.set(k, ei.right)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 
 /**
@@ -531,19 +384,7 @@ export function partitionWithIndex<K, A>(
   predicateWithIndex: (k: K, a: A) => boolean
 ): (m: ReadonlyMap<K, A>) => Separated<ReadonlyMap<K, A>, ReadonlyMap<K, A>> {
   return (m: ReadonlyMap<K, A>) => {
-    const left = new Map<K, A>()
-    const right = new Map<K, A>()
-    const entries = m.entries()
-    let e: Next<readonly [K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      if (predicateWithIndex(k, a)) {
-        right.set(k, a)
-      } else {
-        left.set(k, a)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 }
 
@@ -553,17 +394,7 @@ export function partitionWithIndex<K, A>(
 export const filterMapWithIndex =
   <K, A, B>(f: (k: K, a: A) => Option<B>) =>
   (fa: ReadonlyMap<K, A>): ReadonlyMap<K, B> => {
-    const m = new Map<K, B>()
-    const entries = fa.entries()
-    let e: Next<readonly [K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      const o = f(k, a)
-      if (_.isSome(o)) {
-        m.set(k, o.value)
-      }
-    }
-    return m
+      throw new Error("STUB");
   }
 
 /**
@@ -582,26 +413,17 @@ export function filterWithIndex<K, A>(
   predicateWithIndex: (k: K, a: A) => boolean
 ): (m: ReadonlyMap<K, A>) => ReadonlyMap<K, A> {
   return (m: ReadonlyMap<K, A>) => {
-    const out = new Map<K, A>()
-    const entries = m.entries()
-    let e: Next<readonly [K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      if (predicateWithIndex(k, a)) {
-        out.set(k, a)
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 }
 
-const _map: Functor2<URI>['map'] = (fa, f) => _mapWithIndex(fa, (_, a) => f(a))
+const _map: Functor2<URI>['map'] = (fa, f) => _mapWithIndex(fa, (_, a) => { throw new Error("STUB"); })
 const _filter: Filterable2<URI>['filter'] = <K, A>(fa: ReadonlyMap<K, A>, p: Predicate<A>) =>
-  _filterWithIndex(fa, (_, a) => p(a))
-const _filterMap: Filterable2<URI>['filterMap'] = (fa, f) => _filterMapWithIndex(fa, (_, a) => f(a))
+  _filterWithIndex(fa, (_, a) => { throw new Error("STUB"); })
+const _filterMap: Filterable2<URI>['filterMap'] = (fa, f) => _filterMapWithIndex(fa, (_, a) => { throw new Error("STUB"); })
 const _partition: Filterable2<URI>['partition'] = <K, A>(fa: ReadonlyMap<K, A>, predicate: Predicate<A>) =>
-  _partitionWithIndex(fa, (_, a) => predicate(a))
-const _partitionMap: Filterable2<URI>['partitionMap'] = (fa, f) => _partitionMapWithIndex(fa, (_, a) => f(a))
+  _partitionWithIndex(fa, (_, a) => { throw new Error("STUB"); })
+const _partitionMap: Filterable2<URI>['partitionMap'] = (fa, f) => _partitionMapWithIndex(fa, (_, a) => { throw new Error("STUB"); })
 const _filterWithIndex = <K, A>(fa: ReadonlyMap<K, A>, p: (k: K, a: A) => boolean) => pipe(fa, filterWithIndex(p))
 const _filterMapWithIndex = <K, A, B>(fa: ReadonlyMap<K, A>, f: (k: K, a: A) => Option<B>) =>
   pipe(fa, filterMapWithIndex(f))
@@ -637,7 +459,7 @@ export const filter: {
 } =
   <A>(predicate: Predicate<A>) =>
   <K>(fa: ReadonlyMap<K, A>) =>
-    _filter(fa, predicate)
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -645,7 +467,7 @@ export const filter: {
  */
 export const filterMap: <A, B>(f: (a: A) => Option<B>) => <K>(fa: ReadonlyMap<K, A>) => ReadonlyMap<K, B> =
   (f) => (fa) =>
-    _filterMap(fa, f)
+    { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -654,7 +476,7 @@ export const filterMap: <A, B>(f: (a: A) => Option<B>) => <K>(fa: ReadonlyMap<K,
  * @category mapping
  * @since 2.5.0
  */
-export const map: <A, B>(f: (a: A) => B) => <K>(fa: ReadonlyMap<K, A>) => ReadonlyMap<K, B> = (f) => (fa) => _map(fa, f)
+export const map: <A, B>(f: (a: A) => B) => <K>(fa: ReadonlyMap<K, A>) => ReadonlyMap<K, B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category mapping
@@ -662,7 +484,7 @@ export const map: <A, B>(f: (a: A) => B) => <K>(fa: ReadonlyMap<K, A>) => Readon
  */
 export const mapWithIndex: <K, A, B>(f: (k: K, a: A) => B) => (fa: ReadonlyMap<K, A>) => ReadonlyMap<K, B> =
   (f) => (fa) =>
-    _mapWithIndex(fa, f)
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -679,7 +501,7 @@ export const partition: {
 } =
   <A>(predicate: Predicate<A>) =>
   <K>(fa: ReadonlyMap<K, A>) =>
-    _partition(fa, predicate)
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -687,7 +509,7 @@ export const partition: {
  */
 export const partitionMap: <A, B, C>(
   f: (a: A) => Either<B, C>
-) => <K>(fa: ReadonlyMap<K, A>) => Separated<ReadonlyMap<K, B>, ReadonlyMap<K, C>> = (f) => (fa) => _partitionMap(fa, f)
+) => <K>(fa: ReadonlyMap<K, A>) => Separated<ReadonlyMap<K, B>, ReadonlyMap<K, C>> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -696,19 +518,7 @@ export const partitionMap: <A, B, C>(
 export const separate = <K, A, B>(
   fa: ReadonlyMap<K, Either<A, B>>
 ): Separated<ReadonlyMap<K, A>, ReadonlyMap<K, B>> => {
-  const left = new Map<K, A>()
-  const right = new Map<K, B>()
-  const entries = fa.entries()
-  let e: Next<readonly [K, Either<A, B>]>
-  while (!(e = entries.next()).done) {
-    const [k, ei] = e.value
-    if (_.isLeft(ei)) {
-      left.set(k, ei.left)
-    } else {
-      right.set(k, ei.right)
-    }
-  }
-  return separated(left, right)
+    throw new Error("STUB");
 }
 
 /**
@@ -736,7 +546,7 @@ declare module './HKT' {
 export const getUnionSemigroup = <K, A>(E: Eq<K>, S: Semigroup<A>): Semigroup<ReadonlyMap<K, A>> => {
   const unionES = union(E, S)
   return {
-    concat: (first, second) => unionES(second)(first)
+    concat: (first, second) => { throw new Error("STUB"); }
   }
 }
 
@@ -744,20 +554,14 @@ export const getUnionSemigroup = <K, A>(E: Eq<K>, S: Semigroup<A>): Semigroup<Re
  * @category instances
  * @since 2.11.0
  */
-export const getUnionMonoid = <K, A>(E: Eq<K>, S: Semigroup<A>): Monoid<ReadonlyMap<K, A>> => ({
-  concat: getUnionSemigroup(E, S).concat,
-  empty
-})
+export const getUnionMonoid = <K, A>(E: Eq<K>, S: Semigroup<A>): Monoid<ReadonlyMap<K, A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
  * @since 2.11.0
  */
 export const getIntersectionSemigroup = <K, A>(E: Eq<K>, S: Semigroup<A>): Semigroup<ReadonlyMap<K, A>> => {
-  const intersectionES = intersection(E, S)
-  return {
-    concat: (first, second) => intersectionES(second)(first)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -766,34 +570,14 @@ export const getIntersectionSemigroup = <K, A>(E: Eq<K>, S: Semigroup<A>): Semig
  */
 export const getDifferenceMagma =
   <K>(E: Eq<K>) =>
-  <A>(): Magma<ReadonlyMap<K, A>> => {
-    const differenceE = difference(E)
-    return {
-      concat: (first, second) => differenceE(second)(first)
-    }
-  }
+  { throw new Error("STUB"); }
 
 /**
  * @category filtering
  * @since 2.5.0
  */
 export function getFilterableWithIndex<K = never>(): FilterableWithIndex2C<URI, K, K> {
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    mapWithIndex: _mapWithIndex,
-    compact,
-    separate,
-    filter: _filter,
-    filterMap: _filterMap,
-    partition: _partition,
-    partitionMap: _partitionMap,
-    partitionMapWithIndex: _partitionMapWithIndex,
-    partitionWithIndex: _partitionWithIndex,
-    filterMapWithIndex: _filterMapWithIndex,
-    filterWithIndex: _filterWithIndex
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -815,12 +599,7 @@ export const flap = /*#__PURE__*/ flap_(Functor)
  * @category instances
  * @since 2.10.0
  */
-export const getFunctorWithIndex = <K = never>(): FunctorWithIndex2C<URI, K, K> => ({
-  URI,
-  _E: undefined as any,
-  map: _map,
-  mapWithIndex: _mapWithIndex
-})
+export const getFunctorWithIndex = <K = never>(): FunctorWithIndex2C<URI, K, K> => { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -853,7 +632,7 @@ export const Filterable: Filterable2<URI> = {
  */
 export const reduce = <K>(O: Ord<K>): (<B, A>(b: B, f: (b: B, a: A) => B) => (m: ReadonlyMap<K, A>) => B) => {
   const reduceWithIndexO = reduceWithIndex(O)
-  return (b, f) => reduceWithIndexO(b, (_, b, a) => f(b, a))
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -863,8 +642,7 @@ export const reduce = <K>(O: Ord<K>): (<B, A>(b: B, f: (b: B, a: A) => B) => (m:
 export const foldMap = <K>(O: Ord<K>): (<M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (m: ReadonlyMap<K, A>) => M) => {
   const foldMapWithIndexO = foldMapWithIndex(O)
   return (M) => {
-    const foldMapWithIndexOM = foldMapWithIndexO(M)
-    return (f) => foldMapWithIndexOM((_, a) => f(a))
+      throw new Error("STUB");
   }
 }
 
@@ -874,7 +652,7 @@ export const foldMap = <K>(O: Ord<K>): (<M>(M: Monoid<M>) => <A>(f: (a: A) => M)
  */
 export const reduceRight = <K>(O: Ord<K>): (<B, A>(b: B, f: (a: A, b: B) => B) => (m: ReadonlyMap<K, A>) => B) => {
   const reduceRightWithIndexO = reduceRightWithIndex(O)
-  return (b, f) => reduceRightWithIndexO(b, (_, b, a) => f(b, a))
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -888,12 +666,11 @@ export const getFoldable = <K>(O: Ord<K>): Foldable2C<URI, K> => {
   return {
     URI,
     _E: undefined as any,
-    reduce: (fa, b, f) => pipe(fa, reduceO(b, f)),
+    reduce: (fa, b, f) => { throw new Error("STUB"); },
     foldMap: (M) => {
-      const foldMapOM = foldMapO(M)
-      return (fa, f) => pipe(fa, foldMapOM(f))
+        throw new Error("STUB");
     },
-    reduceRight: (fa, b, f) => pipe(fa, reduceRightO(b, f))
+    reduceRight: (fa, b, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -905,13 +682,7 @@ export const reduceWithIndex = <K>(
   O: Ord<K>
 ): (<B, A>(b: B, f: (k: K, b: B, a: A) => B) => (m: ReadonlyMap<K, A>) => B) => {
   const keysO = keys(O)
-  return (b, f) => (m) => {
-    let out = b
-    for (const k of keysO(m)) {
-      out = f(k, out, m.get(k)!)
-    }
-    return out
-  }
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -922,13 +693,7 @@ export const foldMapWithIndex = <K>(
   O: Ord<K>
 ): (<M>(M: Monoid<M>) => <A>(f: (k: K, a: A) => M) => (m: ReadonlyMap<K, A>) => M) => {
   const keysO = keys(O)
-  return (M) => (f) => (m) => {
-    let out = M.empty
-    for (const k of keysO(m)) {
-      out = M.concat(out, f(k, m.get(k)!))
-    }
-    return out
-  }
+  return (M) => { throw new Error("STUB"); }
 }
 
 /**
@@ -939,16 +704,7 @@ export const reduceRightWithIndex = <K>(
   O: Ord<K>
 ): (<B, A>(b: B, f: (k: K, a: A, b: B) => B) => (m: ReadonlyMap<K, A>) => B) => {
   const keysO = keys(O)
-  return (b, f) => (m) => {
-    let out = b
-    const ks = keysO(m)
-    const len = ks.length
-    for (let i = len - 1; i >= 0; i--) {
-      const k = ks[i]
-      out = f(k, m.get(k)!, out)
-    }
-    return out
-  }
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -966,12 +722,11 @@ export const getFoldableWithIndex = <K>(O: Ord<K>): FoldableWithIndex2C<URI, K, 
     reduce: F.reduce,
     foldMap: F.foldMap,
     reduceRight: F.reduceRight,
-    reduceWithIndex: (fa, b, f) => pipe(fa, reduceWithIndexO(b, f)),
+    reduceWithIndex: (fa, b, f) => { throw new Error("STUB"); },
     foldMapWithIndex: (M) => {
-      const foldMapWithIndexOM = foldMapWithIndexO(M)
-      return (fa, f) => pipe(fa, foldMapWithIndexOM(f))
+        throw new Error("STUB");
     },
-    reduceRightWithIndex: (fa, b, f) => pipe(fa, reduceRightWithIndexO(b, f))
+    reduceRightWithIndex: (fa, b, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -1005,30 +760,19 @@ export const getTraversableWithIndex = <K>(O: Ord<K>): TraversableWithIndex2C<UR
     F: Applicative<F>
   ): (<A, B>(ta: ReadonlyMap<K, A>, f: (k: K, a: A) => HKT<F, B>) => HKT<F, ReadonlyMap<K, B>>) => {
     return <A, B>(ta: ReadonlyMap<K, A>, f: (k: K, a: A) => HKT<F, B>) => {
-      let fm: HKT<F, Map<K, B>> = F.of(new Map())
-      const ks = keysO(ta)
-      const len = ks.length
-      for (let i = 0; i < len; i++) {
-        const key = ks[i]
-        const a = ta.get(key)!
-        fm = F.ap(
-          F.map(fm, (m) => (b: B) => m.set(key, b)),
-          f(key, a)
-        )
-      }
-      return fm
+        throw new Error("STUB");
     }
   }
   const traverse = <F>(
     F: Applicative<F>
   ): (<A, B>(ta: ReadonlyMap<K, A>, f: (a: A) => HKT<F, B>) => HKT<F, ReadonlyMap<K, B>>) => {
     const traverseWithIndexF = traverseWithIndex(F)
-    return (ta, f) => traverseWithIndexF(ta, (_, a) => f(a))
+    return (ta, f) => { throw new Error("STUB"); }
   }
 
   const sequence = <F>(F: Applicative<F>): (<A>(ta: ReadonlyMap<K, HKT<F, A>>) => HKT<F, ReadonlyMap<K, A>>) => {
     const traverseWithIndexF = traverseWithIndex(F)
-    return (ta) => traverseWithIndexF(ta, SK)
+    return (ta) => { throw new Error("STUB"); }
   }
   return {
     URI,
@@ -1052,30 +796,7 @@ export const getTraversableWithIndex = <K>(O: Ord<K>): TraversableWithIndex2C<UR
  * @since 2.5.0
  */
 export function getWitherable<K>(O: Ord<K>): Witherable2C<URI, K> & TraversableWithIndex2C<URI, K, K> {
-  const TWI = getTraversableWithIndex(O)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    compact,
-    separate,
-    filter: _filter,
-    filterMap: _filterMap,
-    partition: _partition,
-    partitionMap: _partitionMap,
-    reduce: TWI.reduce,
-    foldMap: TWI.foldMap,
-    reduceRight: TWI.reduceRight,
-    traverse: TWI.traverse,
-    sequence: TWI.sequence,
-    mapWithIndex: _mapWithIndex,
-    reduceWithIndex: TWI.reduceWithIndex,
-    foldMapWithIndex: TWI.foldMapWithIndex,
-    reduceRightWithIndex: TWI.reduceRightWithIndex,
-    traverseWithIndex: TWI.traverseWithIndex,
-    wilt: wiltDefault(TWI, Compactable),
-    wither: witherDefault(TWI, Compactable)
-  }
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -1090,35 +811,7 @@ export const union = <K, A>(
   M: Magma<A>
 ): ((second: ReadonlyMap<K, A>) => (first: ReadonlyMap<K, A>) => ReadonlyMap<K, A>) => {
   const lookupE = lookup(E)
-  return (second) => (first) => {
-    if (isEmpty(first)) {
-      return second
-    }
-    if (isEmpty(second)) {
-      return first
-    }
-    const out: Map<K, A> = new Map()
-    const firstEntries = first.entries()
-    let e: Next<readonly [K, A]>
-    while (!(e = firstEntries.next()).done) {
-      const [k, a] = e.value
-      const oka = lookupE(k)(second)
-      if (_.isSome(oka)) {
-        out.set(k, M.concat(a, oka.value))
-      } else {
-        out.set(k, a)
-      }
-    }
-    const secondEntries = second.entries()
-    while (!(e = secondEntries.next()).done) {
-      const [k, a] = e.value
-      const oka = lookupE(k)(out)
-      if (_.isNone(oka)) {
-        out.set(k, a)
-      }
-    }
-    return out
-  }
+  return (second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1129,22 +822,7 @@ export const intersection = <K, A>(
   M: Magma<A>
 ): ((second: ReadonlyMap<K, A>) => (first: ReadonlyMap<K, A>) => ReadonlyMap<K, A>) => {
   const lookupE = lookup(E)
-  return (second) => (first) => {
-    if (isEmpty(first) || isEmpty(second)) {
-      return empty
-    }
-    const out: Map<K, A> = new Map()
-    const entries = first.entries()
-    let e: Next<readonly [K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      const oka = lookupE(k)(second)
-      if (_.isSome(oka)) {
-        out.set(k, M.concat(a, oka.value))
-      }
-    }
-    return out
-  }
+  return (second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1155,31 +833,7 @@ export const difference = <K>(
 ): (<A>(_second: ReadonlyMap<K, A>) => (first: ReadonlyMap<K, A>) => ReadonlyMap<K, A>) => {
   const memberE = member(E)
   return <A>(second: ReadonlyMap<K, A>) =>
-    (first: ReadonlyMap<K, A>) => {
-      if (isEmpty(first)) {
-        return second
-      }
-      if (isEmpty(second)) {
-        return first
-      }
-      const out: Map<K, A> = new Map()
-      const firstEntries = first.entries()
-      let e: Next<readonly [K, A]>
-      while (!(e = firstEntries.next()).done) {
-        const [k, a] = e.value
-        if (!memberE(k)(second)) {
-          out.set(k, a)
-        }
-      }
-      const secondEntries = second.entries()
-      while (!(e = secondEntries.next()).done) {
-        const [k, a] = e.value
-        if (!memberE(k)(first)) {
-          out.set(k, a)
-        }
-      }
-      return out
-    }
+    { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------

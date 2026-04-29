@@ -79,7 +79,7 @@ export const elem: <A>(E: Eq<A>) => {
 export const keys =
   <K>(O: Ord<K>) =>
   <A>(m: Map<K, A>): Array<K> =>
-    Array.from(m.keys()).sort(O.compare)
+    { throw new Error("STUB"); }
 
 /**
  * Get a sorted `Array` of the values contained in a `Map`.
@@ -89,7 +89,7 @@ export const keys =
 export const values =
   <A>(O: Ord<A>) =>
   <K>(m: Map<K, A>): Array<A> =>
-    Array.from(m.values()).sort(O.compare)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -97,14 +97,7 @@ export const values =
 export function collect<K>(O: Ord<K>): <A, B>(f: (k: K, a: A) => B) => (m: Map<K, A>) => Array<B> {
   const keysO = keys(O)
   return <A, B>(f: (k: K, a: A) => B) =>
-    (m: Map<K, A>): Array<B> => {
-      const out: Array<B> = []
-      const ks = keysO(m)
-      for (const key of ks) {
-        out.push(f(key, m.get(key)!))
-      }
-      return out
-    }
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -113,7 +106,7 @@ export function collect<K>(O: Ord<K>): <A, B>(f: (k: K, a: A) => B) => (m: Map<K
  * @since 2.0.0
  */
 export function toArray<K>(O: Ord<K>): <A>(m: Map<K, A>) => Array<[K, A]> {
-  return collect(O)((k, a) => [k, a])
+  return collect(O)((k, a) => { throw new Error("STUB"); })
 }
 
 /**
@@ -126,9 +119,7 @@ export function toUnfoldable<K, F>(ord: Ord<K>, U: Unfoldable<F>): <A>(d: Map<K,
 export function toUnfoldable<K, F>(ord: Ord<K>, U: Unfoldable<F>): <A>(d: Map<K, A>) => HKT<F, [K, A]> {
   const toArrayO = toArray(ord)
   return (d) => {
-    const kas = toArrayO(d)
-    const len = kas.length
-    return U.unfold(0, (b) => (b < len ? _.some([kas[b], b + 1]) : _.none))
+      throw new Error("STUB");
   }
 }
 
@@ -138,23 +129,7 @@ export function toUnfoldable<K, F>(ord: Ord<K>, U: Unfoldable<F>): <A>(d: Map<K,
  * @since 2.0.0
  */
 export const upsertAt = <K>(E: Eq<K>): (<A>(k: K, a: A) => (m: Map<K, A>) => Map<K, A>) => {
-  const lookupWithKeyE = lookupWithKey(E)
-  return (k, a) => {
-    const lookupWithKeyEk = lookupWithKeyE(k)
-    return (m) => {
-      const found = lookupWithKeyEk(m)
-      if (_.isNone(found)) {
-        const out = new Map(m)
-        out.set(k, a)
-        return out
-      } else if (found.value[1] !== a) {
-        const out = new Map(m)
-        out.set(found.value[0], a)
-        return out
-      }
-      return m
-    }
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -164,15 +139,7 @@ export const upsertAt = <K>(E: Eq<K>): (<A>(k: K, a: A) => (m: Map<K, A>) => Map
  */
 export const deleteAt = <K>(E: Eq<K>): ((k: K) => <A>(m: Map<K, A>) => Map<K, A>) => {
   const lookupWithKeyE = lookupWithKey(E)
-  return (k) => (m) => {
-    const found = lookupWithKeyE(k, m)
-    if (_.isSome(found)) {
-      const r = new Map(m)
-      r.delete(found.value[0])
-      return r
-    }
-    return m
-  }
+  return (k) => { throw new Error("STUB"); }
 }
 
 /**
@@ -180,7 +147,7 @@ export const deleteAt = <K>(E: Eq<K>): ((k: K) => <A>(m: Map<K, A>) => Map<K, A>
  */
 export const updateAt = <K>(E: Eq<K>): (<A>(k: K, a: A) => (m: Map<K, A>) => Option<Map<K, A>>) => {
   const modifyAtE = modifyAt(E)
-  return (k, a) => modifyAtE(k, () => a)
+  return (k, a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -188,15 +155,7 @@ export const updateAt = <K>(E: Eq<K>): (<A>(k: K, a: A) => (m: Map<K, A>) => Opt
  */
 export const modifyAt = <K>(E: Eq<K>): (<A>(k: K, f: (a: A) => A) => (m: Map<K, A>) => Option<Map<K, A>>) => {
   const lookupWithKeyE = lookupWithKey(E)
-  return (k, f) => (m) => {
-    const found = lookupWithKeyE(k, m)
-    if (_.isNone(found)) {
-      return _.none
-    }
-    const r = new Map(m)
-    r.set(found.value[0], f(found.value[1]))
-    return _.some(r)
-  }
+  return (k, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -208,12 +167,7 @@ export function pop<K>(E: Eq<K>): (k: K) => <A>(m: Map<K, A>) => Option<[A, Map<
   const lookupE = lookup(E)
   const deleteAtE = deleteAt(E)
   return (k) => {
-    const deleteAtEk = deleteAtE(k)
-    return (m) =>
-      pipe(
-        lookupE(k, m),
-        O.map((a) => [a, deleteAtEk(m)])
-      )
+      throw new Error("STUB");
   }
 }
 
@@ -234,19 +188,7 @@ export function lookupWithKey<K>(
   E: Eq<K>
 ): <A>(k: K, m?: Map<K, A>) => Option<[K, A]> | ((m: Map<K, A>) => Option<[K, A]>) {
   return <A>(k: K, m?: Map<K, A>) => {
-    if (m === undefined) {
-      const lookupWithKeyE = lookupWithKey(E)
-      return (m) => lookupWithKeyE(k, m)
-    }
-    const entries = m.entries()
-    let e: Next<[K, A]>
-    while (!(e = entries.next()).done) {
-      const [ka, a] = e.value
-      if (E.equals(ka, k)) {
-        return _.some([ka, a])
-      }
-    }
-    return _.none
+      throw new Error("STUB");
   }
 }
 
@@ -291,26 +233,8 @@ export function getMonoid<K, A>(SK: Eq<K>, SA: Semigroup<A>): Monoid<Map<K, A>> 
   const lookupWithKeyS = lookupWithKey(SK)
   return {
     concat: (mx, my) => {
-      if (isEmpty(mx)) {
-        return my
-      }
-      if (isEmpty(my)) {
-        return mx
-      }
-      const r = new Map(mx)
-      const entries = my.entries()
-      let e: Next<[K, A]>
-      while (!(e = entries.next()).done) {
-        const [k, a] = e.value
-        const mxOptA = lookupWithKeyS(k, mx)
-        if (_.isSome(mxOptA)) {
-          r.set(mxOptA.value[0], SA.concat(mxOptA.value[1], a))
-        } else {
-          r.set(k, a)
-        }
-      }
-      return r
-    },
+          throw new Error("STUB");
+      },
     empty: new Map()
   }
 }
@@ -347,16 +271,7 @@ export function fromFoldable<F extends URIS, K, A>(
 export function fromFoldable<F, K, A>(E: Eq<K>, M: Magma<A>, F: Foldable<F>): (fka: HKT<F, [K, A]>) => Map<K, A>
 export function fromFoldable<F, K, A>(E: Eq<K>, M: Magma<A>, F: Foldable<F>): (fka: HKT<F, [K, A]>) => Map<K, A> {
   return (fka: HKT<F, [K, A]>) => {
-    const lookupWithKeyE = lookupWithKey(E)
-    return F.reduce<[K, A], Map<K, A>>(fka, new Map<K, A>(), (b, [k, a]) => {
-      const bOpt = lookupWithKeyE(k, b)
-      if (_.isSome(bOpt)) {
-        b.set(bOpt.value[0], M.concat(bOpt.value[1], a))
-      } else {
-        b.set(k, a)
-      }
-      return b
-    })
+      throw new Error("STUB");
   }
 }
 
@@ -377,20 +292,7 @@ const _mapWithIndex = <K, A, B>(fa: Map<K, A>, f: (k: K, a: A) => B): Map<K, B> 
 export const partitionMapWithIndex =
   <K, A, B, C>(f: (k: K, a: A) => Either<B, C>) =>
   (fa: Map<K, A>): Separated<Map<K, B>, Map<K, C>> => {
-    const left = new Map<K, B>()
-    const right = new Map<K, C>()
-    const entries = fa.entries()
-    let e: Next<[K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      const ei = f(k, a)
-      if (_.isLeft(ei)) {
-        left.set(k, ei.left)
-      } else {
-        right.set(k, ei.right)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 
 /**
@@ -409,19 +311,7 @@ export function partitionWithIndex<K, A>(
   predicateWithIndex: (k: K, a: A) => boolean
 ): (fa: Map<K, A>) => Separated<Map<K, A>, Map<K, A>> {
   return (fa: Map<K, A>) => {
-    const left = new Map<K, A>()
-    const right = new Map<K, A>()
-    const entries = fa.entries()
-    let e: Next<[K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      if (predicateWithIndex(k, a)) {
-        right.set(k, a)
-      } else {
-        left.set(k, a)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 }
 
@@ -431,17 +321,7 @@ export function partitionWithIndex<K, A>(
 export const filterMapWithIndex =
   <K, A, B>(f: (k: K, a: A) => Option<B>) =>
   (fa: Map<K, A>): Map<K, B> => {
-    const m = new Map<K, B>()
-    const entries = fa.entries()
-    let e: Next<[K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      const o = f(k, a)
-      if (_.isSome(o)) {
-        m.set(k, o.value)
-      }
-    }
-    return m
+      throw new Error("STUB");
   }
 
 /**
@@ -452,26 +332,17 @@ export function filterWithIndex<K, A>(p: (k: K, a: A) => boolean): <B extends A>
 export function filterWithIndex<K, A>(p: (k: K, a: A) => boolean): (m: Map<K, A>) => Map<K, A>
 export function filterWithIndex<K, A>(p: (k: K, a: A) => boolean): (m: Map<K, A>) => Map<K, A> {
   return (m: Map<K, A>) => {
-    const out = new Map<K, A>()
-    const entries = m.entries()
-    let e: Next<[K, A]>
-    while (!(e = entries.next()).done) {
-      const [k, a] = e.value
-      if (p(k, a)) {
-        out.set(k, a)
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 }
 
-const _map: Functor2<URI>['map'] = (fa, f) => _mapWithIndex(fa, (_, a) => f(a))
+const _map: Functor2<URI>['map'] = (fa, f) => _mapWithIndex(fa, (_, a) => { throw new Error("STUB"); })
 const _filter: Filterable2<URI>['filter'] = <K, A>(fa: Map<K, A>, p: Predicate<A>) =>
-  _filterWithIndex(fa, (_, a) => p(a))
-const _filterMap: Filterable2<URI>['filterMap'] = (fa, f) => _filterMapWithIndex(fa, (_, a) => f(a))
+  _filterWithIndex(fa, (_, a) => { throw new Error("STUB"); })
+const _filterMap: Filterable2<URI>['filterMap'] = (fa, f) => _filterMapWithIndex(fa, (_, a) => { throw new Error("STUB"); })
 const _partition: Filterable2<URI>['partition'] = <K, A>(fa: Map<K, A>, predicate: Predicate<A>) =>
-  _partitionWithIndex(fa, (_, a) => predicate(a))
-const _partitionMap: Filterable2<URI>['partitionMap'] = (fa, f) => _partitionMapWithIndex(fa, (_, a) => f(a))
+  _partitionWithIndex(fa, (_, a) => { throw new Error("STUB"); })
+const _partitionMap: Filterable2<URI>['partitionMap'] = (fa, f) => _partitionMapWithIndex(fa, (_, a) => { throw new Error("STUB"); })
 const _filterWithIndex = <K, A>(fa: Map<K, A>, p: (k: K, a: A) => boolean) => pipe(fa, filterWithIndex(p))
 const _filterMapWithIndex = <K, A, B>(fa: Map<K, A>, f: (k: K, a: A) => Option<B>) => pipe(fa, filterMapWithIndex(f))
 const _partitionWithIndex = <K, A>(fa: Map<K, A>, p: (k: K, a: A) => boolean) => pipe(fa, partitionWithIndex(p))
@@ -506,14 +377,14 @@ export const filter: {
 } =
   <A>(predicate: Predicate<A>) =>
   <K>(fa: Map<K, A>) =>
-    _filter(fa, predicate)
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
  * @since 2.0.0
  */
 export const filterMap: <A, B>(f: (a: A) => Option<B>) => <K>(fa: Map<K, A>) => Map<K, B> = (f) => (fa) =>
-  _filterMap(fa, f)
+  { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -522,14 +393,14 @@ export const filterMap: <A, B>(f: (a: A) => Option<B>) => <K>(fa: Map<K, A>) => 
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => <K>(fa: Map<K, A>) => Map<K, B> = (f) => (fa) => _map(fa, f)
+export const map: <A, B>(f: (a: A) => B) => <K>(fa: Map<K, A>) => Map<K, B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category mapping
  * @since 2.7.1
  */
 export const mapWithIndex: <K, A, B>(f: (k: K, a: A) => B) => (fa: Map<K, A>) => Map<K, B> = (f) => (fa) =>
-  _mapWithIndex(fa, f)
+  { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -542,7 +413,7 @@ export const partition: {
 } =
   <A>(predicate: Predicate<A>) =>
   <K>(fa: Map<K, A>) =>
-    _partition(fa, predicate)
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -550,26 +421,14 @@ export const partition: {
  */
 export const partitionMap: <A, B, C>(
   f: (a: A) => Either<B, C>
-) => <K>(fa: Map<K, A>) => Separated<Map<K, B>, Map<K, C>> = (f) => (fa) => _partitionMap(fa, f)
+) => <K>(fa: Map<K, A>) => Separated<Map<K, B>, Map<K, C>> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category filtering
  * @since 2.0.0
  */
 export const separate = <K, A, B>(fa: Map<K, Either<A, B>>): Separated<Map<K, A>, Map<K, B>> => {
-  const left = new Map<K, A>()
-  const right = new Map<K, B>()
-  const entries = fa.entries()
-  let e: Next<[K, Either<A, B>]>
-  while (!(e = entries.next()).done) {
-    const [k, ei] = e.value
-    if (_.isLeft(ei)) {
-      left.set(k, ei.left)
-    } else {
-      right.set(k, ei.right)
-    }
-  }
-  return separated(left, right)
+    throw new Error("STUB");
 }
 
 /**
@@ -597,7 +456,7 @@ declare module './HKT' {
 export const getUnionSemigroup = <K, A>(E: Eq<K>, S: Semigroup<A>): Semigroup<Map<K, A>> => {
   const unionES = union(E, S)
   return {
-    concat: (first, second) => unionES(second)(first)
+    concat: (first, second) => { throw new Error("STUB"); }
   }
 }
 
@@ -605,20 +464,14 @@ export const getUnionSemigroup = <K, A>(E: Eq<K>, S: Semigroup<A>): Semigroup<Ma
  * @category instances
  * @since 2.11.0
  */
-export const getUnionMonoid = <K, A>(E: Eq<K>, S: Semigroup<A>): Monoid<Map<K, A>> => ({
-  concat: getUnionSemigroup(E, S).concat,
-  empty: new Map()
-})
+export const getUnionMonoid = <K, A>(E: Eq<K>, S: Semigroup<A>): Monoid<Map<K, A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
  * @since 2.11.0
  */
 export const getIntersectionSemigroup = <K, A>(E: Eq<K>, S: Semigroup<A>): Semigroup<Map<K, A>> => {
-  const intersectionES = intersection(E, S)
-  return {
-    concat: (first, second) => intersectionES(second)(first)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -627,34 +480,14 @@ export const getIntersectionSemigroup = <K, A>(E: Eq<K>, S: Semigroup<A>): Semig
  */
 export const getDifferenceMagma =
   <K>(E: Eq<K>) =>
-  <A>(): Magma<Map<K, A>> => {
-    const differenceE = difference(E)
-    return {
-      concat: (first, second) => differenceE(second)(first)
-    }
-  }
+  { throw new Error("STUB"); }
 
 /**
  * @category filtering
  * @since 2.0.0
  */
 export function getFilterableWithIndex<K = never>(): FilterableWithIndex2C<URI, K, K> {
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    mapWithIndex: _mapWithIndex,
-    compact,
-    separate,
-    filter: _filter,
-    filterMap: _filterMap,
-    partition: _partition,
-    partitionMap: _partitionMap,
-    partitionMapWithIndex: _partitionMapWithIndex,
-    partitionWithIndex: _partitionWithIndex,
-    filterMapWithIndex: _filterMapWithIndex,
-    filterWithIndex: _filterWithIndex
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -662,30 +495,7 @@ export function getFilterableWithIndex<K = never>(): FilterableWithIndex2C<URI, 
  * @since 2.0.0
  */
 export function getWitherable<K>(O: Ord<K>): Witherable2C<URI, K> & TraversableWithIndex2C<URI, K, K> {
-  const TWI = getTraversableWithIndex(O)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    compact,
-    separate,
-    filter: _filter,
-    filterMap: _filterMap,
-    partition: _partition,
-    partitionMap: _partitionMap,
-    reduce: TWI.reduce,
-    foldMap: TWI.foldMap,
-    reduceRight: TWI.reduceRight,
-    traverse: TWI.traverse,
-    sequence: TWI.sequence,
-    mapWithIndex: _mapWithIndex,
-    reduceWithIndex: TWI.reduceWithIndex,
-    foldMapWithIndex: TWI.foldMapWithIndex,
-    reduceRightWithIndex: TWI.reduceRightWithIndex,
-    traverseWithIndex: TWI.traverseWithIndex,
-    wilt: wiltDefault(TWI, Compactable),
-    wither: witherDefault(TWI, Compactable)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -760,28 +570,17 @@ export const getTraversableWithIndex = <K>(O: Ord<K>): TraversableWithIndex2C<UR
     F: Applicative<F>
   ): (<A, B>(ta: Map<K, A>, f: (k: K, a: A) => HKT<F, B>) => HKT<F, Map<K, B>>) => {
     return <A, B>(ta: Map<K, A>, f: (k: K, a: A) => HKT<F, B>) => {
-      let fm: HKT<F, Map<K, B>> = F.of(new Map())
-      const ks = keysO(ta)
-      const len = ks.length
-      for (let i = 0; i < len; i++) {
-        const key = ks[i]
-        const a = ta.get(key)!
-        fm = F.ap(
-          F.map(fm, (m) => (b: B) => m.set(key, b)),
-          f(key, a)
-        )
-      }
-      return fm
+        throw new Error("STUB");
     }
   }
   const traverse = <F>(F: Applicative<F>): (<A, B>(ta: Map<K, A>, f: (a: A) => HKT<F, B>) => HKT<F, Map<K, B>>) => {
     const traverseWithIndexF = traverseWithIndex(F)
-    return (ta, f) => traverseWithIndexF(ta, (_, a) => f(a))
+    return (ta, f) => { throw new Error("STUB"); }
   }
 
   const sequence = <F>(F: Applicative<F>): (<A>(ta: Map<K, HKT<F, A>>) => HKT<F, Map<K, A>>) => {
     const traverseWithIndexF = traverseWithIndex(F)
-    return (ta) => traverseWithIndexF(ta, (_, a) => a)
+    return (ta) => { throw new Error("STUB"); }
   }
   return {
     URI,
@@ -851,15 +650,7 @@ const copy = <K, A>(m: Map<K, A>): Map<K, A> => new Map(m)
  */
 export const union = <K, A>(E: Eq<K>, M: Magma<A>): ((second: Map<K, A>) => (first: Map<K, A>) => Map<K, A>) => {
   const unionEM = RM.union(E, M)
-  return (second) => (first) => {
-    if (isEmpty(first)) {
-      return copy(second)
-    }
-    if (isEmpty(second)) {
-      return copy(first)
-    }
-    return unionEM(second)(first) as any
-  }
+  return (second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -867,12 +658,7 @@ export const union = <K, A>(E: Eq<K>, M: Magma<A>): ((second: Map<K, A>) => (fir
  */
 export const intersection = <K, A>(E: Eq<K>, M: Magma<A>): ((second: Map<K, A>) => (first: Map<K, A>) => Map<K, A>) => {
   const intersectionEM = RM.intersection(E, M)
-  return (second) => (first) => {
-    if (isEmpty(first) || isEmpty(second)) {
-      return new Map()
-    }
-    return intersectionEM(second)(first) as any
-  }
+  return (second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -881,15 +667,7 @@ export const intersection = <K, A>(E: Eq<K>, M: Magma<A>): ((second: Map<K, A>) 
 export const difference = <K>(E: Eq<K>): (<A>(_second: Map<K, A>) => (first: Map<K, A>) => Map<K, A>) => {
   const differenceE = RM.difference(E)
   return <A>(second: Map<K, A>) =>
-    (first: Map<K, A>) => {
-      if (isEmpty(first)) {
-        return copy(second)
-      }
-      if (isEmpty(second)) {
-        return copy(first)
-      }
-      return differenceE(second)(first) as any
-    }
+    { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------

@@ -39,7 +39,7 @@ export interface Magma<A> {
  * @since 2.11.0
  */
 export const reverse = <A>(M: Magma<A>): Magma<A> => ({
-  concat: (first, second) => M.concat(second, first)
+  concat: (first, second) => { throw new Error("STUB"); }
 })
 
 /**
@@ -47,27 +47,21 @@ export const reverse = <A>(M: Magma<A>): Magma<A> => ({
  */
 export const filterFirst =
   <A>(predicate: Predicate<A>) =>
-  (M: Magma<A>): Magma<A> => ({
-    concat: (first, second) => (predicate(first) ? M.concat(first, second) : second)
-  })
+  { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
  */
 export const filterSecond =
   <A>(predicate: Predicate<A>) =>
-  (M: Magma<A>): Magma<A> => ({
-    concat: (first, second) => (predicate(second) ? M.concat(first, second) : first)
-  })
+  { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
  */
 export const endo =
   <A>(f: Endomorphism<A>) =>
-  (M: Magma<A>): Magma<A> => ({
-    concat: (first, second) => M.concat(f(first), f(second))
-  })
+  { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // utils
@@ -91,5 +85,4 @@ export const endo =
 export const concatAll =
   <A>(M: Magma<A>) =>
   (startWith: A) =>
-  (as: ReadonlyArray<A>): A =>
-    as.reduce((a, acc) => M.concat(a, acc), startWith)
+  { throw new Error("STUB"); }

@@ -42,7 +42,7 @@ declare module './HKT' {
  * @since 2.11.0
  */
 export const getSemigroup = <A = never>(): Semigroup<Endomorphism<A>> => ({
-  concat: (first, second) => flow(first, second)
+  concat: (first, second) => { throw new Error("STUB"); }
 })
 
 /**

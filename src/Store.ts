@@ -27,7 +27,7 @@ export interface Store<S, A> {
  * @since 2.0.0
  */
 export function seek<S>(s: S): <A>(wa: Store<S, A>) => Store<S, A> {
-  return (wa) => ({ peek: wa.peek, pos: s })
+    throw new Error("STUB");
 }
 
 /**
@@ -36,7 +36,7 @@ export function seek<S>(s: S): <A>(wa: Store<S, A>) => Store<S, A> {
  * @since 2.0.0
  */
 export function seeks<S>(f: Endomorphism<S>): <A>(wa: Store<S, A>) => Store<S, A> {
-  return (wa) => ({ peek: wa.peek, pos: f(wa.pos) })
+    throw new Error("STUB");
 }
 
 /**
@@ -45,7 +45,7 @@ export function seeks<S>(f: Endomorphism<S>): <A>(wa: Store<S, A>) => Store<S, A
  * @since 2.0.0
  */
 export function peeks<S>(f: Endomorphism<S>): <A>(wa: Store<S, A>) => A {
-  return (wa) => wa.peek(f(wa.pos))
+    throw new Error("STUB");
 }
 
 /**
@@ -70,27 +70,24 @@ export function experiment<F extends URIS>(
 ): <S>(f: (s: S) => Kind<F, S>) => <A>(wa: Store<S, A>) => Kind<F, A>
 export function experiment<F>(F: FunctorHKT<F>): <S>(f: (s: S) => HKT<F, S>) => <A>(wa: Store<S, A>) => HKT<F, A>
 export function experiment<F>(F: FunctorHKT<F>): <S>(f: (s: S) => HKT<F, S>) => <A>(wa: Store<S, A>) => HKT<F, A> {
-  return (f) => (wa) => F.map(f(wa.pos), (s) => wa.peek(s))
+    throw new Error("STUB");
 }
 
 /* istanbul ignore next */
 const _map: Functor2<URI>['map'] = (fa, f) => pipe(fa, map(f))
 /* istanbul ignore next */
-const _extend: Extend2<URI>['extend'] = (wa, f) => pipe(wa, extend(f))
+const _extend: Extend2<URI>['extend'] = (wa, f) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
  */
-export const extend: <E, A, B>(f: (wa: Store<E, A>) => B) => (wa: Store<E, A>) => Store<E, B> = (f) => (wa) => ({
-  peek: (s) => f({ peek: wa.peek, pos: s }),
-  pos: wa.pos
-})
+export const extend: <E, A, B>(f: (wa: Store<E, A>) => B) => (wa: Store<E, A>) => Store<E, B> = (f) => (wa) => { throw new Error("STUB"); }
 
 /**
  * @category Extract
  * @since 2.6.2
  */
-export const extract: <E, A>(wa: Store<E, A>) => A = (wa) => wa.peek(wa.pos)
+export const extract: <E, A>(wa: Store<E, A>) => A = (wa) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -104,10 +101,7 @@ export const duplicate: <E, A>(wa: Store<E, A>) => Store<E, Store<E, A>> = /*#__
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => <E>(fa: Store<E, A>) => Store<E, B> = (f) => (fa) => ({
-  peek: (s) => f(fa.peek(s)),
-  pos: fa.pos
-})
+export const map: <A, B>(f: (a: A) => B) => <E>(fa: Store<E, A>) => Store<E, B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category type lambdas

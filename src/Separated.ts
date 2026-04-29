@@ -54,7 +54,7 @@ const _bimap: Bifunctor2<URI>['bimap'] = (fa, g, f) => pipe(fa, bimap(g, f))
 export const map =
   <A, B>(f: (a: A) => B) =>
   <E>(fa: Separated<E, A>): Separated<E, B> =>
-    separated(left(fa), f(right(fa)))
+    { throw new Error("STUB"); }
 
 /**
  * Map a function over the first type argument of a bifunctor.
@@ -65,7 +65,7 @@ export const map =
 export const mapLeft =
   <E, G>(f: (e: E) => G) =>
   <A>(fa: Separated<E, A>): Separated<G, A> =>
-    separated(f(left(fa)), right(fa))
+    { throw new Error("STUB"); }
 
 /**
  * Map a pair of functions over the two type arguments of the bifunctor.
@@ -76,7 +76,7 @@ export const mapLeft =
 export const bimap =
   <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) =>
   (fa: Separated<E, A>): Separated<G, B> =>
-    separated(f(left(fa)), g(right(fa)))
+    { throw new Error("STUB"); }
 
 /**
  * @category type lambdas

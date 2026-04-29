@@ -132,7 +132,7 @@ export function map<F, G>(
   F: Functor<F>,
   G: Functor<G>
 ): <A, B>(f: (a: A) => B) => (fa: HKT<F, HKT<G, A>>) => HKT<F, HKT<G, B>> {
-  return (f) => (fa) => F.map(fa, (ga) => G.map(ga, f))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -151,7 +151,7 @@ export function flap<F extends URIS2>(
 export function flap<F extends URIS>(F: Functor1<F>): <A>(a: A) => <B>(fab: Kind<F, (a: A) => B>) => Kind<F, B>
 export function flap<F>(F: Functor<F>): <A>(a: A) => <B>(fab: HKT<F, (a: A) => B>) => HKT<F, B>
 export function flap<F>(F: Functor<F>): <A>(a: A) => <B>(fab: HKT<F, (a: A) => B>) => HKT<F, B> {
-  return (a) => (fab) => F.map(fab, (f) => f(a))
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -185,7 +185,7 @@ export function bindTo<F>(
 export function bindTo<F>(
   F: Functor<F>
 ): <N extends string>(name: N) => <A>(fa: HKT<F, A>) => HKT<F, { readonly [K in N]: A }> {
-  return (name) => (fa) => F.map(fa, (a) => ({ [name]: a } as any))
+  return (name) => { throw new Error("STUB"); }
 }
 
 /**
@@ -241,7 +241,7 @@ function let_<F>(
   name: Exclude<N, keyof A>,
   f: (a: A) => B
 ) => (fa: HKT<F, A>) => HKT<F, { readonly [K in keyof A | N]: K extends keyof A ? A[K] : B }> {
-  return (name, f) => (fa) => F.map(fa, (a) => Object.assign({}, a, { [name]: f(a) }) as any)
+  return (name, f) => { throw new Error("STUB"); }
 }
 
 export {
@@ -424,7 +424,7 @@ export function getFunctorComposition<F, G>(F: Functor<F>, G: Functor<G>): Funct
 export function getFunctorComposition<F, G>(F: Functor<F>, G: Functor<G>): FunctorComposition<F, G> {
   const _map = map(F, G)
   return {
-    map: (fga, f) => pipe(fga, _map(f))
+    map: (fga, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -442,7 +442,7 @@ export function as<F extends URIS>(F: Functor1<F>): <A, _>(self: Kind<F, _>, a: 
 export function as<F>(F: Functor<F>): <A, _>(self: HKT<F, _>, a: A) => HKT<F, A>
 /** @internal */
 export function as<F>(F: Functor<F>): <A, _>(self: HKT<F, _>, b: A) => HKT<F, A> {
-  return (self, b) => F.map(self, () => b)
+    throw new Error("STUB");
 }
 
 /** @internal */
@@ -459,6 +459,5 @@ export function asUnit<F extends URIS>(F: Functor1<F>): <_>(self: Kind<F, _>) =>
 export function asUnit<F>(F: Functor<F>): <_>(self: HKT<F, _>) => HKT<F, void>
 /** @internal */
 export function asUnit<F>(F: Functor<F>): <_>(self: HKT<F, _>) => HKT<F, void> {
-  const asM = as(F)
-  return (self) => asM(self, undefined)
+    throw new Error("STUB");
 }

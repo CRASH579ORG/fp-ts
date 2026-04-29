@@ -33,11 +33,11 @@ export interface BooleanAlgebra<A> extends HeytingAlgebra<A> {}
  * @since 2.10.0
  */
 export const reverse = <A>(B: BooleanAlgebra<A>): BooleanAlgebra<A> => ({
-  meet: (x, y) => B.join(x, y),
-  join: (x, y) => B.meet(x, y),
+  meet: (x, y) => { throw new Error("STUB"); },
+  join: (x, y) => { throw new Error("STUB"); },
   zero: B.one,
   one: B.zero,
-  implies: (x, y) => B.join(B.not(x), y),
+  implies: (x, y) => { throw new Error("STUB"); },
   not: B.not
 })
 
@@ -50,12 +50,12 @@ export const reverse = <A>(B: BooleanAlgebra<A>): BooleanAlgebra<A> => ({
  * @since 2.0.0
  */
 export const booleanAlgebraVoid: BooleanAlgebra<void> = {
-  meet: () => undefined,
-  join: () => undefined,
+  meet: () => { throw new Error("STUB"); },
+  join: () => { throw new Error("STUB"); },
   zero: undefined,
   one: undefined,
-  implies: () => undefined,
-  not: () => undefined
+  implies: () => { throw new Error("STUB"); },
+  not: () => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -79,12 +79,12 @@ export const getDualBooleanAlgebra = reverse
  * @deprecated
  */
 export const booleanAlgebraBoolean: BooleanAlgebra<boolean> = {
-  meet: (x, y) => x && y,
-  join: (x, y) => x || y,
+  meet: (x, y) => { throw new Error("STUB"); },
+  join: (x, y) => { throw new Error("STUB"); },
   zero: false,
   one: true,
-  implies: (x, y) => !x || y,
-  not: (x) => !x
+  implies: (x, y) => { throw new Error("STUB"); },
+  not: (x) => { throw new Error("STUB"); }
 }
 
 /**

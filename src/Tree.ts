@@ -61,14 +61,7 @@ export function make<A>(value: A, forest: Forest<A> = []): Tree<A> {
  * @since 2.0.0
  */
 export function getShow<A>(S: Show<A>): Show<Tree<A>> {
-  const show = (t: Tree<A>): string => {
-    return A.isEmpty(t.forest)
-      ? `make(${S.show(t.value)})`
-      : `make(${S.show(t.value)}, [${t.forest.map(show).join(', ')}])`
-  }
-  return {
-    show
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -78,7 +71,7 @@ export function getShow<A>(S: Show<A>): Show<Tree<A>> {
 export function getEq<A>(E: Eq<A>): Eq<Tree<A>> {
   // eslint-disable-next-line prefer-const
   let SA: Eq<Array<Tree<A>>>
-  const R: Eq<Tree<A>> = fromEquals((x, y) => E.equals(x.value, y.value) && SA.equals(x.forest, y.forest))
+  const R: Eq<Tree<A>> = fromEquals((x, y) => { throw new Error("STUB"); })
   SA = A.getEq(R)
   return R
 }
@@ -102,7 +95,7 @@ const draw = (indentation: string, forest: Forest<string>): string => {
  * @since 2.0.0
  */
 export function drawForest(forest: Forest<string>): string {
-  return draw('\n', forest)
+    throw new Error("STUB");
 }
 
 /**
@@ -128,7 +121,7 @@ export function drawForest(forest: Forest<string>): string {
  * @since 2.0.0
  */
 export function drawTree(tree: Tree<string>): string {
-  return tree.value + drawForest(tree.forest)
+    throw new Error("STUB");
 }
 
 /**
@@ -138,8 +131,7 @@ export function drawTree(tree: Tree<string>): string {
  * @since 2.0.0
  */
 export function unfoldTree<A, B>(b: B, f: (b: B) => [A, Array<B>]): Tree<A> {
-  const [a, bs] = f(b)
-  return { value: a, forest: unfoldForest(bs, f) }
+    throw new Error("STUB");
 }
 
 /**
@@ -149,7 +141,7 @@ export function unfoldTree<A, B>(b: B, f: (b: B) => [A, Array<B>]): Tree<A> {
  * @since 2.0.0
  */
 export function unfoldForest<A, B>(bs: Array<B>, f: (b: B) => [A, Array<B>]): Forest<A> {
-  return bs.map((b) => unfoldTree(b, f))
+    throw new Error("STUB");
 }
 
 /**
@@ -178,8 +170,7 @@ export function unfoldTreeM<M extends URIS>(
 ): <A, B>(b: B, f: (b: B) => Kind<M, [A, Array<B>]>) => Kind<M, Tree<A>>
 export function unfoldTreeM<M>(M: MonadHKT<M>): <A, B>(b: B, f: (b: B) => HKT<M, [A, Array<B>]>) => HKT<M, Tree<A>>
 export function unfoldTreeM<M>(M: MonadHKT<M>): <A, B>(b: B, f: (b: B) => HKT<M, [A, Array<B>]>) => HKT<M, Tree<A>> {
-  const unfoldForestMM = unfoldForestM(M)
-  return (b, f) => M.chain(f(b), ([a, bs]) => M.map(unfoldForestMM(bs, f), (ts) => ({ value: a, forest: ts })))
+    throw new Error("STUB");
 }
 
 /**
@@ -212,12 +203,7 @@ export function unfoldForestM<M>(
 export function unfoldForestM<M>(
   M: MonadHKT<M>
 ): <A, B>(bs: Array<B>, f: (b: B) => HKT<M, [A, Array<B>]>) => HKT<M, Forest<A>> {
-  const traverseM = A.traverse(M)
-  return (bs, f) =>
-    pipe(
-      bs,
-      traverseM((b) => unfoldTreeM(M)(b, f))
-    )
+    throw new Error("STUB");
 }
 
 /**
@@ -255,28 +241,28 @@ export function fold<A, B>(f: (a: A, bs: Array<B>) => B): (tree: Tree<A>) => B {
 
 /* istanbul ignore next */
 const _map: Monad1<URI>['map'] = (fa, f) => pipe(fa, map(f))
-const _ap: Monad1<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => pipe(fa, map(f)))
+const _ap: Monad1<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => { throw new Error("STUB"); })
 /* istanbul ignore next */
 const _reduce = <A, B>(fa: Tree<A>, b: B, f: (b: B, a: A) => B): B => pipe(fa, reduce(b, f))
 /* istanbul ignore next */
 const _foldMap: Foldable1<URI>['foldMap'] = (M) => {
   const foldMapM = foldMap(M)
-  return (fa, f) => pipe(fa, foldMapM(f))
+  return (fa, f) => { throw new Error("STUB"); }
 }
 /* istanbul ignore next */
 const _reduceRight = <A, B>(fa: Tree<A>, b: B, f: (a: A, b: B) => B): B => pipe(fa, reduceRight(b, f))
 /* istanbul ignore next */
-const _extend: Extend1<URI>['extend'] = (wa, f) => pipe(wa, extend(f))
+const _extend: Extend1<URI>['extend'] = (wa, f) => { throw new Error("STUB"); }
 /* istanbul ignore next */
 const _traverse = <F>(F: ApplicativeHKT<F>): (<A, B>(ta: Tree<A>, f: (a: A) => HKT<F, B>) => HKT<F, Tree<B>>) => {
   const traverseF = traverse(F)
-  return (ta, f) => pipe(ta, traverseF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 
 /**
  * @since 2.0.0
  */
-export const ap: <A>(fa: Tree<A>) => <B>(fab: Tree<(a: A) => B>) => Tree<B> = (fa) => (fab) => _ap(fab, fa)
+export const ap: <A>(fa: Tree<A>) => <B>(fab: Tree<(a: A) => B>) => Tree<B> = (fa) => (fab) => { throw new Error("STUB"); }
 
 /**
  * @category sequencing
@@ -286,21 +272,13 @@ export const flatMap: {
   <A, B>(f: (a: A) => Tree<B>): (ma: Tree<A>) => Tree<B>
   <A, B>(ma: Tree<A>, f: (a: A) => Tree<B>): Tree<B>
 } = /*#__PURE__*/ dual(2, <A, B>(ma: Tree<A>, f: (a: A) => Tree<B>): Tree<B> => {
-  const { value, forest } = f(ma.value)
-  const concat = A.getMonoid<Tree<B>>().concat
-  return {
-    value,
-    forest: concat(forest, ma.forest.map(flatMap(f)))
-  }
+    throw new Error("STUB");
 })
 
 /**
  * @since 2.0.0
  */
-export const extend: <A, B>(f: (wa: Tree<A>) => B) => (wa: Tree<A>) => Tree<B> = (f) => (wa) => ({
-  value: f(wa),
-  forest: wa.forest.map(extend(f))
-})
+export const extend: <A, B>(f: (wa: Tree<A>) => B) => (wa: Tree<A>) => Tree<B> = (f) => (wa) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -320,10 +298,7 @@ export const flatten: <A>(mma: Tree<Tree<A>>) => Tree<A> = /*#__PURE__*/ flatMap
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => (fa: Tree<A>) => Tree<B> = (f) => (fa) => ({
-  value: f(fa.value),
-  forest: fa.forest.map(map(f))
-})
+export const map: <A, B>(f: (a: A) => B) => (fa: Tree<A>) => Tree<B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category folding
@@ -332,12 +307,7 @@ export const map: <A, B>(f: (a: A) => B) => (fa: Tree<A>) => Tree<B> = (f) => (f
 export const reduce =
   <A, B>(b: B, f: (b: B, a: A) => B) =>
   (fa: Tree<A>): B => {
-    let r: B = f(b, fa.value)
-    const len = fa.forest.length
-    for (let i = 0; i < len; i++) {
-      r = pipe(fa.forest[i], reduce(r, f))
-    }
-    return r
+      throw new Error("STUB");
   }
 
 /**
@@ -345,7 +315,7 @@ export const reduce =
  * @since 2.0.0
  */
 export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: Tree<A>) => M = (M) => (f) =>
-  reduce(M.empty, (acc, a) => M.concat(acc, f(a)))
+  { throw new Error("STUB"); }
 
 /**
  * @category folding
@@ -354,19 +324,14 @@ export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: Tree<A>) 
 export const reduceRight =
   <A, B>(b: B, f: (a: A, b: B) => B) =>
   (fa: Tree<A>): B => {
-    let r: B = b
-    const len = fa.forest.length
-    for (let i = len - 1; i >= 0; i--) {
-      r = pipe(fa.forest[i], reduceRight(r, f))
-    }
-    return f(fa.value, r)
+      throw new Error("STUB");
   }
 
 /**
  * @category Extract
  * @since 2.6.2
  */
-export const extract: <A>(wa: Tree<A>) => A = (wa) => wa.value
+export const extract: <A>(wa: Tree<A>) => A = (wa) => { throw new Error("STUB"); }
 
 /**
  * @category traversing
@@ -379,13 +344,7 @@ export const traverse: PipeableTraverse1<URI> = <F>(
   const out =
     <A, B>(f: (a: A) => HKT<F, B>) =>
     (ta: Tree<A>): HKT<F, Tree<B>> =>
-      F.ap(
-        F.map(f(ta.value), (value: B) => (forest: Forest<B>) => ({
-          value,
-          forest
-        })),
-        pipe(ta.forest, traverseF(out(f)))
-      )
+      { throw new Error("STUB"); }
   return out
 }
 
@@ -593,7 +552,7 @@ export const apS = /*#__PURE__*/ apS_(Apply)
  * @since 2.0.0
  */
 export function elem<A>(E: Eq<A>): (a: A, fa: Tree<A>) => boolean {
-  const go = (a: A, fa: Tree<A>): boolean => E.equals(a, fa.value) || fa.forest.some((tree) => go(a, tree))
+  const go = (a: A, fa: Tree<A>): boolean => E.equals(a, fa.value) || fa.forest.some((tree) => { throw new Error("STUB"); })
   return go
 }
 
@@ -603,7 +562,7 @@ export function elem<A>(E: Eq<A>): (a: A, fa: Tree<A>) => boolean {
 export const exists =
   <A>(predicate: Predicate<A>) =>
   (ma: Tree<A>): boolean =>
-    predicate(ma.value) || ma.forest.some(exists(predicate))
+    { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // legacy

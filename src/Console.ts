@@ -9,7 +9,7 @@ import { IO } from './IO'
 export const log =
   <A>(a: A): IO<void> =>
   () =>
-    console.log(a)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -17,7 +17,7 @@ export const log =
 export const warn =
   <A>(a: A): IO<void> =>
   () =>
-    console.warn(a)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -25,7 +25,7 @@ export const warn =
 export const error =
   <A>(a: A): IO<void> =>
   () =>
-    console.error(a)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -33,4 +33,4 @@ export const error =
 export const info =
   <A>(a: A): IO<void> =>
   () =>
-    console.info(a)
+    { throw new Error("STUB"); }

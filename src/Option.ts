@@ -168,7 +168,7 @@ export function fromPredicate<A, B extends A>(refinement: Refinement<A, B>): (a:
 export function fromPredicate<A>(predicate: Predicate<A>): <B extends A>(b: B) => Option<B>
 export function fromPredicate<A>(predicate: Predicate<A>): (a: A) => Option<A>
 export function fromPredicate<A>(predicate: Predicate<A>): (a: A) => Option<A> {
-  return (a) => (predicate(a) ? some(a) : none)
+  return (a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -206,22 +206,22 @@ const _ap: Monad1<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
 const _reduce: Foldable1<URI>['reduce'] = (fa, b, f) => pipe(fa, reduce(b, f))
 const _foldMap: Foldable1<URI>['foldMap'] = (M) => {
   const foldMapM = foldMap(M)
-  return (fa, f) => pipe(fa, foldMapM(f))
+  return (fa, f) => { throw new Error("STUB"); }
 }
 const _reduceRight: Foldable1<URI>['reduceRight'] = (fa, b, f) => pipe(fa, reduceRight(b, f))
 const _traverse: Traversable1<URI>['traverse'] = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(ta: Option<A>, f: (a: A) => HKT<F, B>) => HKT<F, Option<B>>) => {
   const traverseF = traverse(F)
-  return (ta, f) => pipe(ta, traverseF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 /* istanbul ignore next */
-const _alt: Alt1<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt1<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 const _filter: Filterable1<URI>['filter'] = <A>(fa: Option<A>, predicate: Predicate<A>) => pipe(fa, filter(predicate))
 /* istanbul ignore next */
 const _filterMap: Filterable1<URI>['filterMap'] = (fa, f) => pipe(fa, filterMap(f))
 /* istanbul ignore next */
-const _extend: Extend1<URI>['extend'] = (wa, f) => pipe(wa, extend(f))
+const _extend: Extend1<URI>['extend'] = (wa, f) => { throw new Error("STUB"); }
 /* istanbul ignore next */
 const _partition: Filterable1<URI>['partition'] = <A>(fa: Option<A>, predicate: Predicate<A>) =>
   pipe(fa, partition(predicate))
@@ -250,9 +250,7 @@ declare module './HKT' {
  * @category instances
  * @since 2.0.0
  */
-export const getShow = <A>(S: Show<A>): Show<Option<A>> => ({
-  show: (ma) => (isNone(ma) ? 'none' : `some(${S.show(ma.value)})`)
-})
+export const getShow = <A>(S: Show<A>): Show<Option<A>> => { throw new Error("STUB"); }
 
 /**
  * @example
@@ -270,7 +268,7 @@ export const getShow = <A>(S: Show<A>): Show<Option<A>> => ({
  * @since 2.0.0
  */
 export const getEq = <A>(E: Eq<A>): Eq<Option<A>> => ({
-  equals: (x, y) => x === y || (isNone(x) ? isNone(y) : isNone(y) ? false : E.equals(x.value, y.value))
+  equals: (x, y) => { throw new Error("STUB"); }
 })
 
 /**
@@ -295,10 +293,7 @@ export const getEq = <A>(E: Eq<A>): Eq<Option<A>> => ({
  * @category instances
  * @since 2.0.0
  */
-export const getOrd = <A>(O: Ord<A>): Ord<Option<A>> => ({
-  equals: getEq(O).equals,
-  compare: (x, y) => (x === y ? 0 : isSome(x) ? (isSome(y) ? O.compare(x.value, y.value) : 1) : isSome(y) ? -1 : 0)
-})
+export const getOrd = <A>(O: Ord<A>): Ord<Option<A>> => { throw new Error("STUB"); }
 
 /**
  * Monoid returning the left-most non-`None` value. If both operands are `Some`s then the inner values are
@@ -325,7 +320,7 @@ export const getOrd = <A>(O: Ord<A>): Ord<Option<A>> => ({
  * @since 2.0.0
  */
 export const getMonoid = <A>(S: Semigroup<A>): Monoid<Option<A>> => ({
-  concat: (x, y) => (isNone(x) ? y : isNone(y) ? x : some(S.concat(x.value, y.value))),
+  concat: (x, y) => { throw new Error("STUB"); },
   empty: none
 })
 
@@ -334,7 +329,7 @@ export const getMonoid = <A>(S: Semigroup<A>): Monoid<Option<A>> => ({
  * @since 2.0.0
  */
 export const map: <A, B>(f: (a: A) => B) => (fa: Option<A>) => Option<B> = (f) => (fa) =>
-  isNone(fa) ? none : some(f(fa.value))
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -383,7 +378,7 @@ export const Pointed: Pointed1<URI> = {
  * @since 2.0.0
  */
 export const ap: <A>(fa: Option<A>) => <B>(fab: Option<(a: A) => B>) => Option<B> = (fa) => (fab) =>
-  isNone(fab) ? none : isNone(fa) ? none : some(fab.value(fa.value))
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -413,7 +408,7 @@ export const Applicative: Applicative1<URI> = {
 export const flatMap: {
   <A, B>(f: (a: A) => Option<B>): (ma: Option<A>) => Option<B>
   <A, B>(ma: Option<A>, f: (a: A) => Option<B>): Option<B>
-} = /*#__PURE__*/ dual(2, <A, B>(ma: Option<A>, f: (a: A) => Option<B>): Option<B> => (isNone(ma) ? none : f(ma.value)))
+} = /*#__PURE__*/ dual(2, <A, B>(ma: Option<A>, f: (a: A) => Option<B>): Option<B> => { throw new Error("STUB"); })
 
 /**
  * @category instances
@@ -443,21 +438,20 @@ export const Monad: Monad1<URI> = {
  * @since 2.0.0
  */
 export const reduce: <A, B>(b: B, f: (b: B, a: A) => B) => (fa: Option<A>) => B = (b, f) => (fa) =>
-  isNone(fa) ? b : f(b, fa.value)
+  { throw new Error("STUB"); }
 
 /**
  * @category folding
  * @since 2.0.0
  */
-export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: Option<A>) => M = (M) => (f) => (fa) =>
-  isNone(fa) ? M.empty : f(fa.value)
+export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: Option<A>) => M = (M) => (f) => { throw new Error("STUB"); }
 
 /**
  * @category folding
  * @since 2.0.0
  */
 export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => (fa: Option<A>) => B = (b, f) => (fa) =>
-  isNone(fa) ? b : f(fa.value, b)
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -490,7 +484,7 @@ export const Foldable: Foldable1<URI> = {
 export const orElse: {
   <B>(that: LazyArg<Option<B>>): <A>(self: Option<A>) => Option<A | B>
   <A, B>(self: Option<A>, that: LazyArg<Option<B>>): Option<A | B>
-} = dual(2, <A, B>(self: Option<A>, that: LazyArg<Option<B>>): Option<A | B> => (isNone(self) ? that() : self))
+} = dual(2, <A, B>(self: Option<A>, that: LazyArg<Option<B>>): Option<A | B> => { throw new Error("STUB"); })
 
 /**
  * Alias of `orElse`.
@@ -559,7 +553,7 @@ export const Alternative: Alternative1<URI> = {
  * @since 2.0.0
  */
 export const extend: <A, B>(f: (wa: Option<A>) => B) => (wa: Option<A>) => Option<B> = (f) => (wa) =>
-  isNone(wa) ? none : some(f(wa))
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -584,7 +578,7 @@ const defaultSeparated = /*#__PURE__*/ separated(none, none)
  * @since 2.0.0
  */
 export const separate: <A, B>(ma: Option<Either<A, B>>) => Separated<Option<A>, Option<B>> = (ma) =>
-  isNone(ma) ? defaultSeparated : separated(getLeft(ma.value), getRight(ma.value))
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -607,14 +601,14 @@ export const filter: {
 } =
   <A>(predicate: Predicate<A>) =>
   (fa: Option<A>) =>
-    isNone(fa) ? none : predicate(fa.value) ? fa : none
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
  * @since 2.0.0
  */
 export const filterMap: <A, B>(f: (a: A) => Option<B>) => (fa: Option<A>) => Option<B> = (f) => (fa) =>
-  isNone(fa) ? none : f(fa.value)
+  { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -627,7 +621,7 @@ export const partition: {
 } =
   <A>(predicate: Predicate<A>) =>
   (fa: Option<A>) =>
-    separated(_filter(fa, not(predicate)), _filter(fa, predicate))
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -659,8 +653,7 @@ export const Filterable: Filterable1<URI> = {
 export const traverse: PipeableTraverse1<URI> =
   <F>(F: ApplicativeHKT<F>) =>
   <A, B>(f: (a: A) => HKT<F, B>) =>
-  (ta: Option<A>): HKT<F, Option<B>> =>
-    isNone(ta) ? F.of(none) : F.map(f(ta.value), some)
+  { throw new Error("STUB"); }
 
 /**
  * @category traversing
@@ -669,7 +662,7 @@ export const traverse: PipeableTraverse1<URI> =
 export const sequence: Traversable1<URI>['sequence'] =
   <F>(F: ApplicativeHKT<F>) =>
   <A>(ta: Option<HKT<F, A>>): HKT<F, Option<A>> =>
-    isNone(ta) ? F.of(none) : F.map(ta.value, some)
+    { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -696,8 +689,7 @@ const _wilt: Witherable1<URI>['wilt'] = /*#__PURE__*/ wiltDefault(Traversable, C
 export const wither: PipeableWither1<URI> = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(f: (a: A) => HKT<F, Option<B>>) => (fa: Option<A>) => HKT<F, Option<B>>) => {
-  const _witherF = _wither(F)
-  return (f) => (fa) => _witherF(fa, f)
+    throw new Error("STUB");
 }
 
 /**
@@ -707,8 +699,7 @@ export const wither: PipeableWither1<URI> = <F>(
 export const wilt: PipeableWilt1<URI> = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B, C>(f: (a: A) => HKT<F, Either<B, C>>) => (fa: Option<A>) => HKT<F, Separated<Option<B>, Option<C>>>) => {
-  const _wiltF = _wilt(F)
-  return (f) => (fa) => _wiltF(fa, f)
+    throw new Error("STUB");
 }
 
 /**
@@ -812,8 +803,7 @@ export const isNone = (fa: Option<unknown>): fa is None => fa._tag === 'None'
  */
 export const matchW =
   <B, A, C>(onNone: LazyArg<B>, onSome: (a: A) => C) =>
-  (ma: Option<A>): B | C =>
-    isNone(ma) ? onNone() : onSome(ma.value)
+  { throw new Error("STUB"); }
 
 /**
  * Alias of [`matchW`](#matchw).
@@ -871,7 +861,7 @@ export const fold = match
 export const getOrElseW =
   <B>(onNone: LazyArg<B>) =>
   <A>(ma: Option<A>): A | B =>
-    isNone(ma) ? onNone() : ma.value
+    { throw new Error("STUB"); }
 
 /**
  * Extracts the value out of the structure, if it exists. Otherwise returns the given default value
@@ -1043,8 +1033,7 @@ export const tryCatch = <A>(f: LazyArg<A>): Option<A> => {
  */
 export const tryCatchK =
   <A extends ReadonlyArray<unknown>, B>(f: (...a: A) => B): ((...a: A) => Option<B>) =>
-  (...a) =>
-    tryCatch(() => f(...a))
+  { throw new Error("STUB"); }
 
 /**
  * Returns a *smart constructor* from a function that returns a nullable value.
@@ -1116,7 +1105,7 @@ export const fromNullableK: <A extends ReadonlyArray<unknown>, B>(
 export const chainNullableK =
   <A, B>(f: (a: A) => B | null | undefined) =>
   (ma: Option<A>): Option<NonNullable<B>> =>
-    isNone(ma) ? none : fromNullable(f(ma.value))
+    { throw new Error("STUB"); }
 
 /**
  * Extracts the value out of the structure, if it exists. Otherwise returns `null`.
@@ -1196,11 +1185,7 @@ export function elem<A>(E: Eq<A>): {
 }
 export function elem<A>(E: Eq<A>): (a: A, ma?: Option<A>) => boolean | ((ma: Option<A>) => boolean) {
   return (a, ma?) => {
-    if (ma === undefined) {
-      const elemE = elem(E)
-      return (ma) => elemE(a, ma)
-    }
-    return isNone(ma) ? false : E.equals(a, ma.value)
+      throw new Error("STUB");
   }
 }
 
@@ -1238,7 +1223,7 @@ export function elem<A>(E: Eq<A>): (a: A, ma?: Option<A>) => boolean | ((ma: Opt
 export const exists =
   <A>(predicate: Predicate<A>) =>
   (ma: Option<A>): boolean =>
-    isNone(ma) ? false : predicate(ma.value)
+    { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // do notation
@@ -1296,19 +1281,7 @@ export const ApT: Option<readonly []> = /*#__PURE__*/ of(_.emptyReadonlyArray)
 export const traverseReadonlyNonEmptyArrayWithIndex =
   <A, B>(f: (index: number, a: A) => Option<B>) =>
   (as: ReadonlyNonEmptyArray<A>): Option<ReadonlyNonEmptyArray<B>> => {
-    const o = f(0, _.head(as))
-    if (isNone(o)) {
-      return none
-    }
-    const out: NonEmptyArray<B> = [o.value]
-    for (let i = 1; i < as.length; i++) {
-      const o = f(i, as[i])
-      if (isNone(o)) {
-        return none
-      }
-      out.push(o.value)
-    }
-    return some(out)
+      throw new Error("STUB");
   }
 
 /**
@@ -1321,7 +1294,7 @@ export const traverseReadonlyArrayWithIndex = <A, B>(
   f: (index: number, a: A) => Option<B>
 ): ((as: ReadonlyArray<A>) => Option<ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1341,7 +1314,7 @@ export const traverseArrayWithIndex: <A, B>(
  * @since 2.9.0
  */
 export const traverseArray = <A, B>(f: (a: A) => Option<B>): ((as: ReadonlyArray<A>) => Option<ReadonlyArray<B>>) =>
-  traverseReadonlyArrayWithIndex((_, a) => f(a))
+  traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -1384,7 +1357,7 @@ export const chainFirst: <A, B>(f: (a: A) => Option<B>) => (first: Option<A>) =>
  * @deprecated
  */
 export function getRefinement<A, B extends A>(getOption: (a: A) => Option<B>): Refinement<A, B> {
-  return (a: A): a is B => isSome(getOption(a))
+    throw new Error("STUB");
 }
 
 /**
@@ -1487,7 +1460,7 @@ export const getApplyMonoid: <A>(M: Monoid<A>) => Monoid<Option<A>> = /*#__PURE_
  * @since 2.0.0
  * @deprecated
  */
-export const getFirstMonoid = <A = never>(): Monoid<Option<A>> => getMonoid(first())
+export const getFirstMonoid = <A = never>(): Monoid<Option<A>> => { throw new Error("STUB"); }
 
 /**
  * Use
@@ -1523,4 +1496,4 @@ export const getFirstMonoid = <A = never>(): Monoid<Option<A>> => getMonoid(firs
  * @since 2.0.0
  * @deprecated
  */
-export const getLastMonoid = <A = never>(): Monoid<Option<A>> => getMonoid(last())
+export const getLastMonoid = <A = never>(): Monoid<Option<A>> => { throw new Error("STUB"); }

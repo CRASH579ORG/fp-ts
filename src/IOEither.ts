@@ -198,7 +198,7 @@ export const getOrElseW: <E, B>(onLeft: (e: E) => IO<B>) => <A>(ma: IOEither<E, 
 export const tryCatch =
   <E, A>(f: LazyArg<A>, onThrow: (reason: unknown) => E): IOEither<E, A> =>
   () =>
-    E.tryCatch(f, onThrow)
+    { throw new Error("STUB"); }
 
 /**
  * Converts a function that may throw to one returning a `IOEither`.
@@ -211,8 +211,7 @@ export const tryCatchK =
     f: (...a: A) => B,
     onThrow: (reason: unknown) => E
   ): ((...a: A) => IOEither<E, B>) =>
-  (...a) =>
-    tryCatch(() => f(...a), onThrow)
+  { throw new Error("STUB"); }
 
 /**
  * @category conversions
@@ -277,9 +276,9 @@ export const swap: <E, A>(ma: IOEither<E, A>) => IOEither<A, E> = /*#__PURE__*/ 
 const _map: Functor2<URI>['map'] = (fa, f) => pipe(fa, map(f))
 /* istanbul ignore next */
 const _ap: Apply2<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
-const _apSeq: Apply2<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => pipe(fa, map(f)))
+const _apSeq: Apply2<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
 /* istanbul ignore next */
-const _alt: Alt2<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt2<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -449,14 +448,7 @@ declare module './HKT' {
  * @since 2.7.0
  */
 export function getApplicativeIOValidation<E>(S: Semigroup<E>): Applicative2C<URI, E> {
-  const ap = ap_(I.Apply, E.getApplicativeValidation(S))
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: (fab, fa) => pipe(fab, ap(fa)),
-    of
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -469,13 +461,7 @@ export function getApplicativeIOValidation<E>(S: Semigroup<E>): Applicative2C<UR
  * @since 2.7.0
  */
 export function getAltIOValidation<E>(S: Semigroup<E>): Alt2C<URI, E> {
-  const alt = ET.altValidation(I.Monad, S)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    alt: (fa, that) => pipe(fa, alt(that))
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -510,10 +496,10 @@ export function getFilterable<E>(M: Monoid<E>): Filterable2C<URI, E> {
     map: _map,
     compact: C.compact,
     separate: C.separate,
-    filter: <A>(fa: IOEither<E, A>, predicate: Predicate<A>) => pipe(fa, filter(predicate)),
-    filterMap: (fa, f) => pipe(fa, filterMap(f)),
-    partition: <A>(fa: IOEither<E, A>, predicate: Predicate<A>) => pipe(fa, partition(predicate)),
-    partitionMap: (fa, f) => pipe(fa, partitionMap(f))
+    filter: <A>(fa: IOEither<E, A>, predicate: Predicate<A>) => { throw new Error("STUB"); },
+    filterMap: (fa, f) => { throw new Error("STUB"); },
+    partition: <A>(fa: IOEither<E, A>, predicate: Predicate<A>) => { throw new Error("STUB"); },
+    partitionMap: (fa, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -1030,7 +1016,7 @@ export const bracket = <E, A, B>(
   acquire: IOEither<E, A>,
   use: (a: A) => IOEither<E, B>,
   release: (a: A, e: Either<E, B>) => IOEither<E, void>
-): IOEither<E, B> => bracketW(acquire, use, release)
+): IOEither<E, B> => { throw new Error("STUB"); }
 
 /**
  * Less strict version of [`bracket`](#bracket).
@@ -1044,7 +1030,7 @@ export const bracketW: <E1, A, E2, B, E3>(
   use: (a: A) => IOEither<E2, B>,
   release: (a: A, e: E.Either<E2, B>) => IOEither<E3, void>
 ) => IOEither<E1 | E2 | E3, B> = (acquire, use, release) =>
-  flatMap(acquire, (a) => I.flatMap(use(a), (e) => flatMap(release(a, e), () => I.of(e))))
+  flatMap(acquire, (a) => { throw new Error("STUB"); })
 
 // -------------------------------------------------------------------------------------
 // do notation
@@ -1140,7 +1126,7 @@ export const traverseReadonlyArrayWithIndex = <A, E, B>(
   f: (index: number, a: A) => IOEither<E, B>
 ): ((as: ReadonlyArray<A>) => IOEither<E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1152,21 +1138,7 @@ export const traverseReadonlyArrayWithIndex = <A, E, B>(
 export const traverseReadonlyNonEmptyArrayWithIndexSeq =
   <A, E, B>(f: (index: number, a: A) => IOEither<E, B>) =>
   (as: ReadonlyNonEmptyArray<A>): IOEither<E, ReadonlyNonEmptyArray<B>> =>
-  () => {
-    const e = f(0, _.head(as))()
-    if (_.isLeft(e)) {
-      return e
-    }
-    const out: NonEmptyArray<B> = [e.right]
-    for (let i = 1; i < as.length; i++) {
-      const e = f(i, as[i])()
-      if (_.isLeft(e)) {
-        return e
-      }
-      out.push(e.right)
-    }
-    return _.right(out)
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(ApplicativeSeq)`.
@@ -1178,7 +1150,7 @@ export const traverseReadonlyArrayWithIndexSeq = <A, E, B>(
   f: (index: number, a: A) => IOEither<E, B>
 ): ((as: ReadonlyArray<A>) => IOEither<E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndexSeq(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1199,7 +1171,7 @@ export const traverseArrayWithIndex: <A, E, B>(
  */
 export const traverseArray = <A, E, B>(
   f: (a: A) => IOEither<E, B>
-): ((as: ReadonlyArray<A>) => IOEither<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => IOEither<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -1228,7 +1200,7 @@ export const traverseSeqArrayWithIndex: <A, E, B>(
  */
 export const traverseSeqArray = <A, E, B>(
   f: (a: A) => IOEither<E, B>
-): ((as: ReadonlyArray<A>) => IOEither<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndexSeq((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => IOEither<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndexSeq((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(ApplicativeSeq)`.
@@ -1376,19 +1348,5 @@ export const getSemigroup = <E, A>(S: Semigroup<A>): Semigroup<IOEither<E, A>> =
 export function getIOValidation<E>(
   SE: Semigroup<E>
 ): Monad2C<URI, E> & Bifunctor2<URI> & Alt2C<URI, E> & MonadIO2C<URI, E> & MonadThrow2C<URI, E> {
-  const applicativeIOValidation = getApplicativeIOValidation(SE)
-  const altIOValidation = getAltIOValidation(SE)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: applicativeIOValidation.ap,
-    of,
-    chain: flatMap,
-    bimap: mapBoth,
-    mapLeft: mapError,
-    alt: altIOValidation.alt,
-    fromIO,
-    throwError
-  }
+    throw new Error("STUB");
 }

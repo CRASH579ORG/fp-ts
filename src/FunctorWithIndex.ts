@@ -113,7 +113,7 @@ export function mapWithIndex<F, I, G, J>(
   F: FunctorWithIndex<F, I>,
   G: FunctorWithIndex<G, J>
 ): <A, B>(f: (ij: readonly [I, J], a: A) => B) => (fa: HKT<F, HKT<G, A>>) => HKT<F, HKT<G, B>> {
-  return (f) => (fa) => F.mapWithIndex(fa, (i, ga) => G.mapWithIndex(ga, (j, a) => f([i, j], a)))
+  return (f) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -256,10 +256,5 @@ export function getFunctorWithIndexComposition<F, FI, G, GI>(
   F: FunctorWithIndex<F, FI>,
   G: FunctorWithIndex<G, GI>
 ): FunctorWithIndexComposition<F, FI, G, GI> {
-  const map = getFunctorComposition(F, G).map
-  const _mapWithIndex = mapWithIndex(F, G)
-  return {
-    map,
-    mapWithIndex: (fga, f: any) => pipe(fga, _mapWithIndex(f))
-  }
+    throw new Error("STUB");
 }

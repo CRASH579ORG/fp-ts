@@ -559,7 +559,7 @@ export const traverseReadonlyArrayWithIndex = <A, R, B>(
   f: (index: number, a: A) => ReaderIO<R, B>
 ): ((as: ReadonlyArray<A>) => ReaderIO<R, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -580,7 +580,7 @@ export const traverseArrayWithIndex: <A, R, B>(
  */
 export const traverseArray = <A, R, B>(
   f: (a: A) => ReaderIO<R, B>
-): ((as: ReadonlyArray<A>) => ReaderIO<R, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => ReaderIO<R, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.

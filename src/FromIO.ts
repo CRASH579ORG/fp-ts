@@ -108,7 +108,7 @@ export function fromIOK<F>(
 export function fromIOK<F>(
   F: FromIO<F>
 ): <A extends ReadonlyArray<unknown>, B>(f: (...a: A) => IO<B>) => (...a: A) => HKT<F, B> {
-  return (f) => flow(f, F.fromIO)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -140,10 +140,7 @@ export function chainIOK<M extends URIS>(
 ): <A, B>(f: (a: A) => IO<B>) => (first: Kind<M, A>) => Kind<M, B>
 export function chainIOK<M>(F: FromIO<M>, M: Chain<M>): <A, B>(f: (a: A) => IO<B>) => (first: HKT<M, A>) => HKT<M, B>
 export function chainIOK<M>(F: FromIO<M>, M: Chain<M>): <A, B>(f: (a: A) => IO<B>) => (first: HKT<M, A>) => HKT<M, B> {
-  return (f) => {
-    const g = flow(f, F.fromIO)
-    return (first) => M.chain(first, g)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -181,8 +178,7 @@ export function chainFirstIOK<M>(
   F: FromIO<M>,
   M: Chain<M>
 ): <A, B>(f: (a: A) => IO<B>) => (first: HKT<M, A>) => HKT<M, A> {
-  const tapIOM = tapIO(F, M)
-  return (f) => (first) => tapIOM(first, f)
+    throw new Error("STUB");
 }
 
 /** @internal */
@@ -219,6 +215,5 @@ export function tapIO<M extends URIS>(
 export function tapIO<M>(F: FromIO<M>, M: Chain<M>): <A, B>(self: HKT<M, A>, f: (a: A) => IO<B>) => HKT<M, A>
 /** @internal */
 export function tapIO<M>(F: FromIO<M>, M: Chain<M>): <A, B>(self: HKT<M, A>, f: (a: A) => IO<B>) => HKT<M, A> {
-  const chainFirstM = tap(M)
-  return (self, f) => chainFirstM(self, flow(f, F.fromIO))
+    throw new Error("STUB");
 }

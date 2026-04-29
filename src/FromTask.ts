@@ -100,7 +100,7 @@ export function fromTaskK<F>(
 export function fromTaskK<F>(
   F: FromTask<F>
 ): <A extends ReadonlyArray<unknown>, B>(f: (...a: A) => Task<B>) => (...a: A) => HKT<F, B> {
-  return (f) => flow(f, F.fromTask)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -138,10 +138,7 @@ export function chainTaskK<M>(
   F: FromTask<M>,
   M: Chain<M>
 ): <A, B>(f: (a: A) => Task<B>) => (first: HKT<M, A>) => HKT<M, B> {
-  return (f) => {
-    const g = flow(f, F.fromTask)
-    return (first) => M.chain(first, g)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -179,8 +176,7 @@ export function chainFirstTaskK<M>(
   F: FromTask<M>,
   M: Chain<M>
 ): <A, B>(f: (a: A) => Task<B>) => (first: HKT<M, A>) => HKT<M, A> {
-  const tapTaskM = tapTask(F, M)
-  return (f) => (first) => tapTaskM(first, f)
+    throw new Error("STUB");
 }
 
 /** @internal */
@@ -217,6 +213,5 @@ export function tapTask<M extends URIS>(
 export function tapTask<M>(F: FromTask<M>, M: Chain<M>): <A, B>(self: HKT<M, A>, f: (a: A) => Task<B>) => HKT<M, A>
 /** @internal */
 export function tapTask<M>(F: FromTask<M>, M: Chain<M>): <A, B>(self: HKT<M, A>, f: (a: A) => Task<B>) => HKT<M, A> {
-  const tapM = tap(M)
-  return (self, f) => tapM(self, flow(f, F.fromTask))
+    throw new Error("STUB");
 }

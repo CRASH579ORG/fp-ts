@@ -70,7 +70,7 @@ export function rightF<F extends URIS2, FE>(
 export function rightF<F extends URIS>(F: Functor1<F>): <A, E = never>(fa: Kind<F, A>) => Kind<F, These<E, A>>
 export function rightF<F>(F: Functor<F>): <A, E = never>(fa: HKT<F, A>) => HKT<F, These<E, A>>
 export function rightF<F>(F: Functor<F>): <A, E = never>(fa: HKT<F, A>) => HKT<F, These<E, A>> {
-  return (fa) => F.map(fa, T.right)
+  return (fa) => { throw new Error("STUB"); }
 }
 
 /**
@@ -91,7 +91,7 @@ export function leftF<F extends URIS2, FE>(
 export function leftF<F extends URIS>(F: Functor1<F>): <E, A = never>(fe: Kind<F, E>) => Kind<F, These<E, A>>
 export function leftF<F>(F: Functor<F>): <E, A = never>(fe: HKT<F, E>) => HKT<F, These<E, A>>
 export function leftF<F>(F: Functor<F>): <E, A = never>(fe: HKT<F, E>) => HKT<F, These<E, A>> {
-  return (fe) => F.map(fe, T.left)
+  return (fe) => { throw new Error("STUB"); }
 }
 
 /**
@@ -191,20 +191,7 @@ export function chain<M, E>(
   S: Semigroup<E>
 ): <A, B>(f: (a: A) => HKT<M, These<E, B>>) => (ma: HKT<M, These<E, A>>) => HKT<M, These<E, B>> {
   const _left = left(M)
-  return (f) => (ma) =>
-    M.chain(
-      ma,
-      T.match(_left, f, (e1, a) =>
-        M.map(
-          f(a),
-          T.match(
-            (e2) => T.left(S.concat(e1, e2)),
-            (b) => T.both(e1, b),
-            (e2, b) => T.both(S.concat(e1, e2), b)
-          )
-        )
-      )
-    )
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -237,7 +224,7 @@ export function bimap<F>(
 export function bimap<F>(
   F: Functor<F>
 ): <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (fea: HKT<F, These<E, A>>) => HKT<F, These<G, B>> {
-  return (f, g) => (fea) => F.map(fea, T.bimap(f, g))
+  return (f, g) => { throw new Error("STUB"); }
 }
 
 /**
@@ -264,7 +251,7 @@ export function mapLeft<F>(
 export function mapLeft<F>(
   F: Functor<F>
 ): <E, G>(f: (e: E) => G) => <A>(fea: HKT<F, These<E, A>>) => HKT<F, These<G, A>> {
-  return (f) => (fea) => F.map(fea, T.mapLeft(f))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -319,7 +306,7 @@ export function match<F>(
   onRight: (a: A) => B,
   onBoth: (e: E, a: A) => B
 ) => (ma: HKT<F, These<E, A>>) => HKT<F, B> {
-  return (onLeft, onRight, onBoth) => (ma) => F.map(ma, T.match(onLeft, onRight, onBoth))
+  return (onLeft, onRight, onBoth) => { throw new Error("STUB"); }
 }
 
 /**
@@ -374,7 +361,7 @@ export function matchE<M>(
   onRight: (a: A) => HKT<M, B>,
   onBoth: (e: E, a: A) => HKT<M, B>
 ) => (ma: HKT<M, These<E, A>>) => HKT<M, B> {
-  return (onLeft, onRight, onBoth) => (ma) => M.chain(ma, T.match(onLeft, onRight, onBoth))
+  return (onLeft, onRight, onBoth) => { throw new Error("STUB"); }
 }
 
 /**
@@ -395,7 +382,7 @@ export function swap<F extends URIS2, FE>(
 export function swap<F extends URIS>(F: Functor1<F>): <E, A>(ma: Kind<F, These<E, A>>) => Kind<F, These<A, E>>
 export function swap<F>(F: Functor<F>): <E, A>(ma: HKT<F, These<E, A>>) => HKT<F, These<A, E>>
 export function swap<F>(F: Functor<F>): <E, A>(ma: HKT<F, These<E, A>>) => HKT<F, These<A, E>> {
-  return (ma) => F.map(ma, T.swap)
+  return (ma) => { throw new Error("STUB"); }
 }
 
 /**
@@ -422,7 +409,7 @@ export function toTuple2<F>(
 export function toTuple2<F>(
   F: Functor<F>
 ): <E, A>(e: LazyArg<E>, a: LazyArg<A>) => (fa: HKT<F, These<E, A>>) => HKT<F, readonly [E, A]> {
-  return (e, a) => (fa) => F.map(fa, T.toTuple2(e, a))
+  return (e, a) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -556,46 +543,5 @@ export function getTheseM<M>(M: Monad<M>): TheseM<M>
 /** @deprecated */
 /* istanbul ignore next */
 export function getTheseM<M>(M: Monad<M>): TheseM<M> {
-  const _map = map(M)
-  const _bimap = bimap(M)
-  const _mapLeft = mapLeft(M)
-  const _fold = matchE(M)
-  const _toTuple2: <E, A>(e: LazyArg<E>, a: LazyArg<A>) => (fa: HKT<M, T.These<E, A>>) => HKT<M, [E, A]> = toTuple2(
-    M
-  ) as any
-  const of = right(M)
-
-  const mapT = <E, A, B>(fa: TheseT<M, E, A>, f: (a: A) => B): TheseT<M, E, B> => pipe(fa, _map(f))
-
-  return {
-    map: mapT,
-    bimap: (fea, f, g) => pipe(fea, _bimap(f, g)),
-    mapLeft: (fea, f) => pipe(fea, _mapLeft(f)),
-    fold: (fa, onLeft, onRight, onBoth) => pipe(fa, _fold(onLeft, onRight, onBoth)),
-    swap: swap(M),
-    rightM: rightF(M),
-    leftM: leftF(M),
-    left: left(M),
-    right: right(M),
-    both: both(M),
-    toTuple: (fa, e, a) =>
-      pipe(
-        fa,
-        _toTuple2(
-          () => e,
-          () => a
-        )
-      ),
-    getMonad: (S) => {
-      const _ap = ap(M, S)
-      const _chain = chain(M, S)
-      return {
-        _E: undefined as any,
-        map: mapT,
-        of,
-        ap: (fab, fa) => pipe(fab, _ap(fa)),
-        chain: (ma, f) => pipe(ma, _chain(f))
-      }
-    }
-  }
+    throw new Error("STUB");
 }

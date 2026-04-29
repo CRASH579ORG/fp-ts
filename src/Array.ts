@@ -174,7 +174,7 @@ export const makeBy = <A>(n: number, f: (i: number) => A): Array<A> => (n <= 0 ?
  * @category constructors
  * @since 2.0.0
  */
-export const replicate = <A>(n: number, a: A): Array<A> => makeBy(n, () => a)
+export const replicate = <A>(n: number, a: A): Array<A> => { throw new Error("STUB"); }
 
 /**
  * Create an array with one element, if the element satisfies the predicate, otherwise
@@ -198,7 +198,7 @@ export function fromPredicate<A, B extends A>(refinement: Refinement<A, B>): (a:
 export function fromPredicate<A>(predicate: Predicate<A>): <B extends A>(b: B) => Array<B>
 export function fromPredicate<A>(predicate: Predicate<A>): (a: A) => Array<A>
 export function fromPredicate<A>(predicate: Predicate<A>): (a: A) => Array<A> {
-  return (a) => (predicate(a) ? [a] : [])
+  return (a) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -260,8 +260,7 @@ export const fromEither: <A>(fa: Either<unknown, A>) => Array<A> = (e) => (_.isL
  */
 export const matchW =
   <B, A, C>(onEmpty: LazyArg<B>, onNonEmpty: (as: NonEmptyArray<A>) => C) =>
-  (as: Array<A>): B | C =>
-    isNonEmpty(as) ? onNonEmpty(as) : onEmpty()
+  { throw new Error("STUB"); }
 
 /**
  * Takes an array, if the array is empty it returns the result of `onEmpty`, otherwise
@@ -302,8 +301,7 @@ export const match: <B, A>(onEmpty: LazyArg<B>, onNonEmpty: (as: NonEmptyArray<A
  */
 export const matchLeftW =
   <B, A, C>(onEmpty: LazyArg<B>, onNonEmpty: (head: A, tail: Array<A>) => C) =>
-  (as: Array<A>): B | C =>
-    isNonEmpty(as) ? onNonEmpty(NEA.head(as), NEA.tail(as)) : onEmpty()
+  { throw new Error("STUB"); }
 
 /**
  * Takes an array, if the array is empty it returns the result of `onEmpty`, otherwise
@@ -349,8 +347,7 @@ export const foldLeft: <A, B>(onEmpty: LazyArg<B>, onNonEmpty: (head: A, tail: A
  */
 export const matchRightW =
   <B, A, C>(onEmpty: LazyArg<B>, onNonEmpty: (init: Array<A>, last: A) => C) =>
-  (as: Array<A>): B | C =>
-    isNonEmpty(as) ? onNonEmpty(NEA.init(as), NEA.last(as)) : onEmpty()
+  { throw new Error("STUB"); }
 
 /**
  * Takes an array, if the array is empty it returns the result of `onEmpty`, otherwise
@@ -402,14 +399,7 @@ export const foldRight: <A, B>(onEmpty: LazyArg<B>, onNonEmpty: (init: Array<A>,
 export const chainWithIndex =
   <A, B>(f: (i: number, a: A) => Array<B>) =>
   (as: Array<A>): Array<B> => {
-    const out: Array<B> = []
-    for (let i = 0; i < as.length; i++) {
-      const bs = f(i, as[i])
-      for (let j = 0; j < bs.length; j++) {
-        out.push(bs[j])
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 
 /**
@@ -424,15 +414,7 @@ export const chainWithIndex =
  */
 export const scanLeft =
   <A, B>(b: B, f: (b: B, a: A) => B) =>
-  (as: Array<A>): NonEmptyArray<B> => {
-    const len = as.length
-    const out = new Array(len + 1) as NonEmptyArray<B>
-    out[0] = b
-    for (let i = 0; i < len; i++) {
-      out[i + 1] = f(out[i], as[i])
-    }
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Fold an array from the right, keeping all intermediate results instead of only the final result
@@ -446,15 +428,7 @@ export const scanLeft =
  */
 export const scanRight =
   <A, B>(b: B, f: (a: A, b: B) => B) =>
-  (as: Array<A>): NonEmptyArray<B> => {
-    const len = as.length
-    const out = new Array(len + 1) as NonEmptyArray<B>
-    out[len] = b
-    for (let i = len - 1; i >= 0; i--) {
-      out[i] = f(as[i], out[i + 1])
-    }
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Calculate the number of elements in a `Array`.
@@ -466,7 +440,7 @@ export const scanRight =
  *
  * @since 2.10.0
  */
-export const size = <A>(as: Array<A>): number => as.length
+export const size = <A>(as: Array<A>): number => { throw new Error("STUB"); }
 
 /**
  * Test whether an array contains a particular index
@@ -576,8 +550,7 @@ export const init = <A>(as: Array<A>): Option<Array<A>> => (isNonEmpty(as) ? _.s
  */
 export const takeLeft =
   (n: number) =>
-  <A>(as: Array<A>): Array<A> =>
-    isOutOfBound(n, as) ? copy(as) : as.slice(0, n)
+  { throw new Error("STUB"); }
 
 /**
  * Keep only a max number of elements from the end of an `Array`, creating a new `Array`.
@@ -596,8 +569,7 @@ export const takeLeft =
  */
 export const takeRight =
   (n: number) =>
-  <A>(as: Array<A>): Array<A> =>
-    isOutOfBound(n, as) ? copy(as) : n === 0 ? [] : as.slice(-n)
+  { throw new Error("STUB"); }
 
 /**
  * Calculate the longest initial subarray for which all element satisfy the specified predicate, creating a new array
@@ -614,14 +586,7 @@ export function takeLeftWhile<A>(predicate: Predicate<A>): <B extends A>(bs: Arr
 export function takeLeftWhile<A>(predicate: Predicate<A>): (as: Array<A>) => Array<A>
 export function takeLeftWhile<A>(predicate: Predicate<A>): (as: Array<A>) => Array<A> {
   return (as: Array<A>) => {
-    const out: Array<A> = []
-    for (const a of as) {
-      if (!predicate(a)) {
-        break
-      }
-      out.push(a)
-    }
-    return out
+      throw new Error("STUB");
   }
 }
 
@@ -666,8 +631,7 @@ export function spanLeft<A>(predicate: Predicate<A>): <B extends A>(bs: Array<B>
 export function spanLeft<A>(predicate: Predicate<A>): (as: Array<A>) => Spanned<A, A>
 export function spanLeft<A>(predicate: Predicate<A>): (as: Array<A>) => Spanned<A, A> {
   return (as) => {
-    const [init, rest] = splitAt(spanLeftIndex(as, predicate))(as)
-    return { init, rest }
+      throw new Error("STUB");
   }
 }
 
@@ -689,7 +653,7 @@ export function spanLeft<A>(predicate: Predicate<A>): (as: Array<A>) => Spanned<
 export const dropLeft =
   (n: number) =>
   <A>(as: Array<A>): Array<A> =>
-    n <= 0 || isEmpty(as) ? copy(as) : n >= as.length ? [] : as.slice(n, as.length)
+    { throw new Error("STUB"); }
 
 /**
  * Creates a new `Array` which is a copy of the input dropping a max number of elements from the end.
@@ -708,8 +672,7 @@ export const dropLeft =
  */
 export const dropRight =
   (n: number) =>
-  <A>(as: Array<A>): Array<A> =>
-    n <= 0 || isEmpty(as) ? copy(as) : n >= as.length ? [] : as.slice(0, as.length - n)
+  { throw new Error("STUB"); }
 
 /**
  * Creates a new `Array` which is a copy of the input dropping the longest initial subarray for
@@ -726,7 +689,7 @@ export function dropLeftWhile<A, B extends A>(refinement: Refinement<A, B>): (as
 export function dropLeftWhile<A>(predicate: Predicate<A>): <B extends A>(bs: Array<B>) => Array<B>
 export function dropLeftWhile<A>(predicate: Predicate<A>): (as: Array<A>) => Array<A>
 export function dropLeftWhile<A>(predicate: Predicate<A>): (as: Array<A>) => Array<A> {
-  return (as) => as.slice(spanLeftIndex(as, predicate))
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -893,7 +856,7 @@ export const copy = <A>(as: Array<A>): Array<A> => as.slice()
 export const insertAt =
   <A>(i: number, a: A) =>
   (as: Array<A>): Option<NonEmptyArray<A>> =>
-    i < 0 || i > as.length ? _.none : _.some(unsafeInsertAt(i, a, as))
+    { throw new Error("STUB"); }
 
 /**
  * Change the element at the specified index, creating a new array,
@@ -908,7 +871,7 @@ export const insertAt =
  *
  * @since 2.0.0
  */
-export const updateAt = <A>(i: number, a: A): ((as: Array<A>) => Option<Array<A>>) => modifyAt(i, () => a)
+export const updateAt = <A>(i: number, a: A): ((as: Array<A>) => Option<Array<A>>) => modifyAt(i, () => { throw new Error("STUB"); })
 
 /**
  * Delete the element at the specified index, creating a new array, or returning `None` if the index is out of bounds.
@@ -925,7 +888,7 @@ export const updateAt = <A>(i: number, a: A): ((as: Array<A>) => Option<Array<A>
 export const deleteAt =
   (i: number) =>
   <A>(as: Array<A>): Option<Array<A>> =>
-    isOutOfBound(i, as) ? _.none : _.some(unsafeDeleteAt(i, as))
+    { throw new Error("STUB"); }
 
 /**
  * Apply a function to the element at the specified index, creating a new array, or returning `None` if the index is out
@@ -944,7 +907,7 @@ export const deleteAt =
 export const modifyAt =
   <A>(i: number, f: (a: A) => A) =>
   (as: Array<A>): Option<Array<A>> =>
-    isOutOfBound(i, as) ? _.none : _.some(unsafeUpdateAt(i, f(as[i]), as))
+    { throw new Error("STUB"); }
 
 /**
  * Reverse an array, creating a new array
@@ -971,14 +934,7 @@ export const reverse = <A>(as: Array<A>): Array<A> => (isEmpty(as) ? [] : as.sli
  * @since 2.0.0
  */
 export const rights = <E, A>(as: Array<Either<E, A>>): Array<A> => {
-  const r: Array<A> = []
-  for (let i = 0; i < as.length; i++) {
-    const a = as[i]
-    if (a._tag === 'Right') {
-      r.push(a.right)
-    }
-  }
-  return r
+    throw new Error("STUB");
 }
 
 /**
@@ -994,14 +950,7 @@ export const rights = <E, A>(as: Array<Either<E, A>>): Array<A> => {
  * @since 2.0.0
  */
 export const lefts = <E, A>(as: Array<Either<E, A>>): Array<E> => {
-  const r: Array<E> = []
-  for (let i = 0; i < as.length; i++) {
-    const a = as[i]
-    if (a._tag === 'Left') {
-      r.push(a.left)
-    }
-  }
-  return r
+    throw new Error("STUB");
 }
 
 /**
@@ -1018,7 +967,7 @@ export const lefts = <E, A>(as: Array<Either<E, A>>): Array<E> => {
 export const sort =
   <B>(O: Ord<B>) =>
   <A extends B>(as: Array<A>): Array<A> =>
-    as.length <= 1 ? copy(as) : as.slice().sort(O.compare)
+    { throw new Error("STUB"); }
 
 /**
  * Apply a function to pairs of elements at the same index in two arrays, collecting the results in a new array. If one
@@ -1057,9 +1006,9 @@ export function zip<B>(bs: Array<B>): <A>(as: Array<A>) => Array<[A, B]>
 export function zip<A, B>(as: Array<A>, bs: Array<B>): Array<[A, B]>
 export function zip<A, B>(as: Array<A>, bs?: Array<B>): Array<[A, B]> | ((bs: Array<B>) => Array<[B, A]>) {
   if (bs === undefined) {
-    return (bs) => zip(bs, as)
+    return (bs) => { throw new Error("STUB"); }
   }
-  return zipWith(as, bs, (a, b) => [a, b])
+  return zipWith(as, bs, (a, b) => { throw new Error("STUB"); })
 }
 
 /**
@@ -1094,7 +1043,7 @@ export const unzip = <A, B>(as: Array<[A, B]>): [Array<A>, Array<B>] => {
  */
 export const prependAll = <A>(middle: A): ((as: Array<A>) => Array<A>) => {
   const f = NEA.prependAll(middle)
-  return (as) => (isNonEmpty(as) ? f(as) : [])
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1109,7 +1058,7 @@ export const prependAll = <A>(middle: A): ((as: Array<A>) => Array<A>) => {
  */
 export const intersperse = <A>(middle: A): ((as: Array<A>) => Array<A>) => {
   const f = NEA.intersperse(middle)
-  return (as) => (isNonEmpty(as) ? f(as) : copy(as))
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1124,7 +1073,7 @@ export const intersperse = <A>(middle: A): ((as: Array<A>) => Array<A>) => {
  */
 export const rotate = (n: number): (<A>(as: Array<A>) => Array<A>) => {
   const f = NEA.rotate(n)
-  return (as) => (isNonEmpty(as) ? f(as) : copy(as))
+  return (as) => { throw new Error("STUB"); }
 }
 
 // TODO: remove non-curried overloading in v3
@@ -1162,7 +1111,7 @@ export const elem: <A>(E: Eq<A>) => {
  */
 export const uniq = <A>(E: Eq<A>): ((as: Array<A>) => Array<A>) => {
   const f = NEA.uniq(E)
-  return (as) => (isNonEmpty(as) ? f(as) : copy(as))
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1197,7 +1146,7 @@ export const uniq = <A>(E: Eq<A>): ((as: Array<A>) => Array<A>) => {
  */
 export const sortBy = <B>(ords: Array<Ord<B>>): (<A extends B>(as: Array<A>) => Array<A>) => {
   const f = NEA.sortBy(ords)
-  return (as) => (isNonEmpty(as) ? f(as) : copy(as))
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1223,7 +1172,7 @@ export const sortBy = <B>(ords: Array<Ord<B>>): (<A extends B>(as: Array<A>) => 
  */
 export const chop = <A, B>(f: (as: NonEmptyArray<A>) => [B, Array<A>]): ((as: Array<A>) => Array<B>) => {
   const g = NEA.chop(f)
-  return (as) => (isNonEmpty(as) ? g(as) : [])
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1239,7 +1188,7 @@ export const chop = <A, B>(f: (as: NonEmptyArray<A>) => [B, Array<A>]): ((as: Ar
 export const splitAt =
   (n: number) =>
   <A>(as: Array<A>): [Array<A>, Array<A>] =>
-    n >= 1 && isNonEmpty(as) ? NEA.splitAt(n)(as) : isEmpty(as) ? [copy(as), []] : [[], copy(as)]
+    { throw new Error("STUB"); }
 
 /**
  * Splits an array into length-`n` pieces. The last piece will be shorter if `n` does not evenly divide the length of
@@ -1261,7 +1210,7 @@ export const splitAt =
  */
 export const chunksOf = (n: number): (<A>(as: Array<A>) => Array<NonEmptyArray<A>>) => {
   const f = NEA.chunksOf(n)
-  return (as) => (isNonEmpty(as) ? f(as) : [])
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1271,7 +1220,7 @@ export const chunksOf = (n: number): (<A>(as: Array<A>) => Array<NonEmptyArray<A
 export const fromOptionK =
   <A extends ReadonlyArray<unknown>, B>(f: (...a: A) => Option<B>) =>
   (...a: A): Array<B> =>
-    fromOption(f(...a))
+    { throw new Error("STUB"); }
 
 /**
  * `Array` comprehension.
@@ -1312,15 +1261,9 @@ export function comprehension<A, R>(input: [Array<A>], f: (a: A) => R, g?: (a: A
 export function comprehension<A, R>(
   input: Array<Array<A>>,
   f: (...xs: Array<A>) => R,
-  g: (...xs: Array<A>) => boolean = () => true
+  g: (...xs: Array<A>) => boolean = () => { throw new Error("STUB"); }
 ): Array<R> {
-  const go = (scope: Array<A>, input: Array<Array<A>>): Array<R> =>
-    isNonEmpty(input)
-      ? flatMap(NEA.head(input), (a) => go(pipe(scope, append(a)), NEA.tail(input)))
-      : g(...scope)
-      ? [f(...scope)]
-      : []
-  return go([], input)
+    throw new Error("STUB");
 }
 
 /**
@@ -1329,7 +1272,7 @@ export function comprehension<A, R>(
 export const concatW =
   <B>(second: Array<B>) =>
   <A>(first: Array<A>): Array<A | B> =>
-    isEmpty(first) ? copy(second) : isEmpty(second) ? copy(first) : (first as Array<A | B>).concat(second)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
@@ -1356,15 +1299,7 @@ export function union<A>(E: Eq<A>): {
 export function union<A>(E: Eq<A>): (xs: Array<A>, ys?: Array<A>) => Array<A> | ((ys: Array<A>) => Array<A>) {
   const unionE = NEA.union(E)
   return (first, second?) => {
-    if (second === undefined) {
-      const unionE = union(E)
-      return (second) => unionE(second, first)
-    }
-    return isNonEmpty(first) && isNonEmpty(second)
-      ? unionE(second)(first)
-      : isNonEmpty(first)
-      ? copy(first)
-      : copy(second)
+      throw new Error("STUB");
   }
 }
 
@@ -1389,11 +1324,7 @@ export function intersection<A>(E: Eq<A>): {
 export function intersection<A>(E: Eq<A>): (xs: Array<A>, ys?: Array<A>) => Array<A> | ((ys: Array<A>) => Array<A>) {
   const elemE = elem(E)
   return (xs, ys?) => {
-    if (ys === undefined) {
-      const intersectionE = intersection(E)
-      return (ys) => intersectionE(ys, xs)
-    }
-    return xs.filter((a) => elemE(a, ys))
+      throw new Error("STUB");
   }
 }
 
@@ -1418,11 +1349,7 @@ export function difference<A>(E: Eq<A>): {
 export function difference<A>(E: Eq<A>): (xs: Array<A>, ys?: Array<A>) => Array<A> | ((ys: Array<A>) => Array<A>) {
   const elemE = elem(E)
   return (xs, ys?) => {
-    if (ys === undefined) {
-      const differenceE = difference(E)
-      return (ys) => differenceE(ys, xs)
-    }
-    return xs.filter((a) => !elemE(a, ys))
+      throw new Error("STUB");
   }
 }
 
@@ -1450,12 +1377,12 @@ const _partitionMapWithIndex: FilterableWithIndex1<URI, number>['partitionMapWit
   f: (i: number, a: A) => Either<B, C>
 ) => pipe(fa, partitionMapWithIndex(f))
 /* istanbul ignore next */
-const _alt: Alt1<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt1<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 const _reduce: Foldable1<URI>['reduce'] = (fa, b, f) => pipe(fa, reduce(b, f))
 /* istanbul ignore next */
 const _foldMap: Foldable1<URI>['foldMap'] = (M) => {
   const foldMapM = foldMap(M)
-  return (fa, f) => pipe(fa, foldMapM(f))
+  return (fa, f) => { throw new Error("STUB"); }
 }
 /* istanbul ignore next */
 const _reduceRight: Foldable1<URI>['reduceRight'] = (fa, b, f) => pipe(fa, reduceRight(b, f))
@@ -1465,7 +1392,7 @@ const _reduceWithIndex: FoldableWithIndex1<URI, number>['reduceWithIndex'] = (fa
 /* istanbul ignore next */
 const _foldMapWithIndex: FoldableWithIndex1<URI, number>['foldMapWithIndex'] = (M) => {
   const foldMapWithIndexM = foldMapWithIndex(M)
-  return (fa, f) => pipe(fa, foldMapWithIndexM(f))
+  return (fa, f) => { throw new Error("STUB"); }
 }
 /* istanbul ignore next */
 const _reduceRightWithIndex: FoldableWithIndex1<URI, number>['reduceRightWithIndex'] = (fa, b, f) =>
@@ -1481,20 +1408,20 @@ const _filterWithIndex: FilterableWithIndex1<URI, number>['filterWithIndex'] = <
   predicateWithIndex: (i: number, a: A) => boolean
 ) => pipe(fa, filterWithIndex(predicateWithIndex))
 /* istanbul ignore next */
-const _extend: Extend1<URI>['extend'] = (fa, f) => pipe(fa, extend(f))
+const _extend: Extend1<URI>['extend'] = (fa, f) => { throw new Error("STUB"); }
 /* istanbul ignore next */
 const _traverse: Traversable1<URI>['traverse'] = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(ta: Array<A>, f: (a: A) => HKT<F, B>) => HKT<F, Array<B>>) => {
   const traverseF = traverse(F)
-  return (ta, f) => pipe(ta, traverseF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 /* istanbul ignore next */
 const _traverseWithIndex: TraversableWithIndex1<URI, number>['traverseWithIndex'] = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(ta: Array<A>, f: (i: number, a: A) => HKT<F, B>) => HKT<F, Array<B>>) => {
   const traverseWithIndexF = traverseWithIndex(F)
-  return (ta, f) => pipe(ta, traverseWithIndexF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 const _chainRecDepthFirst: ChainRec1<URI>['chainRec'] = RA._chainRecDepthFirst as any
 const _chainRecBreadthFirst: ChainRec1<URI>['chainRec'] = RA._chainRecBreadthFirst as any
@@ -1535,7 +1462,7 @@ export const zero: <A>() => Array<A> = () => []
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => (fa: Array<A>) => Array<B> = (f) => (fa) => fa.map((a) => f(a))
+export const map: <A, B>(f: (a: A) => B) => (fa: Array<A>) => Array<B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @example
@@ -1564,7 +1491,7 @@ export const map: <A, B>(f: (a: A) => B) => (fa: Array<A>) => Array<B> = (f) => 
  * @since 2.0.0
  */
 export const ap: <A>(fa: Array<A>) => <B>(fab: Array<(a: A) => B>) => Array<B> = (fa) =>
-  flatMap((f) => pipe(fa, map(f)))
+  flatMap((f) => { throw new Error("STUB"); })
 
 /**
  * Composes computations in sequence, using the return value of one computation to
@@ -1592,10 +1519,7 @@ export const flatMap: {
 } = /*#__PURE__*/ dual(
   2,
   <A, B>(ma: Array<A>, f: (a: A, i: number) => Array<B>): Array<B> =>
-    pipe(
-      ma,
-      chainWithIndex((i, a) => f(a, i))
-    )
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -1627,7 +1551,7 @@ export const flatten: <A>(mma: Array<Array<A>>) => Array<A> = /*#__PURE__*/ flat
  * @since 2.0.0
  */
 export const mapWithIndex: <A, B>(f: (i: number, a: A) => B) => (fa: Array<A>) => Array<B> = (f) => (fa) =>
-  fa.map((a, i) => f(i, a))
+  { throw new Error("STUB"); }
 
 /**
  * Maps an array with an iterating function that takes the index and the value of
@@ -1651,14 +1575,7 @@ export const mapWithIndex: <A, B>(f: (i: number, a: A) => B) => (fa: Array<A>) =
 export const filterMapWithIndex =
   <A, B>(f: (i: number, a: A) => Option<B>) =>
   (fa: Array<A>): Array<B> => {
-    const out: Array<B> = []
-    for (let i = 0; i < fa.length; i++) {
-      const optionB = f(i, fa[i])
-      if (_.isSome(optionB)) {
-        out.push(optionB.value)
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 
 /**
@@ -1677,7 +1594,7 @@ export const filterMapWithIndex =
  * @since 2.0.0
  */
 export const filterMap: <A, B>(f: (a: A) => Option<B>) => (fa: Array<A>) => Array<B> = (f) =>
-  filterMapWithIndex((_, a) => f(a))
+  filterMapWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Compact an array of `Option`s discarding the `None` values and
@@ -1712,16 +1629,7 @@ export const compact: <A>(fa: Array<Option<A>>) => Array<A> = /*#__PURE__*/ filt
  * @since 2.0.0
  */
 export const separate = <A, B>(fa: Array<Either<A, B>>): Separated<Array<A>, Array<B>> => {
-  const left: Array<A> = []
-  const right: Array<B> = []
-  for (const e of fa) {
-    if (e._tag === 'Left') {
-      left.push(e.left)
-    } else {
-      right.push(e.right)
-    }
-  }
-  return separated(left, right)
+    throw new Error("STUB");
 }
 
 /**
@@ -1746,7 +1654,7 @@ export const filter: {
 } =
   <A>(predicate: Predicate<A>) =>
   (as: Array<A>) =>
-    as.filter(predicate)
+    { throw new Error("STUB"); }
 
 /**
  * Given an iterating function that is a `Predicate` or a `Refinement`,
@@ -1769,7 +1677,7 @@ export const partition: {
   <A>(predicate: Predicate<A>): <B extends A>(bs: Array<B>) => Separated<Array<B>, Array<B>>
   <A>(predicate: Predicate<A>): (as: Array<A>) => Separated<Array<A>, Array<A>>
 } = <A>(predicate: Predicate<A>): ((as: Array<A>) => Separated<Array<A>, Array<A>>) =>
-  partitionWithIndex((_, a) => predicate(a))
+  partitionWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Same as [`partition`](#partition), but passing also the index to the iterating function.
@@ -1794,17 +1702,7 @@ export const partitionWithIndex: {
 } =
   <A>(predicateWithIndex: PredicateWithIndex<number, A>) =>
   (as: Array<A>): Separated<Array<A>, Array<A>> => {
-    const left: Array<A> = []
-    const right: Array<A> = []
-    for (let i = 0; i < as.length; i++) {
-      const b = as[i]
-      if (predicateWithIndex(i, b)) {
-        right.push(b)
-      } else {
-        left.push(b)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 
 /**
@@ -1828,7 +1726,7 @@ export const partitionWithIndex: {
  */
 export const partitionMap: <A, B, C>(f: (a: A) => Either<B, C>) => (fa: Array<A>) => Separated<Array<B>, Array<C>> = (
   f
-) => partitionMapWithIndex((_, a) => f(a))
+) => partitionMapWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Same as [`partitionMap`](#partitionMap), but passing also the index to the iterating function.
@@ -1850,17 +1748,7 @@ export const partitionMap: <A, B, C>(f: (a: A) => Either<B, C>) => (fa: Array<A>
 export const partitionMapWithIndex =
   <A, B, C>(f: (i: number, a: A) => Either<B, C>) =>
   (fa: Array<A>): Separated<Array<B>, Array<C>> => {
-    const left: Array<B> = []
-    const right: Array<C> = []
-    for (let i = 0; i < fa.length; i++) {
-      const e = f(i, fa[i])
-      if (e._tag === 'Left') {
-        left.push(e.left)
-      } else {
-        right.push(e.right)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 
 /**
@@ -1886,7 +1774,7 @@ export const partitionMapWithIndex =
 export const altW =
   <B>(that: LazyArg<Array<B>>) =>
   <A>(fa: Array<A>): Array<A | B> =>
-    (fa as Array<A | B>).concat(that())
+    { throw new Error("STUB"); }
 
 /**
  * Identifies an associative operation on a type constructor. It is similar to `Semigroup`, except that it applies to
@@ -1930,7 +1818,7 @@ export const filterWithIndex: {
 } =
   <A>(predicateWithIndex: PredicateWithIndex<number, A>) =>
   (as: Array<A>): Array<A> =>
-    as.filter((b, i) => predicateWithIndex(i, b))
+    { throw new Error("STUB"); }
 
 /**
  * Given an iterating function that takes `Array<A>` as input, `extend` returns
@@ -1947,7 +1835,7 @@ export const filterWithIndex: {
  * @since 2.0.0
  */
 export const extend: <A, B>(f: (as: Array<A>) => B) => (as: Array<A>) => Array<B> = (f) => (wa) =>
-  wa.map((_, i) => f(wa.slice(i)))
+  { throw new Error("STUB"); }
 
 /**
  * `duplicate` returns an array containing the whole input `Array`,
@@ -2088,7 +1976,7 @@ export const traverse: PipeableTraverse1<URI> = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(f: (a: A) => HKT<F, B>) => (ta: Array<A>) => HKT<F, Array<B>>) => {
   const traverseWithIndexF = traverseWithIndex(F)
-  return (f) => traverseWithIndexF((_, a) => f(a))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -2117,12 +2005,7 @@ export const traverse: PipeableTraverse1<URI> = <F>(
 export const sequence: Traversable1<URI>['sequence'] =
   <F>(F: ApplicativeHKT<F>) =>
   <A>(ta: Array<HKT<F, A>>): HKT<F, Array<A>> => {
-    return _reduce(ta, F.of(zero()), (fas, fa) =>
-      F.ap(
-        F.map(fas, (as) => (a: A) => pipe(as, append(a))),
-        fa
-      )
-    )
+      throw new Error("STUB");
   }
 
 /**
@@ -2143,12 +2026,7 @@ export const sequence: Traversable1<URI>['sequence'] =
 export const traverseWithIndex: PipeableTraverseWithIndex1<URI, number> =
   <F>(F: ApplicativeHKT<F>) =>
   <A, B>(f: (i: number, a: A) => HKT<F, B>): ((ta: Array<A>) => HKT<F, Array<B>>) =>
-    reduceWithIndex(F.of(zero()), (i, fbs, a) =>
-      F.ap(
-        F.map(fbs, (bs) => (b: B) => pipe(bs, append(b))),
-        f(i, a)
-      )
-    )
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -2157,8 +2035,7 @@ export const traverseWithIndex: PipeableTraverseWithIndex1<URI, number> =
 export const wither: PipeableWither1<URI> = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(f: (a: A) => HKT<F, Option<B>>) => (fa: Array<A>) => HKT<F, Array<B>>) => {
-  const _witherF = _wither(F)
-  return (f) => (fa) => _witherF(fa, f)
+    throw new Error("STUB");
 }
 
 /**
@@ -2168,8 +2045,7 @@ export const wither: PipeableWither1<URI> = <F>(
 export const wilt: PipeableWilt1<URI> = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B, C>(f: (a: A) => HKT<F, Either<B, C>>) => (fa: Array<A>) => HKT<F, Separated<Array<B>, Array<C>>>) => {
-  const _wiltF = _wilt(F)
-  return (f) => (fa) => _wiltF(fa, f)
+    throw new Error("STUB");
 }
 
 /**
@@ -2257,7 +2133,7 @@ export const getShow: <A>(S: Show<A>) => Show<Array<A>> = RA.getShow
  * @since 2.10.0
  */
 export const getSemigroup = <A = never>(): Semigroup<Array<A>> => ({
-  concat: (first, second) => first.concat(second)
+  concat: (first, second) => { throw new Error("STUB"); }
 })
 
 /**
@@ -2334,7 +2210,7 @@ export const getOrd: <A>(O: Ord<A>) => Ord<Array<A>> = RA.getOrd
 export const getUnionSemigroup = <A>(E: Eq<A>): Semigroup<Array<A>> => {
   const unionE = union(E)
   return {
-    concat: (first, second) => unionE(second)(first)
+    concat: (first, second) => { throw new Error("STUB"); }
   }
 }
 
@@ -2354,10 +2230,7 @@ export const getUnionSemigroup = <A>(E: Eq<A>): Semigroup<Array<A>> => {
  * @category instances
  * @since 2.11.0
  */
-export const getUnionMonoid = <A>(E: Eq<A>): Monoid<Array<A>> => ({
-  concat: getUnionSemigroup(E).concat,
-  empty: []
-})
+export const getUnionMonoid = <A>(E: Eq<A>): Monoid<Array<A>> => { throw new Error("STUB"); }
 
 /**
  * Get a `Semigroup` based on the intersection of the elements of `Array`s.
@@ -2375,10 +2248,7 @@ export const getUnionMonoid = <A>(E: Eq<A>): Monoid<Array<A>> => ({
  * @since 2.11.0
  */
 export const getIntersectionSemigroup = <A>(E: Eq<A>): Semigroup<Array<A>> => {
-  const intersectionE = intersection(E)
-  return {
-    concat: (first, second) => intersectionE(second)(first)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -2399,10 +2269,7 @@ export const getIntersectionSemigroup = <A>(E: Eq<A>): Semigroup<Array<A>> => {
  * @since 2.11.0
  */
 export const getDifferenceMagma = <A>(E: Eq<A>): Magma<Array<A>> => {
-  const differenceE = difference(E)
-  return {
-    concat: (first, second) => differenceE(second)(first)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -2847,7 +2714,7 @@ export const every: {
 export const some =
   <A>(predicate: Predicate<A>) =>
   (as: Array<A>): as is NonEmptyArray<A> =>
-    as.some(predicate)
+    { throw new Error("STUB"); }
 
 /**
  * Alias of [`some`](#some)

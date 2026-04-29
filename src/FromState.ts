@@ -75,7 +75,7 @@ export function get<F extends URIS3, E>(F: FromState3C<F, E>): <S>() => Kind3<F,
 export function get<F extends URIS2>(F: FromState2<F>): <S>() => Kind2<F, S, S>
 export function get<F>(F: FromState<F>): <S>() => HKT2<F, S, S>
 export function get<F>(F: FromState<F>): <S>() => HKT2<F, S, S> {
-  return () => F.fromState(S.get())
+  return () => { throw new Error("STUB"); }
 }
 
 /**
@@ -88,7 +88,7 @@ export function put<F extends URIS3, E>(F: FromState3C<F, E>): <S>(s: S) => Kind
 export function put<F extends URIS2>(F: FromState2<F>): <S>(s: S) => Kind2<F, S, void>
 export function put<F>(F: FromState<F>): <S>(s: S) => HKT2<F, S, void>
 export function put<F>(F: FromState<F>): <S>(s: S) => HKT2<F, S, void> {
-  return (s) => F.fromState(S.put(s))
+    throw new Error("STUB");
 }
 
 /**
@@ -101,7 +101,7 @@ export function modify<F extends URIS3, E>(F: FromState3C<F, E>): <S>(f: Endomor
 export function modify<F extends URIS2>(F: FromState2<F>): <S>(f: Endomorphism<S>) => Kind2<F, S, void>
 export function modify<F>(F: FromState<F>): <S>(f: Endomorphism<S>) => HKT2<F, S, void>
 export function modify<F>(F: FromState<F>): <S>(f: Endomorphism<S>) => HKT2<F, S, void> {
-  return flow(S.modify, F.fromState)
+    throw new Error("STUB");
 }
 
 /**
@@ -114,7 +114,7 @@ export function gets<F extends URIS3, E>(F: FromState3C<F, E>): <S, A>(f: (s: S)
 export function gets<F extends URIS2>(F: FromState2<F>): <S, A>(f: (s: S) => A) => Kind2<F, S, A>
 export function gets<F>(F: FromState<F>): <S, A>(f: (s: S) => A) => HKT2<F, S, A>
 export function gets<F>(F: FromState<F>): <S, A>(f: (s: S) => A) => HKT2<F, S, A> {
-  return flow(S.gets, F.fromState)
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -142,7 +142,7 @@ export function fromStateK<F>(
 export function fromStateK<F>(
   F: FromState<F>
 ): <A extends ReadonlyArray<unknown>, S, B>(f: (...a: A) => State<S, B>) => (...a: A) => HKT2<F, S, B> {
-  return (f) => flow(f, F.fromState)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -168,6 +168,5 @@ export function chainStateK<M extends URIS2>(
   F: FromState2<M>,
   M: Chain2<M>
 ): <A, S, B>(f: (a: A) => State<S, B>) => (ma: Kind2<M, S, A>) => Kind2<M, S, B> {
-  const fromStateKF = fromStateK(F)
-  return (f) => (ma) => M.chain(ma, fromStateKF(f))
+    throw new Error("STUB");
 }

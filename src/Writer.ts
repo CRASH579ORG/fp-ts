@@ -33,7 +33,7 @@ export interface Writer<W, A> {
  * @category constructors
  * @since 2.0.0
  */
-export const tell: <W>(w: W) => Writer<W, void> = (w) => () => [undefined, w]
+export const tell: <W>(w: W) => Writer<W, void> = (w) => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // combinators
@@ -44,40 +44,28 @@ export const tell: <W>(w: W) => Writer<W, void> = (w) => () => [undefined, w]
  *
  * @since 2.0.0
  */
-export const listen: <W, A>(fa: Writer<W, A>) => Writer<W, [A, W]> = (fa) => () => {
-  const [a, w] = fa()
-  return [[a, w], w]
-}
+export const listen: <W, A>(fa: Writer<W, A>) => Writer<W, [A, W]> = (fa) => { throw new Error("STUB"); }
 
 /**
  * Applies the returned function to the accumulator
  *
  * @since 2.0.0
  */
-export const pass: <W, A>(fa: Writer<W, [A, (w: W) => W]>) => Writer<W, A> = (fa) => () => {
-  const [[a, f], w] = fa()
-  return [a, f(w)]
-}
+export const pass: <W, A>(fa: Writer<W, [A, (w: W) => W]>) => Writer<W, A> = (fa) => { throw new Error("STUB"); }
 
 /**
  * Projects a value from modifications made to the accumulator during an action
  *
  * @since 2.0.0
  */
-export const listens: <W, B>(f: (w: W) => B) => <A>(fa: Writer<W, A>) => Writer<W, [A, B]> = (f) => (fa) => () => {
-  const [a, w] = fa()
-  return [[a, f(w)], w]
-}
+export const listens: <W, B>(f: (w: W) => B) => <A>(fa: Writer<W, A>) => Writer<W, [A, B]> = (f) => { throw new Error("STUB"); }
 
 /**
  * Modify the final accumulator value by applying a function
  *
  * @since 2.0.0
  */
-export const censor: <W>(f: (w: W) => W) => <A>(fa: Writer<W, A>) => Writer<W, A> = (f) => (fa) => () => {
-  const [a, w] = fa()
-  return [a, f(w)]
-}
+export const censor: <W>(f: (w: W) => W) => <A>(fa: Writer<W, A>) => Writer<W, A> = (f) => { throw new Error("STUB"); }
 
 /* istanbul ignore next */
 const _map: Functor2<URI>['map'] = (fa, f) => pipe(fa, map(f))
@@ -89,10 +77,7 @@ const _map: Functor2<URI>['map'] = (fa, f) => pipe(fa, map(f))
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => <E>(fa: Writer<E, A>) => Writer<E, B> = (f) => (fa) => () => {
-  const [a, w] = fa()
-  return [f(a), w]
-}
+export const map: <A, B>(f: (a: A) => B) => <E>(fa: Writer<E, A>) => Writer<E, B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category type lambdas
@@ -119,7 +104,7 @@ declare module './HKT' {
 export const getPointed = <W>(M: Monoid<W>): Pointed2C<URI, W> => ({
   URI,
   _E: undefined as any,
-  of: (a) => () => [a, M.empty]
+  of: (a) => { throw new Error("STUB"); }
 })
 
 /**
@@ -130,11 +115,7 @@ export const getApply = <W>(S: Semigroup<W>): Apply2C<URI, W> => ({
   URI,
   _E: undefined as any,
   map: _map,
-  ap: (fab, fa) => () => {
-    const [f, w1] = fab()
-    const [a, w2] = fa()
-    return [f(a), S.concat(w1, w2)]
-  }
+  ap: (fab, fa) => { throw new Error("STUB"); }
 })
 
 /**
@@ -142,15 +123,7 @@ export const getApply = <W>(S: Semigroup<W>): Apply2C<URI, W> => ({
  * @since 2.10.0
  */
 export const getApplicative = <W>(M: Monoid<W>): Applicative2C<URI, W> => {
-  const A = getApply(M)
-  const P = getPointed(M)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: A.ap,
-    of: P.of
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -164,11 +137,7 @@ export function getChain<W>(S: Semigroup<W>): Chain2C<URI, W> {
     _E: undefined as any,
     map: _map,
     ap: A.ap,
-    chain: (fa, f) => () => {
-      const [a, w1] = fa()
-      const [b, w2] = f(a)()
-      return [b, S.concat(w1, w2)]
-    }
+    chain: (fa, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -177,16 +146,7 @@ export function getChain<W>(S: Semigroup<W>): Chain2C<URI, W> {
  * @since 2.0.0
  */
 export function getMonad<W>(M: Monoid<W>): Monad2C<URI, W> {
-  const A = getApplicative(M)
-  const C = getChain(M)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: A.ap,
-    of: A.of,
-    chain: C.chain
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -229,7 +189,7 @@ export const execute: <W, A>(fa: Writer<W, A>) => W = (fa) => fa()[1]
  * @since 2.0.0
  * @deprecated
  */
-export const evalWriter: <W, A>(fa: Writer<W, A>) => A = (fa) => fa()[0]
+export const evalWriter: <W, A>(fa: Writer<W, A>) => A = (fa) => { throw new Error("STUB"); }
 
 /**
  * Use [`execute`](#execute) instead
@@ -238,7 +198,7 @@ export const evalWriter: <W, A>(fa: Writer<W, A>) => A = (fa) => fa()[0]
  * @since 2.0.0
  * @deprecated
  */
-export const execWriter: <W, A>(fa: Writer<W, A>) => W = (fa) => fa()[1]
+export const execWriter: <W, A>(fa: Writer<W, A>) => W = (fa) => { throw new Error("STUB"); }
 
 /**
  * Use [`Functor`](#functor) instead.

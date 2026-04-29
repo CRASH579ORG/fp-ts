@@ -68,7 +68,7 @@ export function fromF<F extends URIS2, E>(F: Functor2C<F, E>): <A>(ma: Kind2<F, 
 export function fromF<F extends URIS>(F: Functor1<F>): <A>(ma: Kind<F, A>) => Kind<F, Option<A>>
 export function fromF<F>(F: Functor<F>): <A>(ma: HKT<F, A>) => HKT<F, Option<A>>
 export function fromF<F>(F: Functor<F>): <A>(ma: HKT<F, A>) => HKT<F, Option<A>> {
-  return (ma) => F.map(ma, O.some)
+  return (ma) => { throw new Error("STUB"); }
 }
 
 /**
@@ -133,7 +133,7 @@ export function fromNullableK<F>(
   f: (...a: A) => B | null | undefined
 ) => (...a: A) => HKT<F, Option<NonNullable<B>>> {
   const fromNullableF = fromNullable(F)
-  return (f) => flow(f, fromNullableF)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -171,7 +171,7 @@ export function chainNullableK<M>(
 ): <A, B>(f: (a: A) => B | null | undefined) => (ma: HKT<M, Option<A>>) => HKT<M, Option<NonNullable<B>>> {
   const chainM = chain(M)
   const fromNullableKM = fromNullableK(M)
-  return (f) => chainM(fromNullableKM(f))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -203,7 +203,7 @@ export function fromOptionK<F>(
 export function fromOptionK<F>(
   F: Pointed<F>
 ): <A extends ReadonlyArray<unknown>, B>(f: (...a: A) => Option<B>) => (...a: A) => HKT<F, Option<B>> {
-  return (f) => flow(f, F.of)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -235,7 +235,7 @@ export function chainOptionK<M>(
 ): <A, B>(f: (a: A) => Option<B>) => (ma: HKT<M, Option<A>>) => HKT<M, Option<B>> {
   const chainM = chain(M)
   const fromOptionKM = fromOptionK(M)
-  return (f) => chainM(fromOptionKM(f))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -295,8 +295,7 @@ export function fromPredicate<F>(F: Pointed<F>): {
   <A>(predicate: Predicate<A>): (a: A) => HKT<F, Option<A>>
 } {
   return <A>(predicate: Predicate<A>) =>
-    (a: A) =>
-      F.of(O.fromPredicate(predicate)(a))
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -348,7 +347,7 @@ export function match<F>(
 export function match<F>(
   F: Functor<F>
 ): <B, A>(onNone: () => B, onSome: (a: A) => B) => (ma: HKT<F, Option<A>>) => HKT<F, B> {
-  return (onNone, onSome) => (ma) => F.map(ma, O.match(onNone, onSome))
+  return (onNone, onSome) => { throw new Error("STUB"); }
 }
 
 /**
@@ -393,7 +392,7 @@ export function matchE<M>(
 export function matchE<M>(
   M: Chain<M>
 ): <B, A>(onNone: () => HKT<M, B>, onSome: (a: A) => HKT<M, B>) => (ma: HKT<M, Option<A>>) => HKT<M, B> {
-  return (onNone, onSome) => (ma) => M.chain(ma, O.match(onNone, onSome))
+  return (onNone, onSome) => { throw new Error("STUB"); }
 }
 
 /**
@@ -419,7 +418,7 @@ export function getOrElse<M extends URIS>(
 ): <A>(onNone: LazyArg<Kind<M, A>>) => (fa: Kind<M, Option<A>>) => Kind<M, A>
 export function getOrElse<M>(M: Monad<M>): <A>(onNone: LazyArg<HKT<M, A>>) => (fa: HKT<M, Option<A>>) => HKT<M, A>
 export function getOrElse<M>(M: Monad<M>): <A>(onNone: LazyArg<HKT<M, A>>) => (fa: HKT<M, Option<A>>) => HKT<M, A> {
-  return (onNone) => (fa) => M.chain(fa, O.match(onNone, M.of))
+  return (onNone) => { throw new Error("STUB"); }
 }
 
 /**
@@ -512,7 +511,7 @@ export function chain<M>(
   M: Monad<M>
 ): <A, B>(f: (a: A) => HKT<M, Option<B>>) => (ma: HKT<M, Option<A>>) => HKT<M, Option<B>> {
   const flatMapM = flatMap(M)
-  return (f) => (ma) => flatMapM(ma, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -529,10 +528,7 @@ export function flatMap<M>(
 ): <A, B>(ma: HKT<M, Option<A>>, f: (a: A) => HKT<M, Option<B>>) => HKT<M, Option<B>> {
   const zeroM = zero(M)
   return (ma, f) =>
-    M.chain(
-      ma,
-      O.match(() => zeroM(), f)
-    )
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -567,7 +563,7 @@ export function alt<M>(
   M: Monad<M>
 ): <A>(second: LazyArg<HKT<M, Option<A>>>) => (first: HKT<M, Option<A>>) => HKT<M, Option<A>> {
   const _some = some(M)
-  return (second) => (first) => M.chain(first, O.match(second, _some))
+  return (second) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -673,23 +669,5 @@ export function getOptionM<M extends URIS>(M: Monad1<M>): OptionM1<M>
 export function getOptionM<M>(M: Monad<M>): OptionM<M>
 /** @deprecated */
 export function getOptionM<M>(M: Monad<M>): OptionM<M> {
-  const apM = ap(M)
-  const mapM = map(M)
-  const chainM = chain(M)
-  const altM = alt(M)
-  const foldM = matchE(M)
-  const getOrElseM = getOrElse(M)
-  const zeroM = zero(M)
-
-  return {
-    map: (fa, f) => pipe(fa, mapM(f)),
-    ap: (fab, fa) => pipe(fab, apM(fa)),
-    of: some(M),
-    chain: (ma, f) => pipe(ma, chainM(f)),
-    alt: (fa, that) => pipe(fa, altM(that)),
-    fold: (fa, onNone, onSome) => pipe(fa, foldM(onNone, onSome)),
-    getOrElse: (fa, onNone) => pipe(fa, getOrElseM(onNone)),
-    fromM: fromF(M),
-    none: () => zeroM()
-  }
+    throw new Error("STUB");
 }

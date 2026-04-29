@@ -249,11 +249,7 @@ export const getOrElseW: <E, B>(onLeft: (e: E) => Task<B>) => <A>(ma: TaskEither
 export const tryCatch =
   <E, A>(f: LazyArg<Promise<A>>, onRejected: (reason: unknown) => E): TaskEither<E, A> =>
   async () => {
-    try {
-      return await f().then(_.right)
-    } catch (reason) {
-      return _.left(onRejected(reason))
-    }
+      throw new Error("STUB");
   }
 
 /**
@@ -267,8 +263,7 @@ export const tryCatchK =
     f: (...a: A) => Promise<B>,
     onRejected: (reason: unknown) => E
   ): ((...a: A) => TaskEither<E, B>) =>
-  (...a) =>
-    tryCatch(() => f(...a), onRejected)
+  { throw new Error("STUB"); }
 
 /**
  * @category conversions
@@ -394,7 +389,7 @@ export const fromTaskOptionK = <E>(
   onNone: LazyArg<E>
 ): (<A extends ReadonlyArray<unknown>, B>(f: (...a: A) => TaskOption<B>) => (...a: A) => TaskEither<E, B>) => {
   const from = fromTaskOption(onNone)
-  return (f) => flow(f, from)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -407,9 +402,7 @@ export const fromTaskOptionK = <E>(
  */
 export const chainTaskOptionKW =
   <E2>(onNone: LazyArg<E2>) =>
-  <A, B>(f: (a: A) => TaskOption<B>) =>
-  <E1>(ma: TaskEither<E1, A>): TaskEither<E1 | E2, B> =>
-    flatMap(ma, fromTaskOptionK<E1 | E2>(onNone)(f))
+  { throw new Error("STUB"); }
 
 /**
  * Use `flatMapTaskOption`.
@@ -430,10 +423,10 @@ export const fromIOEitherK = <E, A extends ReadonlyArray<unknown>, B>(
 ): ((...a: A) => TaskEither<E, B>) => flow(f, fromIOEither)
 
 const _map: Functor2<URI>['map'] = (fa, f) => pipe(fa, map(f))
-const _apPar: Apply2<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
-const _apSeq: Apply2<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => pipe(fa, map(f)))
+const _apPar: Apply2<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
+const _apSeq: Apply2<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
 /* istanbul ignore next */
-const _alt: Alt2<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt2<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -699,7 +692,7 @@ export function getApplicativeTaskValidation<E>(A: Apply1<T.URI>, S: Semigroup<E
     URI,
     _E: undefined as any,
     map: _map,
-    ap: (fab, fa) => pipe(fab, ap(fa)),
+    ap: (fab, fa) => { throw new Error("STUB"); },
     of
   }
 }
@@ -719,7 +712,7 @@ export function getAltTaskValidation<E>(S: Semigroup<E>): Alt2C<URI, E> {
     URI,
     _E: undefined as any,
     map: _map,
-    alt: (fa, that) => pipe(fa, alt(that))
+    alt: (fa, that) => { throw new Error("STUB"); }
   }
 }
 
@@ -755,10 +748,10 @@ export function getFilterable<E>(M: Monoid<E>): Filterable2C<URI, E> {
     map: _map,
     compact: C.compact,
     separate: C.separate,
-    filter: <A>(fa: TaskEither<E, A>, predicate: Predicate<A>) => pipe(fa, filter(predicate)),
-    filterMap: (fa, f) => pipe(fa, filterMap(f)),
-    partition: <A>(fa: TaskEither<E, A>, predicate: Predicate<A>) => pipe(fa, partition(predicate)),
-    partitionMap: (fa, f) => pipe(fa, partitionMap(f))
+    filter: <A>(fa: TaskEither<E, A>, predicate: Predicate<A>) => { throw new Error("STUB"); },
+    filterMap: (fa, f) => { throw new Error("STUB"); },
+    partition: <A>(fa: TaskEither<E, A>, predicate: Predicate<A>) => { throw new Error("STUB"); },
+    partitionMap: (fa, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -1254,7 +1247,7 @@ export const flatMapIOEither: {
 } = /*#__PURE__*/ dual(
   2,
   <E1, A, E2, B>(self: TaskEither<E1, A>, f: (a: A) => IOEither<E2, B>): TaskEither<E1 | E2, B> =>
-    flatMap(self, fromIOEitherK(f))
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -1267,7 +1260,7 @@ export const flatMapTaskOption: {
 } = /*#__PURE__*/ dual(
   3,
   <E1, A, E2, B>(self: TaskEither<E1, A>, f: (a: A) => TaskOption<B>, onNone: (a: A) => E2): TaskEither<E1 | E2, B> =>
-    flatMap(self, (a) => fromTaskOption(() => onNone(a))(f(a)))
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -1481,12 +1474,7 @@ export function taskify<A, B, C, D, E, L, R>(
 ): (a: A, b: B, c: C, d: D, e: E) => TaskEither<L, R>
 export function taskify<L, R>(f: Function): () => TaskEither<L, R> {
   return function () {
-    const args = Array.prototype.slice.call(arguments)
-    return () =>
-      new Promise((resolve) => {
-        const cbResolver = (e: L, r: R) => (e != null ? resolve(_.left(e)) : resolve(_.right(r)))
-        f.apply(null, args.concat(cbResolver))
-      })
+      throw new Error("STUB");
   }
 }
 
@@ -1502,7 +1490,7 @@ export const bracket = <E, A, B>(
   acquire: TaskEither<E, A>,
   use: (a: A) => TaskEither<E, B>,
   release: (a: A, e: Either<E, B>) => TaskEither<E, void>
-): TaskEither<E, B> => bracketW(acquire, use, release)
+): TaskEither<E, B> => { throw new Error("STUB"); }
 
 /**
  * Less strict version of [`bracket`](#bracket).
@@ -1516,7 +1504,7 @@ export const bracketW: <E1, A, E2, B, E3>(
   use: (a: A) => TaskEither<E2, B>,
   release: (a: A, e: E.Either<E2, B>) => TaskEither<E3, void>
 ) => TaskEither<E1 | E2 | E3, B> = (acquire, use, release) =>
-  flatMap(acquire, (a) => T.flatMap(use(a), (e) => flatMap(release(a, e), () => T.of(e))))
+  flatMap(acquire, (a) => { throw new Error("STUB"); })
 
 // -------------------------------------------------------------------------------------
 // do notation
@@ -1612,7 +1600,7 @@ export const traverseReadonlyArrayWithIndex = <A, E, B>(
   f: (index: number, a: A) => TaskEither<E, B>
 ): ((as: ReadonlyArray<A>) => TaskEither<E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1624,22 +1612,7 @@ export const traverseReadonlyArrayWithIndex = <A, E, B>(
 export const traverseReadonlyNonEmptyArrayWithIndexSeq =
   <A, E, B>(f: (index: number, a: A) => TaskEither<E, B>) =>
   (as: ReadonlyNonEmptyArray<A>): TaskEither<E, ReadonlyNonEmptyArray<B>> =>
-  () =>
-    _.tail(as).reduce<Promise<Either<E, NonEmptyArray<B>>>>(
-      (acc, a, i) =>
-        acc.then((ebs) =>
-          _.isLeft(ebs)
-            ? acc
-            : f(i + 1, a)().then((eb) => {
-                if (_.isLeft(eb)) {
-                  return eb
-                }
-                ebs.right.push(eb.right)
-                return ebs
-              })
-        ),
-      f(0, _.head(as))().then(E.map(_.singleton))
-    )
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(ApplicativeSeq)`.
@@ -1651,7 +1624,7 @@ export const traverseReadonlyArrayWithIndexSeq = <A, E, B>(
   f: (index: number, a: A) => TaskEither<E, B>
 ): ((as: ReadonlyArray<A>) => TaskEither<E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndexSeq(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1672,7 +1645,7 @@ export const traverseArrayWithIndex: <A, B, E>(
  */
 export const traverseArray = <A, B, E>(
   f: (a: A) => TaskEither<E, B>
-): ((as: ReadonlyArray<A>) => TaskEither<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => TaskEither<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -1701,7 +1674,7 @@ export const traverseSeqArrayWithIndex: <A, B, E>(
  */
 export const traverseSeqArray = <A, B, E>(
   f: (a: A) => TaskEither<E, B>
-): ((as: ReadonlyArray<A>) => TaskEither<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndexSeq((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => TaskEither<E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndexSeq((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(ApplicativeSeq)`.
@@ -1862,20 +1835,5 @@ export const getSemigroup = <E, A>(S: Semigroup<A>): Semigroup<TaskEither<E, A>>
 export function getTaskValidation<E>(
   SE: Semigroup<E>
 ): Monad2C<URI, E> & Bifunctor2<URI> & Alt2C<URI, E> & MonadTask2C<URI, E> & MonadThrow2C<URI, E> {
-  const applicativeTaskValidation = getApplicativeTaskValidation(T.ApplicativePar, SE)
-  const altTaskValidation = getAltTaskValidation(SE)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: applicativeTaskValidation.ap,
-    of,
-    chain: flatMap,
-    bimap: mapBoth,
-    mapLeft: mapError,
-    alt: altTaskValidation.alt,
-    fromIO,
-    fromTask,
-    throwError
-  }
+    throw new Error("STUB");
 }

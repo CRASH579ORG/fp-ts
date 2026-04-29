@@ -113,7 +113,7 @@ export function split<P>(
   P: Choice<P>,
   C: Category<P>
 ): <A, B, C, D>(pab: HKT2<P, A, B>, pcd: HKT2<P, C, D>) => HKT2<P, Either<A, C>, Either<B, D>> {
-  return <A, B, C, D>(pab: HKT2<P, A, B>, pcd: HKT2<P, C, D>) => C.compose(P.right<B, C, D>(pcd), P.left<A, B, C>(pab))
+  return <A, B, C, D>(pab: HKT2<P, A, B>, pcd: HKT2<P, C, D>) => { throw new Error("STUB"); }
 }
 
 /**
@@ -158,12 +158,7 @@ export function fanIn<P>(
   P: Choice<P>,
   C: Category<P>
 ): <A, B, C>(pac: HKT2<P, A, C>, pbc: HKT2<P, B, C>) => HKT2<P, Either<A, B>, C> {
-  const splitPC = split(P, C)
-  return <A, B, C>(pac: HKT2<P, A, C>, pbc: HKT2<P, B, C>): HKT2<P, Either<A, B>, C> =>
-    C.compose(
-      P.promap(C.id<C>(), (cc: Either<C, C>) => (cc._tag === 'Left' ? cc.left : cc.right), identity),
-      splitPC(pac, pbc)
-    )
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -191,7 +186,7 @@ export function splitChoice<F>(
 export function splitChoice<F>(
   F: Category<F> & Choice<F>
 ): <A, B, C, D>(pab: HKT2<F, A, B>, pcd: HKT2<F, C, D>) => HKT2<F, Either<A, C>, Either<B, D>> {
-  return split(F, F)
+    throw new Error("STUB");
 }
 
 /**
@@ -214,5 +209,5 @@ export function fanin<F>(
 export function fanin<F>(
   F: Category<F> & Choice<F>
 ): <A, B, C>(pac: HKT2<F, A, C>, pbc: HKT2<F, B, C>) => HKT2<F, Either<A, B>, C> {
-  return fanIn(F, F)
+    throw new Error("STUB");
 }

@@ -101,5 +101,5 @@ export function altAll<F extends URIS>(
 ): <A>(startWith: Kind<F, A>) => (as: ReadonlyArray<Kind<F, A>>) => Kind<F, A>
 export function altAll<F>(F: Alt<F>): <A>(startWith: HKT<F, A>) => (as: ReadonlyArray<HKT<F, A>>) => HKT<F, A>
 export function altAll<F>(F: Alt<F>): <A>(startWith: HKT<F, A>) => (as: ReadonlyArray<HKT<F, A>>) => HKT<F, A> {
-  return (startWith) => (as) => as.reduce((acc, a) => F.alt(acc, () => a), startWith)
+    throw new Error("STUB");
 }

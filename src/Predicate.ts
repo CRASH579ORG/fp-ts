@@ -17,7 +17,7 @@ export interface Predicate<A> {
   (a: A): boolean
 }
 
-const contramap_: Contravariant1<URI>['contramap'] = (predicate, f) => pipe(predicate, contramap(f))
+const contramap_: Contravariant1<URI>['contramap'] = (predicate, f) => { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
@@ -25,7 +25,7 @@ const contramap_: Contravariant1<URI>['contramap'] = (predicate, f) => pipe(pred
 export const contramap =
   <B, A>(f: (b: B) => A) =>
   (predicate: Predicate<A>): Predicate<B> =>
-    flow(f, predicate)
+    { throw new Error("STUB"); }
 
 /**
  * @category type lambdas
@@ -50,34 +50,28 @@ declare module './HKT' {
  * @since 2.11.0
  */
 export const getSemigroupAny = <A = never>(): Semigroup<Predicate<A>> => ({
-  concat: (first, second) => pipe(first, or(second))
+  concat: (first, second) => { throw new Error("STUB"); }
 })
 
 /**
  * @category instances
  * @since 2.11.0
  */
-export const getMonoidAny = <A = never>(): Monoid<Predicate<A>> => ({
-  concat: getSemigroupAny<A>().concat,
-  empty: constFalse
-})
+export const getMonoidAny = <A = never>(): Monoid<Predicate<A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
  * @since 2.11.0
  */
 export const getSemigroupAll = <A = never>(): Semigroup<Predicate<A>> => ({
-  concat: (first, second) => pipe(first, and(second))
+  concat: (first, second) => { throw new Error("STUB"); }
 })
 
 /**
  * @category instances
  * @since 2.11.0
  */
-export const getMonoidAll = <A = never>(): Monoid<Predicate<A>> => ({
-  concat: getSemigroupAll<A>().concat,
-  empty: constTrue
-})
+export const getMonoidAll = <A = never>(): Monoid<Predicate<A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -98,7 +92,7 @@ export const Contravariant: Contravariant1<URI> = {
 export const not =
   <A>(predicate: Predicate<A>): Predicate<A> =>
   (a) =>
-    !predicate(a)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
@@ -106,8 +100,7 @@ export const not =
 export const or =
   <A>(second: Predicate<A>) =>
   (first: Predicate<A>): Predicate<A> =>
-  (a) =>
-    first(a) || second(a)
+  { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
@@ -115,5 +108,4 @@ export const or =
 export const and =
   <A>(second: Predicate<A>) =>
   (first: Predicate<A>): Predicate<A> =>
-  (a) =>
-    first(a) && second(a)
+  { throw new Error("STUB"); }

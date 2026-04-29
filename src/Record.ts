@@ -76,7 +76,7 @@ export const isEmpty: <A>(r: Record<string, A>) => boolean = RR.isEmpty
 const keys_ =
   (O: Ord<string>) =>
   <K extends string>(r: Record<K, unknown>): Array<K> =>
-    (Object.keys(r) as any).sort(O.compare)
+    { throw new Error("STUB"); }
 
 /**
  * The keys of a `Record`, sorted alphabetically.
@@ -129,13 +129,7 @@ export function collect<A, B>(
   }
   const keysO = keys_(O)
   return <K extends string, A, B>(f: (k: K, a: A) => B) =>
-    (r: Record<K, A>) => {
-      const out: Array<B> = []
-      for (const key of keysO(r)) {
-        out.push(f(key, r[key]))
-      }
-      return out
-    }
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -155,10 +149,7 @@ export function collect<A, B>(
  * @category conversions
  * @since 2.0.0
  */
-export const toArray: <K extends string, A>(r: Record<K, A>) => Array<[K, A]> = /*#__PURE__*/ collect(S.Ord)((k, a) => [
-  k,
-  a
-])
+export const toArray: <K extends string, A>(r: Record<K, A>) => Array<[K, A]> = /*#__PURE__*/ collect(S.Ord)((k, a) => { throw new Error("STUB"); })
 
 /**
  * Unfolds a `Record` into a list of key/value pairs.
@@ -183,9 +174,7 @@ export function toUnfoldable<F extends URIS>(
 export function toUnfoldable<F>(U: Unfoldable<F>): <K extends string, A>(r: Record<K, A>) => HKT<F, [K, A]>
 export function toUnfoldable<F>(U: Unfoldable<F>): <A>(r: Record<string, A>) => HKT<F, [string, A]> {
   return (r) => {
-    const sas = toArray(r)
-    const len = sas.length
-    return U.unfold(0, (b) => (b < len ? _.some([sas[b], b + 1]) : _.none))
+      throw new Error("STUB");
   }
 }
 
@@ -233,12 +222,7 @@ export function deleteAt<K extends string>(
 ): <KS extends string, A>(r: Record<KS, A>) => Record<string extends K ? string : Exclude<KS, K>, A>
 export function deleteAt(k: string): <A>(r: Record<string, A>) => Record<string, A> {
   return <A>(r: Record<string, A>) => {
-    if (!_.has.call(r, k)) {
-      return r
-    }
-    const out: Record<string, A> = Object.assign({}, r)
-    delete out[k]
-    return out
+      throw new Error("STUB");
   }
 }
 
@@ -258,7 +242,7 @@ export function deleteAt(k: string): <A>(r: Record<string, A>) => Record<string,
  * @since 2.0.0
  */
 export const updateAt = <A>(k: string, a: A): (<K extends string>(r: Record<K, A>) => Option<Record<K, A>>) =>
-  modifyAt(k, () => a)
+  modifyAt(k, () => { throw new Error("STUB"); })
 
 /**
  * Applies a mapping function to one spcific key/value pair in a `Record`.
@@ -278,12 +262,7 @@ export const updateAt = <A>(k: string, a: A): (<K extends string>(r: Record<K, A
 export const modifyAt =
   <A>(k: string, f: (a: A) => A) =>
   <K extends string>(r: Record<K, A>): Option<Record<K, A>> => {
-    if (!has(k, r)) {
-      return _.none
-    }
-    const out: Record<K, A> = Object.assign({}, r)
-    out[k] = f(r[k])
-    return _.some(out)
+      throw new Error("STUB");
   }
 
 /**
@@ -307,8 +286,7 @@ export function pop<K extends string>(
 export function pop(k: string): <A>(r: Record<string, A>) => Option<[A, Record<string, A>]> {
   const deleteAtk = deleteAt(k)
   return (r) => {
-    const oa = lookup(k, r)
-    return _.isNone(oa) ? _.none : _.some([oa.value, deleteAtk(r)])
+      throw new Error("STUB");
   }
 }
 
@@ -630,8 +608,7 @@ export function sequence<F>(F: Applicative<F>): <A>(ta: Record<string, HKT<F, A>
 export const wither: PipeableWither1<URI> = <F>(
   F: Applicative<F>
 ): (<A, B>(f: (a: A) => HKT<F, Option<B>>) => (fa: Record<string, A>) => HKT<F, Record<string, B>>) => {
-  const traverseF = traverse(F)
-  return (f) => (fa) => F.map(pipe(fa, traverseF(f)), compact)
+    throw new Error("STUB");
 }
 
 /**
@@ -643,8 +620,7 @@ export const wilt: PipeableWilt1<URI> = <F>(
 ): (<A, B, C>(
   f: (a: A) => HKT<F, Either<B, C>>
 ) => (fa: Record<string, A>) => HKT<F, Separated<Record<string, B>, Record<string, C>>>) => {
-  const traverseF = traverse(F)
-  return (f) => (fa) => F.map(pipe(fa, traverseF(f)), separate)
+    throw new Error("STUB");
 }
 
 /**
@@ -808,7 +784,7 @@ export const toEntries = toArray
  * @since 2.12.0
  * @category conversions
  */
-export const fromEntries = <A>(fa: Array<[string, A]>): Record<string, A> => fromFoldable(Se.last<A>(), A.Foldable)(fa)
+export const fromEntries = <A>(fa: Array<[string, A]>): Record<string, A> => { throw new Error("STUB"); }
 
 /**
  * Create a `Record` from a foldable collection using the specified functions to
@@ -938,15 +914,7 @@ export const union = <A>(
   M: Magma<A>
 ): ((second: Record<string, A>) => (first: Record<string, A>) => Record<string, A>) => {
   const unionM = RR.union(M)
-  return (second) => (first) => {
-    if (isEmpty(first)) {
-      return { ...second }
-    }
-    if (isEmpty(second)) {
-      return { ...first }
-    }
-    return unionM(second)(first)
-  }
+  return (second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -970,12 +938,7 @@ export const union = <A>(
 export const intersection =
   <A>(M: Magma<A>) =>
   (second: Record<string, A>) =>
-  (first: Record<string, A>): Record<string, A> => {
-    if (isEmpty(first) || isEmpty(second)) {
-      return {}
-    }
-    return RR.intersection(M)(second)(first)
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Difference between two `Record`s.
@@ -995,13 +958,7 @@ export const intersection =
 export const difference =
   <A>(second: Record<string, A>) =>
   (first: Record<string, A>): Record<string, A> => {
-    if (isEmpty(first)) {
-      return { ...second }
-    }
-    if (isEmpty(second)) {
-      return { ...first }
-    }
-    return RR.difference(second)(first)
+      throw new Error("STUB");
   }
 
 const _map = RR._map
@@ -1027,24 +984,7 @@ const _traverseWithIndex =
   <F>(
     F: Applicative<F>
   ): (<A, B>(ta: Record<string, A>, f: (k: string, a: A) => HKT<F, B>) => HKT<F, Record<string, B>>) => {
-    const keysO = keys_(O)
-    return <A, B>(ta: Record<string, A>, f: (k: string, a: A) => HKT<F, B>) => {
-      const ks = keysO(ta)
-      if (ks.length === 0) {
-        return F.of({})
-      }
-      let fr: HKT<F, Record<string, B>> = F.of({})
-      for (const key of ks) {
-        fr = F.ap(
-          F.map(fr, (r) => (b: B) => {
-            r[key] = b
-            return r
-          }),
-          f(key, ta[key])
-        )
-      }
-      return fr
-    }
+      throw new Error("STUB");
   }
 
 /**
@@ -1327,7 +1267,7 @@ export function getShow<A>(S: Show<A>): Show<Record<string, A>>
 export function getShow<A>(
   O: Ord<string> | Show<A>
 ): ((S: Show<A>) => Show<Record<string, A>>) | Show<Record<string, A>> {
-  return 'compare' in O ? RR.getShow(O) : RR.getShow(S.Ord)(O)
+    throw new Error("STUB");
 }
 
 /**
@@ -1523,24 +1463,7 @@ export const getTraversableWithIndex = (O: Ord<string>): TraversableWithIndex1<U
  * @since 2.11.0
  */
 export const getWitherable = (O: Ord<string>): Witherable1<URI> => {
-  const T = getTraversable(O)
-  return {
-    URI,
-    map: _map,
-    reduce: _reduce(O),
-    foldMap: _foldMap(O),
-    reduceRight: _reduceRight(O),
-    traverse: T.traverse,
-    sequence: T.sequence,
-    compact,
-    separate,
-    filter: _filter,
-    filterMap: _filterMap,
-    partition: _partition,
-    partitionMap: _partitionMap,
-    wither: witherDefault(T, Compactable),
-    wilt: wiltDefault(T, Compactable)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -1563,7 +1486,7 @@ export const getWitherable = (O: Ord<string>): Witherable1<URI> => {
 export const getUnionSemigroup = <A>(S: Semigroup<A>): Semigroup<Record<string, A>> => {
   const unionS = union(S)
   return {
-    concat: (first, second) => unionS(second)(first)
+    concat: (first, second) => { throw new Error("STUB"); }
   }
 }
 
@@ -1584,10 +1507,7 @@ export const getUnionSemigroup = <A>(S: Semigroup<A>): Semigroup<Record<string, 
  * @category instances
  * @since 2.11.0
  */
-export const getUnionMonoid = <A>(S: Semigroup<A>): Monoid<Record<string, A>> => ({
-  concat: getUnionSemigroup(S).concat,
-  empty: {}
-})
+export const getUnionMonoid = <A>(S: Semigroup<A>): Monoid<Record<string, A>> => { throw new Error("STUB"); }
 
 /**
  * Given a `Semigroup` in the base type, it produces a `Semigroup`
@@ -1607,10 +1527,7 @@ export const getUnionMonoid = <A>(S: Semigroup<A>): Monoid<Record<string, A>> =>
  * @since 2.11.0
  */
 export const getIntersectionSemigroup = <A>(S: Semigroup<A>): Semigroup<Record<string, A>> => {
-  const intersectionS = intersection(S)
-  return {
-    concat: (first, second) => intersectionS(second)(first)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -1630,9 +1547,7 @@ export const getIntersectionSemigroup = <A>(S: Semigroup<A>): Semigroup<Record<s
  * @category instances
  * @since 2.11.0
  */
-export const getDifferenceMagma = <A>(): Magma<Record<string, A>> => ({
-  concat: (first, second) => difference(second)(first)
-})
+export const getDifferenceMagma = <A>(): Magma<Record<string, A>> => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // deprecated

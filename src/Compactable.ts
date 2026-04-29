@@ -144,7 +144,7 @@ export function compact<F, G>(
   F: Functor<F>,
   G: Compactable<G>
 ): <A>(fa: HKT<F, HKT<G, Option<A>>>) => HKT<F, HKT<G, A>> {
-  return (fga) => F.map(fga, G.compact)
+  return (fga) => { throw new Error("STUB"); }
 }
 
 /**
@@ -179,9 +179,7 @@ export function separate<F, G>(
   C: Compactable<G>,
   G: Functor<G>
 ): <A, B>(fge: HKT<F, HKT<G, Either<A, B>>>) => S.Separated<HKT<F, HKT<G, A>>, HKT<F, HKT<G, B>>> {
-  const _compact = compact(F, C)
-  const _map = map(F, G)
-  return (fge) => S.separated(_compact(pipe(fge, _map(getLeft))), _compact(pipe(fge, _map(getRight))))
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -360,12 +358,7 @@ export function getCompactableComposition<F, G>(
   F: Functor<F>,
   G: Compactable<G> & Functor<G>
 ): CompactableComposition<F, G> {
-  const map = getFunctorComposition(F, G).map
-  return {
-    map,
-    compact: compact(F, G),
-    separate: separate(F, G, G)
-  }
+    throw new Error("STUB");
 }
 
 /**

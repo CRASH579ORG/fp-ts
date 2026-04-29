@@ -122,8 +122,7 @@ export const asks: <R, A>(f: (r: R) => A) => Reader<R, A> = identity
  *
  * @since 2.0.0
  */
-export const local: <R2, R1>(f: (r2: R2) => R1) => <A>(ma: Reader<R1, A>) => Reader<R2, A> = (f) => (ma) => (r2) =>
-  ma(f(r2))
+export const local: <R2, R1>(f: (r2: R2) => R1) => <A>(ma: Reader<R1, A>) => Reader<R2, A> = (f) => (ma) => { throw new Error("STUB"); }
 
 /**
  * Less strict version of [`asksReader`](#asksreader).
@@ -135,8 +134,7 @@ export const local: <R2, R1>(f: (r2: R2) => R1) => <A>(ma: Reader<R1, A>) => Rea
  */
 export const asksReaderW =
   <R1, R2, A>(f: (r1: R1) => Reader<R2, A>): Reader<R1 & R2, A> =>
-  (r) =>
-    f(r)(r)
+  { throw new Error("STUB"); }
 
 /**
  * Effectfully accesses the environment.
@@ -150,8 +148,8 @@ export const asksReader: <R, A>(f: (r: R) => Reader<R, A>) => Reader<R, A> = ask
 const _map: Monad2<URI>['map'] = (fa, f) => pipe(fa, map(f))
 /* istanbul ignore next */
 const _ap: Monad2<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
-const _compose: Category2<URI>['compose'] = (bc, ab) => pipe(bc, compose(ab))
-const _promap: Profunctor2<URI>['promap'] = (fea, f, g) => pipe(fea, promap(f, g))
+const _compose: Category2<URI>['compose'] = (bc, ab) => { throw new Error("STUB"); }
+const _promap: Profunctor2<URI>['promap'] = (fea, f, g) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -160,7 +158,7 @@ const _promap: Profunctor2<URI>['promap'] = (fea, f, g) => pipe(fea, promap(f, g
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => <R>(fa: Reader<R, A>) => Reader<R, B> = (f) => (fa) => (r) => f(fa(r))
+export const map: <A, B>(f: (a: A) => B) => <R>(fa: Reader<R, A>) => Reader<R, B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * Less strict version of [`ap`](#ap).
@@ -170,8 +168,7 @@ export const map: <A, B>(f: (a: A) => B) => <R>(fa: Reader<R, A>) => Reader<R, B
  * @since 2.8.0
  */
 export const apW: <R2, A>(fa: Reader<R2, A>) => <R1, B>(fab: Reader<R1, (a: A) => B>) => Reader<R1 & R2, B> =
-  (fa) => (fab) => (r) =>
-    fab(r)(fa(r))
+  (fa) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -194,8 +191,7 @@ export const flatMap: {
 } = /*#__PURE__*/ dual(
   2,
   <R1, A, R2, B>(ma: Reader<R1, A>, f: (a: A) => Reader<R2, B>): Reader<R1 & R2, B> =>
-    (r) =>
-      f(ma(r))(r)
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -218,20 +214,19 @@ export const flatten: <R, A>(mma: Reader<R, Reader<R, A>>) => Reader<R, A> = fla
 /**
  * @since 2.0.0
  */
-export const compose: <A, B>(ab: Reader<A, B>) => <C>(bc: Reader<B, C>) => Reader<A, C> = (ab) => (bc) => flow(ab, bc)
+export const compose: <A, B>(ab: Reader<A, B>) => <C>(bc: Reader<B, C>) => Reader<A, C> = (ab) => (bc) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
  */
 export const promap: <E, A, D, B>(f: (d: D) => E, g: (a: A) => B) => (fea: Reader<E, A>) => Reader<D, B> =
-  (f, g) => (fea) => (a) =>
-    g(fea(f(a)))
+  (f, g) => (fea) => { throw new Error("STUB"); }
 
 /**
  * @category constructors
  * @since 2.0.0
  */
-export const id: Category2<URI>['id'] = () => identity
+export const id: Category2<URI>['id'] = () => { throw new Error("STUB"); }
 
 /**
  * @since 2.10.0
@@ -239,7 +234,7 @@ export const id: Category2<URI>['id'] = () => identity
 export const first: Strong2<URI>['first'] =
   (pab) =>
   ([a, c]) =>
-    [pab(a), c]
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.10.0
@@ -247,17 +242,17 @@ export const first: Strong2<URI>['first'] =
 export const second: Strong2<URI>['second'] =
   (pbc) =>
   ([a, b]) =>
-    [a, pbc(b)]
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.10.0
  */
-export const left: Choice2<URI>['left'] = (pab) => E.fold((a) => _.left(pab(a)), E.right)
+export const left: Choice2<URI>['left'] = (pab) => E.fold((a) => { throw new Error("STUB"); }, E.right)
 
 /**
  * @since 2.10.0
  */
-export const right: Choice2<URI>['right'] = (pbc) => E.fold(E.left, (b) => _.right(pbc(b)))
+export const right: Choice2<URI>['right'] = (pbc) => E.fold(E.left, (b) => { throw new Error("STUB"); })
 
 /**
  * @category type lambdas
@@ -517,13 +512,7 @@ export const ApT: Reader<unknown, readonly []> = /*#__PURE__*/ of(_.emptyReadonl
 export const traverseReadonlyNonEmptyArrayWithIndex =
   <A, R, B>(f: (index: number, a: A) => Reader<R, B>) =>
   (as: ReadonlyNonEmptyArray<A>): Reader<R, ReadonlyNonEmptyArray<B>> =>
-  (r) => {
-    const out: NonEmptyArray<B> = [f(0, _.head(as))(r)]
-    for (let i = 1; i < as.length; i++) {
-      out.push(f(i, as[i])(r))
-    }
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(Applicative)`.
@@ -535,7 +524,7 @@ export const traverseReadonlyArrayWithIndex = <A, R, B>(
   f: (index: number, a: A) => Reader<R, B>
 ): ((as: ReadonlyArray<A>) => Reader<R, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -556,7 +545,7 @@ export const traverseArrayWithIndex: <R, A, B>(
  */
 export const traverseArray = <R, A, B>(
   f: (a: A) => Reader<R, B>
-): ((as: ReadonlyArray<A>) => Reader<R, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => Reader<R, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.

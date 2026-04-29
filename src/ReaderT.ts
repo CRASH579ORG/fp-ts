@@ -33,7 +33,7 @@ export function of<F extends URIS2, FE>(F: Pointed2C<F, FE>): <A, R>(a: A) => Re
 export function of<F extends URIS>(F: Pointed1<F>): <A, R>(a: A) => Reader<R, Kind<F, A>>
 export function of<F>(F: Pointed<F>): <A, R>(a: A) => Reader<R, HKT<F, A>>
 export function of<F>(F: Pointed<F>): <A, R>(a: A) => Reader<R, HKT<F, A>> {
-  return (a) => () => F.of(a)
+  return (a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -59,7 +59,7 @@ export function map<F extends URIS>(
 ): <A, B>(f: (a: A) => B) => <R>(fa: Reader<R, Kind<F, A>>) => Reader<R, Kind<F, B>>
 export function map<F>(F: Functor<F>): <A, B>(f: (a: A) => B) => <R>(fa: Reader<R, HKT<F, A>>) => Reader<R, HKT<F, B>>
 export function map<F>(F: Functor<F>): <A, B>(f: (a: A) => B) => <R>(fa: Reader<R, HKT<F, A>>) => Reader<R, HKT<F, B>> {
-  return (f) => (fa) => (r) => F.map(fa(r), f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -99,7 +99,7 @@ export function ap<F>(
 export function ap<F>(
   F: Apply<F>
 ): <R, A>(fa: Reader<R, HKT<F, A>>) => <B>(fab: Reader<R, HKT<F, (a: A) => B>>) => Reader<R, HKT<F, B>> {
-  return (fa) => (fab) => (r) => F.ap(fab(r), fa(r))
+  return (fa) => { throw new Error("STUB"); }
 }
 
 /**
@@ -138,7 +138,7 @@ export function chain<M>(
   M: Chain<M>
 ): <A, R, B>(f: (a: A) => Reader<R, HKT<M, B>>) => (ma: Reader<R, HKT<M, A>>) => Reader<R, HKT<M, B>> {
   const flatMapM = flatMap(M)
-  return (f) => (ma) => flatMapM(ma, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -153,7 +153,7 @@ export function flatMap<M>(
 export function flatMap<M>(
   M: Chain<M>
 ): <R, A, B>(ma: Reader<R, HKT<M, A>>, f: (a: A) => Reader<R, HKT<M, B>>) => Reader<R, HKT<M, B>> {
-  return (ma, f) => (r) => M.chain(ma(r), (a) => f(a)(r))
+  return (ma, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -175,7 +175,7 @@ export function fromReader<F extends URIS2, FE>(
 export function fromReader<F extends URIS>(F: Pointed1<F>): <R, A>(ma: Reader<R, A>) => Reader<R, Kind<F, A>>
 export function fromReader<F>(F: Pointed<F>): <R, A>(ma: Reader<R, A>) => Reader<R, HKT<F, A>>
 export function fromReader<F>(F: Pointed<F>): <R, A>(ma: Reader<R, A>) => Reader<R, HKT<F, A>> {
-  return (ma) => flow(ma, F.of)
+  return (ma) => { throw new Error("STUB"); }
 }
 
 /**
@@ -203,7 +203,7 @@ export function fromNaturalTransformation<F, G>(
 export function fromNaturalTransformation<F, G>(
   nt: NaturalTransformation<F, G>
 ): <R, A>(f: (r: R) => HKT<F, A>) => Reader<R, HKT<G, A>> {
-  return (f) => flow(f, nt)
+  return (f) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -354,19 +354,5 @@ export function getReaderM<M>(M: Monad<M>): ReaderM<M>
 /** @deprecated */
 /* istanbul ignore next */
 export function getReaderM<M>(M: Monad<M>): ReaderM<M> {
-  const _ap = ap(M)
-  const _map = map(M)
-  const _chain = chain(M)
-
-  return {
-    map: (fa, f) => pipe(fa, _map(f)),
-    ap: (fab, fa) => pipe(fab, _ap(fa)),
-    of: of(M),
-    chain: (ma, f) => pipe(ma, _chain(f)),
-    ask: () => M.of,
-    asks: (f) => flow(f, M.of),
-    local: (ma, f) => (q) => ma(f(q)),
-    fromReader: fromReader(M),
-    fromM: (ma) => () => ma
-  }
+    throw new Error("STUB");
 }

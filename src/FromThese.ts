@@ -95,5 +95,5 @@ export function fromTheseK<F>(
 export function fromTheseK<F>(
   F: FromThese<F>
 ): <A extends ReadonlyArray<unknown>, E, B>(f: (...a: A) => These<E, B>) => (...a: A) => HKT2<F, E, B> {
-  return (f) => flow(f, F.fromThese)
+    throw new Error("STUB");
 }

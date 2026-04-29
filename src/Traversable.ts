@@ -412,9 +412,7 @@ export function traverse<T, G>(
   G: Traversable<G>
 ): <F>(F: Applicative<F>) => <A, B>(f: (a: A) => HKT<F, B>) => (tga: HKT<T, HKT<G, A>>) => HKT<F, HKT<T, HKT<G, B>>> {
   return (F) => {
-    const traverseT = T.traverse(F)
-    const traverseG = G.traverse(F)
-    return (f) => (fga) => traverseT(fga, (ga) => traverseG(ga, f))
+      throw new Error("STUB");
   }
 }
 
@@ -478,9 +476,7 @@ export function sequence<T, G>(
   G: Traversable<G>
 ): <F>(F: Applicative<F>) => <A>(tgfa: HKT<T, HKT<G, HKT<F, A>>>) => HKT<F, HKT<T, HKT<G, A>>> {
   return (F) => {
-    const sequenceT = T.sequence(F)
-    const sequenceG = G.sequence(F)
-    return (fgha) => sequenceT(T.map(fgha, sequenceG))
+      throw new Error("STUB");
   }
 }
 
@@ -618,22 +614,5 @@ export function getTraversableComposition<F extends URIS, G extends URIS>(
 export function getTraversableComposition<F, G>(F: Traversable<F>, G: Traversable<G>): TraversableComposition<F, G>
 /** @deprecated */
 export function getTraversableComposition<F, G>(F: Traversable<F>, G: Traversable<G>): TraversableComposition<F, G> {
-  const map = getFunctorComposition(F, G).map
-  const FC = getFoldableComposition(F, G)
-  const _traverse = traverse(F, G)
-  const _sequence = sequence(F, G)
-  return {
-    map,
-    reduce: FC.reduce,
-    foldMap: FC.foldMap,
-    reduceRight: FC.reduceRight,
-    traverse: (H) => {
-      const traverseH = _traverse(H)
-      return (fga, f) => pipe(fga, traverseH(f))
-    },
-    sequence: (H) => {
-      const sequenceH = _sequence(H)
-      return (fgha) => pipe(fgha, sequenceH)
-    }
-  }
+    throw new Error("STUB");
 }

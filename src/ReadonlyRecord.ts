@@ -68,7 +68,7 @@ export type ReadonlyRecord<K extends string, T> = Readonly<Record<K, T>>
  * @category conversions
  * @since 2.5.0
  */
-export const fromRecord = <K extends string, A>(r: Record<K, A>): ReadonlyRecord<K, A> => Object.assign({}, r)
+export const fromRecord = <K extends string, A>(r: Record<K, A>): ReadonlyRecord<K, A> => { throw new Error("STUB"); }
 
 /**
  * Builds a mutable `Record` from a `ReadonlyRecord`.
@@ -84,7 +84,7 @@ export const fromRecord = <K extends string, A>(r: Record<K, A>): ReadonlyRecord
  * @category conversions
  * @since 2.5.0
  */
-export const toRecord = <K extends string, A>(r: ReadonlyRecord<K, A>): Record<K, A> => Object.assign({}, r)
+export const toRecord = <K extends string, A>(r: ReadonlyRecord<K, A>): Record<K, A> => { throw new Error("STUB"); }
 
 /**
  * Calculate the number of key/value pairs in a `ReadonlyRecord`,
@@ -96,7 +96,7 @@ export const toRecord = <K extends string, A>(r: ReadonlyRecord<K, A>): Record<K
  *
  * @since 2.5.0
  */
-export const size = <A>(r: ReadonlyRecord<string, A>): number => Object.keys(r).length
+export const size = <A>(r: ReadonlyRecord<string, A>): number => { throw new Error("STUB"); }
 
 /**
  * Test whether a `ReadonlyRecord` is empty.
@@ -120,7 +120,7 @@ export const isEmpty = <A>(r: ReadonlyRecord<string, A>): boolean => {
 const keys_ =
   (O: Ord<string>) =>
   <K extends string>(r: ReadonlyRecord<K, unknown>): ReadonlyArray<K> =>
-    (Object.keys(r) as any).sort(O.compare)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.5.0
@@ -159,13 +159,7 @@ export function collect<A, B>(
   }
   const keysO = keys_(O)
   return <K extends string, A, B>(f: (k: K, a: A) => B) =>
-    (r: ReadonlyRecord<K, A>) => {
-      const out: Array<B> = []
-      for (const key of keysO(r)) {
-        out.push(f(key, r[key]))
-      }
-      return out
-    }
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -185,7 +179,7 @@ export function collect<A, B>(
  * @since 2.5.0
  */
 export const toReadonlyArray: <K extends string, A>(r: ReadonlyRecord<K, A>) => ReadonlyArray<readonly [K, A]> =
-  /*#__PURE__*/ collect(S.Ord)((k, a) => [k, a])
+  /*#__PURE__*/ collect(S.Ord)((k, a) => { throw new Error("STUB"); })
 
 /**
  * Unfolds a `ReadonlyRecord` into a list of key/value pairs.
@@ -213,9 +207,7 @@ export function toUnfoldable<F>(
 ): <K extends string, A>(r: ReadonlyRecord<K, A>) => HKT<F, readonly [K, A]>
 export function toUnfoldable<F>(U: Unfoldable<F>): <A>(r: ReadonlyRecord<string, A>) => HKT<F, readonly [string, A]> {
   return (r) => {
-    const sas = toReadonlyArray(r)
-    const len = sas.length
-    return U.unfold(0, (b) => (b < len ? _.some([sas[b], b + 1]) : _.none))
+      throw new Error("STUB");
   }
 }
 
@@ -232,14 +224,7 @@ export function toUnfoldable<F>(U: Unfoldable<F>): <A>(r: ReadonlyRecord<string,
  */
 export const upsertAt =
   <A>(k: string, a: A) =>
-  (r: ReadonlyRecord<string, A>): ReadonlyRecord<string, A> => {
-    if (_.has.call(r, k) && r[k] === a) {
-      return r
-    }
-    const out: Record<string, A> = Object.assign({}, r)
-    out[k] = a
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Test whether or not a key exists in a `ReadonlyRecord`.
@@ -272,12 +257,7 @@ export function deleteAt<K extends string>(
 ): <KS extends string, A>(r: ReadonlyRecord<KS, A>) => ReadonlyRecord<string extends K ? string : Exclude<KS, K>, A>
 export function deleteAt(k: string): <A>(r: ReadonlyRecord<string, A>) => ReadonlyRecord<string, A> {
   return <A>(r: ReadonlyRecord<string, A>) => {
-    if (!_.has.call(r, k)) {
-      return r
-    }
-    const out: Record<string, A> = Object.assign({}, r)
-    delete out[k]
-    return out
+      throw new Error("STUB");
   }
 }
 
@@ -299,15 +279,7 @@ export function deleteAt(k: string): <A>(r: ReadonlyRecord<string, A>) => Readon
 export const updateAt =
   <A>(k: string, a: A) =>
   <K extends string>(r: ReadonlyRecord<K, A>): Option<ReadonlyRecord<K, A>> => {
-    if (!has(k, r)) {
-      return _.none
-    }
-    if (r[k] === a) {
-      return _.some(r)
-    }
-    const out: Record<K, A> = Object.assign({}, r)
-    out[k] = a
-    return _.some(out)
+      throw new Error("STUB");
   }
 
 /**
@@ -328,16 +300,7 @@ export const updateAt =
 export const modifyAt =
   <A>(k: string, f: (a: A) => A) =>
   <K extends string>(r: ReadonlyRecord<K, A>): Option<ReadonlyRecord<K, A>> => {
-    if (!has(k, r)) {
-      return _.none
-    }
-    const next = f(r[k])
-    if (next === r[k]) {
-      return _.some(r)
-    }
-    const out: Record<K, A> = Object.assign({}, r)
-    out[k] = next
-    return _.some(out)
+      throw new Error("STUB");
   }
 
 /**
@@ -363,8 +326,7 @@ export function pop<K extends string>(
 export function pop(k: string): <A>(r: ReadonlyRecord<string, A>) => Option<readonly [A, ReadonlyRecord<string, A>]> {
   const deleteAtk = deleteAt(k)
   return (r) => {
-    const oa = lookup(k, r)
-    return _.isNone(oa) ? _.none : _.some([oa.value, deleteAtk(r)])
+      throw new Error("STUB");
   }
 }
 
@@ -407,16 +369,7 @@ export function isSubrecord<A>(
   that?: ReadonlyRecord<string, A>
 ) => boolean | ((me: ReadonlyRecord<string, A>) => boolean) {
   return (me, that?) => {
-    if (that === undefined) {
-      const isSubrecordE = isSubrecord(E)
-      return (that) => isSubrecordE(that, me)
-    }
-    for (const k in me) {
-      if (!_.has.call(that, k) || !E.equals(me[k], that[k])) {
-        return false
-      }
-    }
-    return true
+      throw new Error("STUB");
   }
 }
 
@@ -443,7 +396,7 @@ export function lookup<A>(
   r?: ReadonlyRecord<string, A>
 ): Option<A> | ((r: ReadonlyRecord<string, A>) => Option<A>) {
   if (r === undefined) {
-    return (r) => lookup(k, r)
+    return (r) => { throw new Error("STUB"); }
   }
   return _.has.call(r, k) ? _.some(r[k]) : _.none
 }
@@ -471,13 +424,7 @@ export function mapWithIndex<A, B>(
   f: (k: string, a: A) => B
 ): (fa: ReadonlyRecord<string, A>) => ReadonlyRecord<string, B> {
   return (r) => {
-    const out: Record<string, B> = {}
-    for (const k in r) {
-      if (_.has.call(r, k)) {
-        out[k] = f(k, r[k])
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 }
 
@@ -494,7 +441,7 @@ export function mapWithIndex<A, B>(
  */
 export function map<A, B>(f: (a: A) => B): <K extends string>(fa: ReadonlyRecord<K, A>) => ReadonlyRecord<K, B>
 export function map<A, B>(f: (a: A) => B): (fa: ReadonlyRecord<string, A>) => ReadonlyRecord<string, B> {
-  return mapWithIndex((_, a) => f(a))
+  return mapWithIndex((_, a) => { throw new Error("STUB"); })
 }
 
 /**
@@ -536,16 +483,7 @@ export function reduceWithIndex<A, B>(
     return reduceWithIndex(S.Ord)(...args)
   }
   const keysO = keys_(args[0])
-  return (b, f) => (fa) => {
-    let out: B = b
-    const ks = keysO(fa)
-    const len = ks.length
-    for (let i = 0; i < len; i++) {
-      const k = ks[i]
-      out = f(k, out, fa[k])
-    }
-    return out
-  }
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -584,17 +522,7 @@ export function foldMapWithIndex<M>(
   if ('compare' in O) {
     const keysO = keys_(O)
     return (M: Monoid<M>) =>
-      <A>(f: (k: string, a: A) => M) =>
-      (fa: ReadonlyRecord<string, A>) => {
-        let out: M = M.empty
-        const ks = keysO(fa)
-        const len = ks.length
-        for (let i = 0; i < len; i++) {
-          const k = ks[i]
-          out = M.concat(out, f(k, fa[k]))
-        }
-        return out
-      }
+      { throw new Error("STUB"); }
   }
   return foldMapWithIndex(S.Ord)(O)
 }
@@ -638,16 +566,7 @@ export function reduceRightWithIndex<A, B>(
     return reduceRightWithIndex(S.Ord)(...args)
   }
   const keysO = keys_(args[0])
-  return (b, f) => (fa) => {
-    let out: B = b
-    const ks = keysO(fa)
-    const len = ks.length
-    for (let i = len - 1; i >= 0; i--) {
-      const k = ks[i]
-      out = f(k, fa[k], out)
-    }
-    return out
-  }
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -703,7 +622,7 @@ export function traverseWithIndex<F>(
   F: Applicative<F>
 ): <A, B>(f: (k: string, a: A) => HKT<F, B>) => (ta: ReadonlyRecord<string, A>) => HKT<F, ReadonlyRecord<string, B>> {
   const traverseWithIndexOF = _traverseWithIndex(S.Ord)(F)
-  return (f) => (ta) => traverseWithIndexOF(ta, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -744,7 +663,7 @@ export function traverse<F>(
   F: Applicative<F>
 ): <A, B>(f: (a: A) => HKT<F, B>) => (ta: ReadonlyRecord<string, A>) => HKT<F, ReadonlyRecord<string, B>> {
   const traverseOF = _traverse(S.Ord)(F)
-  return (f) => (ta) => traverseOF(ta, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -805,8 +724,7 @@ export function sequence<F>(
 export const wither: PipeableWither1<URI> = <F>(
   F: Applicative<F>
 ): (<A, B>(f: (a: A) => HKT<F, Option<B>>) => (fa: ReadonlyRecord<string, A>) => HKT<F, ReadonlyRecord<string, B>>) => {
-  const traverseF = traverse(F)
-  return (f) => (fa) => F.map(pipe(fa, traverseF(f)), compact)
+    throw new Error("STUB");
 }
 
 /**
@@ -818,8 +736,7 @@ export const wilt: PipeableWilt1<URI> = <F>(
 ): (<A, B, C>(
   f: (a: A) => HKT<F, Either<B, C>>
 ) => (fa: ReadonlyRecord<string, A>) => HKT<F, Separated<ReadonlyRecord<string, B>, ReadonlyRecord<string, C>>>) => {
-  const traverseF = traverse(F)
-  return (f) => (fa) => F.map(pipe(fa, traverseF(f)), separate)
+    throw new Error("STUB");
 }
 
 /**
@@ -851,22 +768,7 @@ export function partitionMapWithIndex<A, B, C>(
   f: (key: string, a: A) => Either<B, C>
 ): (fa: ReadonlyRecord<string, A>) => Separated<ReadonlyRecord<string, B>, ReadonlyRecord<string, C>> {
   return (r) => {
-    const left: Record<string, B> = {}
-    const right: Record<string, C> = {}
-    for (const k in r) {
-      if (_.has.call(r, k)) {
-        const e = f(k, r[k])
-        switch (e._tag) {
-          case 'Left':
-            left[k] = e.left
-            break
-          case 'Right':
-            right[k] = e.right
-            break
-        }
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 }
 
@@ -905,19 +807,7 @@ export function partitionWithIndex<A>(
   predicateWithIndex: PredicateWithIndex<string, A>
 ): (fa: ReadonlyRecord<string, A>) => Separated<ReadonlyRecord<string, A>, ReadonlyRecord<string, A>> {
   return (r) => {
-    const left: Record<string, A> = {}
-    const right: Record<string, A> = {}
-    for (const k in r) {
-      if (_.has.call(r, k)) {
-        const a = r[k]
-        if (predicateWithIndex(k, a)) {
-          right[k] = a
-        } else {
-          left[k] = a
-        }
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 }
 
@@ -944,16 +834,7 @@ export function filterMapWithIndex<A, B>(
   f: (key: string, a: A) => Option<B>
 ): (fa: ReadonlyRecord<string, A>) => ReadonlyRecord<string, B> {
   return (r) => {
-    const out: Record<string, B> = {}
-    for (const k in r) {
-      if (_.has.call(r, k)) {
-        const ob = f(k, r[k])
-        if (_.isSome(ob)) {
-          out[k] = ob.value
-        }
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 }
 
@@ -986,19 +867,7 @@ export function filterWithIndex<A>(
   predicateWithIndex: PredicateWithIndex<string, A>
 ): (fa: ReadonlyRecord<string, A>) => ReadonlyRecord<string, A> {
   return (fa) => {
-    const out: Record<string, A> = {}
-    let changed = false
-    for (const key in fa) {
-      if (_.has.call(fa, key)) {
-        const a = fa[key]
-        if (predicateWithIndex(key, a)) {
-          out[key] = a
-        } else {
-          changed = true
-        }
-      }
-    }
-    return changed ? out : fa
+      throw new Error("STUB");
   }
 }
 
@@ -1029,7 +898,7 @@ export function fromFoldable<F, A>(
   F: FoldableHKT<F>
 ): (fka: HKT<F, readonly [string, A]>) => ReadonlyRecord<string, A> {
   const fromFoldableMapM = fromFoldableMap(M, F)
-  return (fka) => fromFoldableMapM(fka, identity)
+  return (fka) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1088,11 +957,7 @@ export function fromFoldableMap<F, B>(
   F: FoldableHKT<F>
 ): <A>(fa: HKT<F, A>, f: (a: A) => readonly [string, B]) => ReadonlyRecord<string, B> {
   return <A>(ta: HKT<F, A>, f: (a: A) => readonly [string, B]) => {
-    return F.reduce<A, Record<string, B>>(ta, {}, (r, a) => {
-      const [k, b] = f(a)
-      r[k] = _.has.call(r, k) ? M.concat(r[k], b) : b
-      return r
-    })
+      throw new Error("STUB");
   }
 }
 
@@ -1121,11 +986,7 @@ export const toEntries = toReadonlyArray
  * @category conversions
  */
 export const fromEntries = <A>(fa: ReadonlyArray<readonly [string, A]>): ReadonlyRecord<string, A> => {
-  const out: Record<string, A> = {}
-  for (const a of fa) {
-    out[a[0]] = a[1]
-  }
-  return out
+    throw new Error("STUB");
 }
 
 /**
@@ -1145,12 +1006,7 @@ export function every<A, B extends A>(
 export function every<A>(predicate: Predicate<A>): Predicate<ReadonlyRecord<string, A>>
 export function every<A>(predicate: Predicate<A>): Predicate<ReadonlyRecord<string, A>> {
   return (r) => {
-    for (const k in r) {
-      if (!predicate(r[k])) {
-        return false
-      }
-    }
-    return true
+      throw new Error("STUB");
   }
 }
 
@@ -1167,12 +1023,7 @@ export function every<A>(predicate: Predicate<A>): Predicate<ReadonlyRecord<stri
  */
 export function some<A>(predicate: (a: A) => boolean): (r: ReadonlyRecord<string, A>) => boolean {
   return (r) => {
-    for (const k in r) {
-      if (predicate(r[k])) {
-        return true
-      }
-    }
-    return false
+      throw new Error("STUB");
   }
 }
 
@@ -1198,16 +1049,7 @@ export function elem<A>(
   E: Eq<A>
 ): (a: A, fa?: ReadonlyRecord<string, A>) => boolean | ((fa: ReadonlyRecord<string, A>) => boolean) {
   return (a, fa?) => {
-    if (fa === undefined) {
-      const elemE = elem(E)
-      return (fa) => elemE(a, fa)
-    }
-    for (const k in fa) {
-      if (E.equals(fa[k], a)) {
-        return true
-      }
-    }
-    return false
+      throw new Error("STUB");
   }
 }
 
@@ -1232,28 +1074,7 @@ export function elem<A>(
 export const union =
   <A>(M: Magma<A>) =>
   (second: ReadonlyRecord<string, A>) =>
-  (first: ReadonlyRecord<string, A>): ReadonlyRecord<string, A> => {
-    if (isEmpty(first)) {
-      return second
-    }
-    if (isEmpty(second)) {
-      return first
-    }
-    const out: Record<string, A> = {}
-    for (const k in first) {
-      if (has(k, second)) {
-        out[k] = M.concat(first[k], second[k])
-      } else {
-        out[k] = first[k]
-      }
-    }
-    for (const k in second) {
-      if (!has(k, out)) {
-        out[k] = second[k]
-      }
-    }
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Intersection of two `ReadonlyRecord`s.
@@ -1276,18 +1097,7 @@ export const union =
 export const intersection =
   <A>(M: Magma<A>) =>
   (second: ReadonlyRecord<string, A>) =>
-  (first: ReadonlyRecord<string, A>): ReadonlyRecord<string, A> => {
-    if (isEmpty(first) || isEmpty(second)) {
-      return empty
-    }
-    const out: Record<string, A> = {}
-    for (const k in first) {
-      if (has(k, second)) {
-        out[k] = M.concat(first[k], second[k])
-      }
-    }
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Difference between two `ReadonlyRecord`s.
@@ -1307,24 +1117,7 @@ export const intersection =
 export const difference =
   <A>(second: ReadonlyRecord<string, A>) =>
   (first: ReadonlyRecord<string, A>): ReadonlyRecord<string, A> => {
-    if (isEmpty(first)) {
-      return second
-    }
-    if (isEmpty(second)) {
-      return first
-    }
-    const out: Record<string, A> = {}
-    for (const k in first) {
-      if (!has(k, second)) {
-        out[k] = first[k]
-      }
-    }
-    for (const k in second) {
-      if (!has(k, first)) {
-        out[k] = second[k]
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 
 /** @internal */
@@ -1336,18 +1129,17 @@ export const _mapWithIndex: FunctorWithIndex1<URI, string>['mapWithIndex'] = (fa
 /* istanbul ignore next */
 export const _reduce: (O: Ord<string>) => Foldable1<URI>['reduce'] = (O: Ord<string>) => {
   const reduceO = reduce(O)
-  return (fa, b, f) => pipe(fa, reduceO(b, f))
+  return (fa, b, f) => { throw new Error("STUB"); }
 }
 /** @internal */
 export const _foldMap: (O: Ord<string>) => Foldable1<URI>['foldMap'] = (O) => (M) => {
-  const foldMapM = foldMap(O)(M)
-  return (fa, f) => pipe(fa, foldMapM(f))
+    throw new Error("STUB");
 }
 /** @internal */
 /* istanbul ignore next */
 export const _reduceRight: (O: Ord<string>) => Foldable1<URI>['reduceRight'] = (O) => {
   const reduceRightO = reduceRight(O)
-  return (fa, b, f) => pipe(fa, reduceRightO(b, f))
+  return (fa, b, f) => { throw new Error("STUB"); }
 }
 /** @internal */
 /* istanbul ignore next */
@@ -1369,14 +1161,13 @@ export const _partitionMap: Filterable1<URI>['partitionMap'] = (fa, f) => pipe(f
 /* istanbul ignore next */
 export const _reduceWithIndex: (O: Ord<string>) => FoldableWithIndex1<URI, string>['reduceWithIndex'] = (O) => {
   const reduceWithIndexO = reduceWithIndex(O)
-  return (fa, b, f) => pipe(fa, reduceWithIndexO(b, f))
+  return (fa, b, f) => { throw new Error("STUB"); }
 }
 /** @internal */
 export const _foldMapWithIndex: (O: Ord<string>) => FoldableWithIndex1<URI, string>['foldMapWithIndex'] = (O) => {
   const foldMapWithIndexO = foldMapWithIndex(O)
   return (M) => {
-    const foldMapWithIndexM = foldMapWithIndexO(M)
-    return (fa, f) => pipe(fa, foldMapWithIndexM(f))
+      throw new Error("STUB");
   }
 }
 /** @internal */
@@ -1385,7 +1176,7 @@ export const _reduceRightWithIndex: (O: Ord<string>) => FoldableWithIndex1<URI, 
   O
 ) => {
   const reduceRightWithIndexO = reduceRightWithIndex(O)
-  return (fa, b, f) => pipe(fa, reduceRightWithIndexO(b, f))
+  return (fa, b, f) => { throw new Error("STUB"); }
 }
 /** @internal */
 /* istanbul ignore next */
@@ -1420,8 +1211,7 @@ export const _traverse = (
 ) => <A, B>(ta: ReadonlyRecord<string, A>, f: (a: A) => HKT<F, B>) => HKT<F, ReadonlyRecord<string, B>>) => {
   const traverseWithIndexO = _traverseWithIndex(O)
   return (F) => {
-    const traverseWithIndexOF = traverseWithIndexO(F)
-    return (ta, f) => traverseWithIndexOF(ta, flow(SK, f))
+      throw new Error("STUB");
   }
 }
 /** @internal */
@@ -1430,8 +1220,7 @@ export const _sequence = (
 ): (<F>(F: Applicative<F>) => <A>(ta: ReadonlyRecord<string, HKT<F, A>>) => HKT<F, ReadonlyRecord<string, A>>) => {
   const traverseO = _traverse(O)
   return (F) => {
-    const traverseOF = traverseO(F)
-    return (ta) => traverseOF(ta, identity)
+      throw new Error("STUB");
   }
 }
 const _traverseWithIndex =
@@ -1442,21 +1231,7 @@ const _traverseWithIndex =
     ta: ReadonlyRecord<string, A>,
     f: (k: string, a: A) => HKT<F, B>
   ) => HKT<F, ReadonlyRecord<string, B>>) => {
-    const keysO = keys_(O)
-    return <A, B>(ta: ReadonlyRecord<string, A>, f: (k: string, a: A) => HKT<F, B>) => {
-      const ks = keysO(ta)
-      if (ks.length === 0) {
-        return F.of(empty)
-      }
-      let fr: HKT<F, Record<string, B>> = F.of({})
-      for (const key of ks) {
-        fr = F.ap(
-          F.map(fr, (r) => (b: B) => Object.assign({}, r, { [key]: b })),
-          f(key, ta[key])
-        )
-      }
-      return fr
-    }
+      throw new Error("STUB");
   }
 
 /**
@@ -1479,7 +1254,7 @@ export const filter: {
   <A>(predicate: Predicate<A>): <B extends A>(fb: ReadonlyRecord<string, B>) => ReadonlyRecord<string, B>
   <A>(predicate: Predicate<A>): (fa: ReadonlyRecord<string, A>) => ReadonlyRecord<string, A>
 } = <A>(predicate: Predicate<A>): ((fa: ReadonlyRecord<string, A>) => ReadonlyRecord<string, A>) =>
-  filterWithIndex((_, a) => predicate(a))
+  filterWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Maps a `ReadonlyRecord` with an iterating function that returns an `Option`
@@ -1500,7 +1275,7 @@ export const filter: {
  */
 export const filterMap: <A, B>(
   f: (a: A) => Option<B>
-) => (fa: ReadonlyRecord<string, A>) => ReadonlyRecord<string, B> = (f) => filterMapWithIndex((_, a) => f(a))
+) => (fa: ReadonlyRecord<string, A>) => ReadonlyRecord<string, B> = (f) => filterMapWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Partition a `ReadonlyRecord` into two parts according to a `Predicate`.
@@ -1534,7 +1309,7 @@ export const partition: {
 } = <A>(
   predicate: Predicate<A>
 ): ((fa: ReadonlyRecord<string, A>) => Separated<ReadonlyRecord<string, A>, ReadonlyRecord<string, A>>) =>
-  partitionWithIndex((_, a) => predicate(a))
+  partitionWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Maps a `ReadonlyRecord` with a function returning an `Either` and
@@ -1561,7 +1336,7 @@ export const partition: {
 export const partitionMap: <A, B, C>(
   f: (a: A) => Either<B, C>
 ) => (fa: ReadonlyRecord<string, A>) => Separated<ReadonlyRecord<string, B>, ReadonlyRecord<string, C>> = (f) =>
-  partitionMapWithIndex((_, a) => f(a))
+  partitionMapWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Reduces a `ReadonlyRecord` passing each value to the iterating function.
@@ -1594,7 +1369,7 @@ export function reduce<A, B>(
 ): ((b: B, f: (b: B, a: A) => B) => (fa: ReadonlyRecord<string, A>) => B) | ((fa: ReadonlyRecord<string, A>) => B) {
   if (args.length === 1) {
     const reduceWithIndexO = reduceWithIndex(args[0])
-    return (b: B, f: (b: B, a: A) => B) => reduceWithIndexO(b, (_, b, a) => f(b, a))
+    return (b: B, f: (b: B, a: A) => B) => { throw new Error("STUB"); }
   }
   return reduce(S.Ord)(...args)
 }
@@ -1634,8 +1409,7 @@ export function foldMap<M>(
   if ('compare' in O) {
     const foldMapWithIndexO = foldMapWithIndex(O)
     return (M: Monoid<M>) => {
-      const foldMapWithIndexM = foldMapWithIndexO(M)
-      return <A>(f: (a: A) => M): ((fa: ReadonlyRecord<string, A>) => M) => foldMapWithIndexM((_, a) => f(a))
+        throw new Error("STUB");
     }
   }
   return foldMap(S.Ord)(O)
@@ -1672,7 +1446,7 @@ export function reduceRight<A, B>(
 ): ((b: B, f: (a: A, b: B) => B) => (fa: ReadonlyRecord<string, A>) => B) | ((fa: ReadonlyRecord<string, A>) => B) {
   if (args.length === 1) {
     const reduceRightWithIndexO = reduceRightWithIndex(args[0])
-    return (b: B, f: (a: A, b: B) => B) => reduceRightWithIndexO(b, (_, b, a) => f(b, a))
+    return (b: B, f: (a: A, b: B) => B) => { throw new Error("STUB"); }
   }
   return reduceRight(S.Ord)(...args)
 }
@@ -1732,19 +1506,7 @@ export const compact = <A>(r: ReadonlyRecord<string, Option<A>>): ReadonlyRecord
 export const separate = <A, B>(
   r: ReadonlyRecord<string, Either<A, B>>
 ): Separated<ReadonlyRecord<string, A>, ReadonlyRecord<string, B>> => {
-  const left: Record<string, A> = {}
-  const right: Record<string, B> = {}
-  for (const k in r) {
-    if (_.has.call(r, k)) {
-      const e = r[k]
-      if (_.isLeft(e)) {
-        left[k] = e.left
-      } else {
-        right[k] = e.right
-      }
-    }
-  }
-  return separated(left, right)
+    throw new Error("STUB");
 }
 
 /**
@@ -1793,15 +1555,7 @@ export function getShow<A>(S: Show<A>): Show<ReadonlyRecord<string, A>>
 export function getShow<A>(
   O: Ord<string> | Show<A>
 ): ((S: Show<A>) => Show<ReadonlyRecord<string, A>>) | Show<ReadonlyRecord<string, A>> {
-  if ('compare' in O) {
-    return (S: Show<A>) => ({
-      show: (r: ReadonlyRecord<string, A>) => {
-        const elements = collect(O)((k, a: A) => `${JSON.stringify(k)}: ${S.show(a)}`)(r).join(', ')
-        return elements === '' ? '{}' : `{ ${elements} }`
-      }
-    })
-  }
-  return getShow(S.Ord)(O)
+    throw new Error("STUB");
 }
 
 /**
@@ -1823,7 +1577,7 @@ export function getShow<A>(
 export function getEq<K extends string, A>(E: Eq<A>): Eq<ReadonlyRecord<K, A>>
 export function getEq<A>(E: Eq<A>): Eq<ReadonlyRecord<string, A>> {
   const isSubrecordE = isSubrecord(E)
-  return fromEquals((x, y) => isSubrecordE(x)(y) && isSubrecordE(y)(x))
+  return fromEquals((x, y) => { throw new Error("STUB"); })
 }
 
 /**
@@ -1846,20 +1600,8 @@ export function getMonoid<K extends string, A>(S: Semigroup<A>): Monoid<Readonly
 export function getMonoid<A>(S: Semigroup<A>): Monoid<ReadonlyRecord<string, A>> {
   return {
     concat: (first, second) => {
-      if (isEmpty(first)) {
-        return second
-      }
-      if (isEmpty(second)) {
-        return first
-      }
-      const r: Record<string, A> = Object.assign({}, first)
-      for (const k in second) {
-        if (_.has.call(second, k)) {
-          r[k] = _.has.call(first, k) ? S.concat(first[k], second[k]) : second[k]
-        }
-      }
-      return r
-    },
+          throw new Error("STUB");
+      },
     empty
   }
 }
@@ -2021,24 +1763,7 @@ export const getTraversableWithIndex = (O: Ord<string>): TraversableWithIndex1<U
  * @since 2.11.0
  */
 export const getWitherable = (O: Ord<string>): Witherable1<URI> => {
-  const T = getTraversable(O)
-  return {
-    URI,
-    map: _map,
-    reduce: _reduce(O),
-    foldMap: _foldMap(O),
-    reduceRight: _reduceRight(O),
-    traverse: T.traverse,
-    sequence: T.sequence,
-    compact,
-    separate,
-    filter: _filter,
-    filterMap: _filterMap,
-    partition: _partition,
-    partitionMap: _partitionMap,
-    wither: witherDefault(T, Compactable),
-    wilt: wiltDefault(T, Compactable)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -2061,7 +1786,7 @@ export const getWitherable = (O: Ord<string>): Witherable1<URI> => {
 export const getUnionSemigroup = <A>(S: Semigroup<A>): Semigroup<ReadonlyRecord<string, A>> => {
   const unionS = union(S)
   return {
-    concat: (first, second) => unionS(second)(first)
+    concat: (first, second) => { throw new Error("STUB"); }
   }
 }
 
@@ -2082,10 +1807,7 @@ export const getUnionSemigroup = <A>(S: Semigroup<A>): Semigroup<ReadonlyRecord<
  * @category instances
  * @since 2.11.0
  */
-export const getUnionMonoid = <A>(S: Semigroup<A>): Monoid<ReadonlyRecord<string, A>> => ({
-  concat: getUnionSemigroup(S).concat,
-  empty
-})
+export const getUnionMonoid = <A>(S: Semigroup<A>): Monoid<ReadonlyRecord<string, A>> => { throw new Error("STUB"); }
 
 /**
  * Given a `Semigroup` in the base type, it produces a `Semigroup`
@@ -2105,10 +1827,7 @@ export const getUnionMonoid = <A>(S: Semigroup<A>): Monoid<ReadonlyRecord<string
  * @since 2.11.0
  */
 export const getIntersectionSemigroup = <A>(S: Semigroup<A>): Semigroup<ReadonlyRecord<string, A>> => {
-  const intersectionS = intersection(S)
-  return {
-    concat: (first, second) => intersectionS(second)(first)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -2128,9 +1847,7 @@ export const getIntersectionSemigroup = <A>(S: Semigroup<A>): Semigroup<Readonly
  * @category instances
  * @since 2.11.0
  */
-export const getDifferenceMagma = <A>(): Magma<ReadonlyRecord<string, A>> => ({
-  concat: (first, second) => difference(second)(first)
-})
+export const getDifferenceMagma = <A>(): Magma<ReadonlyRecord<string, A>> => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // deprecated

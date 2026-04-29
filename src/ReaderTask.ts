@@ -109,8 +109,8 @@ export const asksReaderTaskW: <R1, R2, A>(f: (r1: R1) => ReaderTask<R2, A>) => R
 export const asksReaderTask: <R, A>(f: (r: R) => ReaderTask<R, A>) => ReaderTask<R, A> = asksReaderTaskW
 
 const _map: Functor2<URI>['map'] = (fa, f) => pipe(fa, map(f))
-const _apPar: Apply2<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
-const _apSeq: Apply2<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => pipe(fa, map(f)))
+const _apPar: Apply2<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
+const _apSeq: Apply2<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -459,7 +459,7 @@ export const flatMapReaderIO: {
 } = /*#__PURE__*/ dual(
   2,
   <R1, A, R2, B>(self: ReaderTask<R1, A>, f: (a: A) => ReaderIO<R2, B>): ReaderTask<R1 & R2, B> =>
-    flatMap(self, fromReaderIOK(f))
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -556,7 +556,7 @@ export const tapReaderIO: {
 } = /*#__PURE__*/ dual(
   2,
   <R1, R2, A, _>(self: ReaderTask<R1, A>, f: (a: A) => ReaderIO<R2, _>): ReaderTask<R1 & R2, A> =>
-    tap(self, fromReaderIOK(f))
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -660,7 +660,7 @@ export const chainFirstReaderKW: <A, R1, B>(
 export const fromReaderIOK =
   <A extends ReadonlyArray<unknown>, R, B>(f: (...a: A) => ReaderIO<R, B>): ((...a: A) => ReaderTask<R, B>) =>
   (...a) =>
-    fromReaderIO(f(...a))
+    { throw new Error("STUB"); }
 
 /**
  * Alias of `flatMapReaderIO`.
@@ -823,7 +823,7 @@ export const traverseReadonlyArrayWithIndex = <A, R, B>(
   f: (index: number, a: A) => ReaderTask<R, B>
 ): ((as: ReadonlyArray<A>) => ReaderTask<R, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -847,7 +847,7 @@ export const traverseReadonlyArrayWithIndexSeq = <R, A, B>(
   f: (index: number, a: A) => ReaderTask<R, B>
 ): ((as: ReadonlyArray<A>) => ReaderTask<R, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndexSeq(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -868,7 +868,7 @@ export const traverseArrayWithIndex: <R, A, B>(
  */
 export const traverseArray = <R, A, B>(
   f: (a: A) => ReaderTask<R, B>
-): ((as: ReadonlyArray<A>) => ReaderTask<R, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => ReaderTask<R, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -897,7 +897,7 @@ export const traverseSeqArrayWithIndex: <R, A, B>(
  */
 export const traverseSeqArray = <R, A, B>(
   f: (a: A) => ReaderTask<R, B>
-): ((as: ReadonlyArray<A>) => ReaderTask<R, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndexSeq((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => ReaderTask<R, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndexSeq((_, a) => { throw new Error("STUB"); })
 
 // -------------------------------------------------------------------------------------
 // legacy

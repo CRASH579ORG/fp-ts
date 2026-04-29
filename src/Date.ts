@@ -16,7 +16,7 @@ import * as O from './Ord'
  * @since 2.10.0
  */
 export const Eq: E.Eq<Date> = {
-  equals: (first, second) => first.valueOf() === second.valueOf()
+  equals: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -24,7 +24,7 @@ export const Eq: E.Eq<Date> = {
  * @since 2.6.0
  */
 export const eqDate: E.Eq<Date> = {
-  equals: (x, y) => x.getDate() === y.getDate()
+  equals: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -32,7 +32,7 @@ export const eqDate: E.Eq<Date> = {
  * @since 2.6.0
  */
 export const eqMonth: E.Eq<Date> = {
-  equals: (x, y) => x.getMonth() === y.getMonth()
+  equals: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -40,7 +40,7 @@ export const eqMonth: E.Eq<Date> = {
  * @since 2.6.0
  */
 export const eqYear: E.Eq<Date> = {
-  equals: (x, y) => x.getFullYear() === y.getFullYear()
+  equals: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -54,7 +54,7 @@ export const eqYear: E.Eq<Date> = {
  */
 export const Ord: O.Ord<Date> = /*#__PURE__*/ pipe(
   N.Ord,
-  /*#__PURE__*/ O.contramap((date) => date.valueOf())
+  /*#__PURE__*/ O.contramap((date) => { throw new Error("STUB"); })
 )
 
 // -------------------------------------------------------------------------------------
@@ -67,11 +67,11 @@ export const Ord: O.Ord<Date> = /*#__PURE__*/ pipe(
  * @category constructors
  * @since 2.0.0
  */
-export const create: IO<Date> = () => new Date()
+export const create: IO<Date> = () => { throw new Error("STUB"); }
 
 /**
  * Returns the number of milliseconds elapsed since January 1, 1970, 00:00:00 UTC
  *
  * @since 2.0.0
  */
-export const now: IO<number> = () => new Date().getTime()
+export const now: IO<number> = () => { throw new Error("STUB"); }

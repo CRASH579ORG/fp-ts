@@ -85,5 +85,5 @@ export function guard<F extends URIS2, E>(F: Zero2C<F, E>, P: Pointed2C<F, E>): 
 export function guard<F extends URIS>(F: Zero1<F>, P: Pointed1<F>): (b: boolean) => Kind<F, void>
 export function guard<F>(F: Zero<F>, P: Pointed<F>): (b: boolean) => HKT<F, void>
 export function guard<F>(F: Zero<F>, P: Pointed<F>): (b: boolean) => HKT<F, void> {
-  return (b) => (b ? P.of(undefined) : F.zero())
+    throw new Error("STUB");
 }

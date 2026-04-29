@@ -19,7 +19,7 @@ import * as S from './Show'
  * @category refinements
  * @since 2.11.0
  */
-export const isNumber: Refinement<unknown, number> = (u: unknown): u is number => typeof u === 'number'
+export const isNumber: Refinement<unknown, number> = (u: unknown): u is number => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // instances
@@ -30,7 +30,7 @@ export const isNumber: Refinement<unknown, number> = (u: unknown): u is number =
  * @since 2.10.0
  */
 export const Eq: E.Eq<number> = {
-  equals: (first, second) => first === second
+  equals: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -39,7 +39,7 @@ export const Eq: E.Eq<number> = {
  */
 export const Ord: O.Ord<number> = {
   equals: Eq.equals,
-  compare: (first, second) => (first < second ? -1 : first > second ? 1 : 0)
+  compare: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -58,7 +58,7 @@ export const Bounded: B.Bounded<number> = {
  * @since 2.10.0
  */
 export const Show: S.Show<number> = {
-  show: (n) => JSON.stringify(n)
+  show: (n) => { throw new Error("STUB"); }
 }
 
 /**
@@ -66,7 +66,7 @@ export const Show: S.Show<number> = {
  * @since 2.11.0
  */
 export const MagmaSub: Magma<number> = {
-  concat: (first, second) => first - second
+  concat: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -81,7 +81,7 @@ export const MagmaSub: Magma<number> = {
  * @since 2.10.0
  */
 export const SemigroupSum: Semigroup<number> = {
-  concat: (first, second) => first + second
+  concat: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -96,7 +96,7 @@ export const SemigroupSum: Semigroup<number> = {
  * @since 2.10.0
  */
 export const SemigroupProduct: Semigroup<number> = {
-  concat: (first, second) => first * second
+  concat: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -145,7 +145,7 @@ export const Field: F.Field<number> = {
   mul: SemigroupProduct.concat,
   one: 1,
   sub: MagmaSub.concat,
-  degree: (_) => 1,
-  div: (first, second) => first / second,
-  mod: (first, second) => first % second
+  degree: (_) => { throw new Error("STUB"); },
+  div: (first, second) => { throw new Error("STUB"); },
+  mod: (first, second) => { throw new Error("STUB"); }
 }

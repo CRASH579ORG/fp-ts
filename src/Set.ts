@@ -35,16 +35,7 @@ export const getEq: <A>(E: Eq<A>) => Eq<Set<A>> = RS.getEq
  */
 export function map<B>(E: Eq<B>): <A>(f: (x: A) => B) => (set: Set<A>) => Set<B> {
   const elemE = elem(E)
-  return (f) => (set) => {
-    const r = new Set<B>()
-    set.forEach((e) => {
-      const v = f(e)
-      if (!elemE(v, r)) {
-        r.add(v)
-      }
-    })
-    return r
-  }
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -54,17 +45,7 @@ export function map<B>(E: Eq<B>): <A>(f: (x: A) => B) => (set: Set<A>) => Set<B>
  */
 export function chain<B>(E: Eq<B>): <A>(f: (x: A) => Set<B>) => (set: Set<A>) => Set<B> {
   const elemE = elem(E)
-  return (f) => (set) => {
-    const r = new Set<B>()
-    set.forEach((e) => {
-      f(e).forEach((e) => {
-        if (!elemE(e, r)) {
-          r.add(e)
-        }
-      })
-    })
-    return r
-  }
+  return (f) => { throw new Error("STUB"); }
 }
 
 type Next<A> = IteratorResult<A, undefined>
@@ -77,16 +58,7 @@ export function filter<A>(predicate: Predicate<A>): <B extends A>(set: Set<B>) =
 export function filter<A>(predicate: Predicate<A>): (set: Set<A>) => Set<A>
 export function filter<A>(predicate: Predicate<A>): (set: Set<A>) => Set<A> {
   return (set: Set<A>) => {
-    const values = set.values()
-    let e: Next<A>
-    const r = new Set<A>()
-    while (!(e = values.next()).done) {
-      const a = e.value
-      if (predicate(a)) {
-        r.add(a)
-      }
-    }
-    return r
+      throw new Error("STUB");
   }
 }
 
@@ -98,19 +70,7 @@ export function partition<A>(predicate: Predicate<A>): <B extends A>(set: Set<B>
 export function partition<A>(predicate: Predicate<A>): (set: Set<A>) => Separated<Set<A>, Set<A>>
 export function partition<A>(predicate: Predicate<A>): (set: Set<A>) => Separated<Set<A>, Set<A>> {
   return (set: Set<A>) => {
-    const values = set.values()
-    let e: Next<A>
-    const right = new Set<A>()
-    const left = new Set<A>()
-    while (!(e = values.next()).done) {
-      const a = e.value
-      if (predicate(a)) {
-        right.add(a)
-      } else {
-        left.add(a)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 }
 
@@ -127,23 +87,7 @@ export function union<A>(E: Eq<A>): {
 export function union<A>(E: Eq<A>): (me: Set<A>, that?: Set<A>) => Set<A> | ((me: Set<A>) => Set<A>) {
   const elemE = elem(E)
   return (me, that?) => {
-    if (that === undefined) {
-      const unionE = union(E)
-      return (that) => unionE(me, that)
-    }
-    if (isEmpty(me)) {
-      return that
-    }
-    if (isEmpty(that)) {
-      return me
-    }
-    const r = new Set(me)
-    that.forEach((e) => {
-      if (!elemE(e, r)) {
-        r.add(e)
-      }
-    })
-    return r
+      throw new Error("STUB");
   }
 }
 
@@ -160,20 +104,7 @@ export function intersection<A>(E: Eq<A>): {
 export function intersection<A>(E: Eq<A>): (me: Set<A>, that?: Set<A>) => Set<A> | ((that: Set<A>) => Set<A>) {
   const elemE = elem(E)
   return (me, that?) => {
-    if (that === undefined) {
-      const intersectionE = intersection(E)
-      return (that) => intersectionE(that, me)
-    }
-    if (isEmpty(me) || isEmpty(that)) {
-      return new Set()
-    }
-    const r = new Set<A>()
-    me.forEach((e) => {
-      if (elemE(e, that)) {
-        r.add(e)
-      }
-    })
-    return r
+      throw new Error("STUB");
   }
 }
 
@@ -185,30 +116,7 @@ export function partitionMap<B, C>(
   EC: Eq<C>
 ): <A>(f: (a: A) => Either<B, C>) => (set: Set<A>) => Separated<Set<B>, Set<C>> {
   return <A>(f: (a: A) => Either<B, C>) =>
-    (set: Set<A>) => {
-      const values = set.values()
-      let e: Next<A>
-      const left = new Set<B>()
-      const right = new Set<C>()
-      const hasB = elem(EB)
-      const hasC = elem(EC)
-      while (!(e = values.next()).done) {
-        const v = f(e.value)
-        switch (v._tag) {
-          case 'Left':
-            if (!hasB(v.left, left)) {
-              left.add(v.left)
-            }
-            break
-          case 'Right':
-            if (!hasC(v.right, right)) {
-              right.add(v.right)
-            }
-            break
-        }
-      }
-      return separated(left, right)
-    }
+    { throw new Error("STUB"); }
 }
 
 // TODO: remove non-curried overloading in v3
@@ -231,11 +139,7 @@ export function difference<A>(E: Eq<A>): {
 export function difference<A>(E: Eq<A>): (me: Set<A>, that?: Set<A>) => Set<A> | ((me: Set<A>) => Set<A>) {
   const elemE = elem(E)
   return (me, that?) => {
-    if (that === undefined) {
-      const differenceE = difference(E)
-      return (that) => differenceE(that, me)
-    }
-    return filter((a: A) => !elemE(a, that))(me)
+      throw new Error("STUB");
   }
 }
 
@@ -251,26 +155,19 @@ export const getUnionSemigroup = <A>(E: Eq<A>): Semigroup<Set<A>> => ({
  * @category instances
  * @since 2.0.0
  */
-export const getUnionMonoid = <A>(E: Eq<A>): Monoid<Set<A>> => ({
-  concat: getUnionSemigroup(E).concat,
-  empty: new Set()
-})
+export const getUnionMonoid = <A>(E: Eq<A>): Monoid<Set<A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
  * @since 2.0.0
  */
-export const getIntersectionSemigroup = <A>(E: Eq<A>): Semigroup<Set<A>> => ({
-  concat: intersection(E)
-})
+export const getIntersectionSemigroup = <A>(E: Eq<A>): Semigroup<Set<A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
  * @since 2.11.0
  */
-export const getDifferenceMagma = <A>(E: Eq<A>): Magma<Set<A>> => ({
-  concat: difference(E)
-})
+export const getDifferenceMagma = <A>(E: Eq<A>): Magma<Set<A>> => { throw new Error("STUB"); }
 
 /**
  * @category folding
@@ -305,15 +202,7 @@ export const singleton = <A>(a: A): Set<A> => new Set([a])
  */
 export function insert<A>(E: Eq<A>): (a: A) => (set: Set<A>) => Set<A> {
   const elemE = elem(E)
-  return (a) => (set) => {
-    if (!elemE(a)(set)) {
-      const r = new Set(set)
-      r.add(a)
-      return r
-    } else {
-      return set
-    }
-  }
+  return (a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -324,8 +213,7 @@ export function insert<A>(E: Eq<A>): (a: A) => (set: Set<A>) => Set<A> {
 export const remove =
   <A>(E: Eq<A>) =>
   (a: A) =>
-  (set: Set<A>): Set<A> =>
-    filter((ax: A) => !E.equals(a, ax))(set)
+  { throw new Error("STUB"); }
 
 /**
  * Checks an element is a member of a set;
@@ -335,10 +223,7 @@ export const remove =
  * @since 2.5.0
  */
 export const toggle = <A>(E: Eq<A>): ((a: A) => (set: Set<A>) => Set<A>) => {
-  const elemE = elem(E)
-  const removeE = remove(E)
-  const insertE = insert(E)
-  return (a) => (set) => (elemE(a, set) ? removeE : insertE)(a)(set)
+    throw new Error("STUB");
 }
 
 /**
@@ -350,16 +235,7 @@ export const toggle = <A>(E: Eq<A>): ((a: A) => (set: Set<A>) => Set<A>) => {
 export const fromArray =
   <A>(E: Eq<A>) =>
   (as: Array<A>): Set<A> => {
-    const len = as.length
-    const out = new Set<A>()
-    const has = elem(E)
-    for (let i = 0; i < len; i++) {
-      const a = as[i]
-      if (!has(a, out)) {
-        out.add(a)
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 
 /**
@@ -371,27 +247,7 @@ export const compact = <A>(E: Eq<A>): ((fa: Set<Option<A>>) => Set<A>) => filter
  * @since 2.0.0
  */
 export function separate<E, A>(EE: Eq<E>, EA: Eq<A>): (fa: Set<Either<E, A>>) => Separated<Set<E>, Set<A>> {
-  return (fa) => {
-    const elemEE = elem(EE)
-    const elemEA = elem(EA)
-    const left: Set<E> = new Set()
-    const right: Set<A> = new Set()
-    fa.forEach((e) => {
-      switch (e._tag) {
-        case 'Left':
-          if (!elemEE(e.left, left)) {
-            left.add(e.left)
-          }
-          break
-        case 'Right':
-          if (!elemEA(e.right, right)) {
-            right.add(e.right)
-          }
-          break
-      }
-    })
-    return separated(left, right)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -399,16 +255,7 @@ export function separate<E, A>(EE: Eq<E>, EA: Eq<A>): (fa: Set<Either<E, A>>) =>
  */
 export function filterMap<B>(E: Eq<B>): <A>(f: (a: A) => Option<B>) => (fa: Set<A>) => Set<B> {
   const elemE = elem(E)
-  return (f) => (fa) => {
-    const r: Set<B> = new Set()
-    fa.forEach((a) => {
-      const ob = f(a)
-      if (ob._tag === 'Some' && !elemE(ob.value, r)) {
-        r.add(ob.value)
-      }
-    })
-    return r
-  }
+  return (f) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -432,7 +279,7 @@ export const isEmpty = <A>(set: Set<A>): boolean => set.size === 0
  *
  * @since 2.10.0
  */
-export const size = <A>(set: Set<A>): number => set.size
+export const size = <A>(set: Set<A>): number => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -472,9 +319,7 @@ export const elem: <A>(E: Eq<A>) => {
 export const toArray =
   <A>(O: Ord<A>) =>
   (set: Set<A>): Array<A> => {
-    const out: Array<A> = []
-    set.forEach((e) => out.push(e))
-    return out.sort(O.compare)
+      throw new Error("STUB");
   }
 
 // -------------------------------------------------------------------------------------

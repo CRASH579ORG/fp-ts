@@ -107,7 +107,7 @@ export function fromOption<F extends URIS2, E>(
 ): (onNone: LazyArg<E>) => <A>(fa: Option<A>) => Kind2<F, E, A>
 export function fromOption<F>(F: FromEither<F>): <E>(onNone: LazyArg<E>) => <A>(ma: Option<A>) => HKT2<F, E, A>
 export function fromOption<F>(F: FromEither<F>): <E>(onNone: LazyArg<E>) => <A>(ma: Option<A>) => HKT2<F, E, A> {
-  return (onNone) => (ma) => F.fromEither(_.isNone(ma) ? _.left(onNone()) : _.right(ma.value))
+  return (onNone) => { throw new Error("STUB"); }
 }
 
 /**
@@ -160,8 +160,7 @@ export function fromPredicate<F>(F: FromEither<F>): {
   <A, E>(predicate: Predicate<A>, onFalse: (a: A) => E): (a: A) => HKT2<F, E, A>
 } {
   return <A, E>(predicate: Predicate<A>, onFalse: (a: A) => E) =>
-    (a: A) =>
-      F.fromEither(predicate(a) ? _.right(a) : _.left(onFalse(a)))
+    { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -208,8 +207,7 @@ export function fromOptionK<F>(
 ) => <A extends ReadonlyArray<unknown>, B>(f: (...a: A) => Option<B>) => (...a: A) => HKT2<F, E, B> {
   const fromOptionF = fromOption(F)
   return (onNone) => {
-    const from = fromOptionF(onNone)
-    return (f) => flow(f, from)
+      throw new Error("STUB");
   }
 }
 
@@ -246,8 +244,7 @@ export function chainOptionK<F extends URIS2>(
 ): <E>(onNone: LazyArg<E>) => <A, B>(f: (a: A) => Option<B>) => (ma: Kind2<F, E, A>) => Kind2<F, E, B> {
   const fromOptionKF = fromOptionK(F)
   return (onNone) => {
-    const from = fromOptionKF(onNone)
-    return (f) => (ma) => M.chain(ma, from(f))
+      throw new Error("STUB");
   }
 }
 
@@ -278,7 +275,7 @@ export function fromEitherK<F>(
 export function fromEitherK<F>(
   F: FromEither<F>
 ): <A extends ReadonlyArray<unknown>, E, B>(f: (...a: A) => Either<E, B>) => (...a: A) => HKT2<F, E, B> {
-  return (f) => flow(f, F.fromEither)
+    throw new Error("STUB");
 }
 
 /**
@@ -316,8 +313,7 @@ export function chainEitherK<M extends URIS2>(
   F: FromEither2<M>,
   M: Chain2<M>
 ): <A, E, B>(f: (a: A) => Either<E, B>) => (ma: Kind2<M, E, A>) => Kind2<M, E, B> {
-  const fromEitherKF = fromEitherK(F)
-  return (f) => (ma) => M.chain(ma, fromEitherKF(f))
+    throw new Error("STUB");
 }
 
 /**
@@ -355,8 +351,7 @@ export function chainFirstEitherK<M extends URIS2>(
   F: FromEither2<M>,
   M: Chain2<M>
 ): <A, E, B>(f: (a: A) => Either<E, B>) => (ma: Kind2<M, E, A>) => Kind2<M, E, A> {
-  const tapEitherM = tapEither(F, M)
-  return (f) => (ma) => tapEitherM(ma, f)
+    throw new Error("STUB");
 }
 
 /**
@@ -425,8 +420,7 @@ export function filterOrElse<M extends URIS2>(
   <A, E>(predicate: Predicate<A>, onFalse: (a: A) => E): (ma: Kind2<M, E, A>) => Kind2<M, E, A>
 } {
   return <A, E>(predicate: Predicate<A>, onFalse: (a: A) => E) =>
-    (ma: Kind2<M, E, A>): Kind2<M, E, A> =>
-      M.chain(ma, (a) => F.fromEither(predicate(a) ? _.right(a) : _.left(onFalse(a))))
+    { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -469,7 +463,5 @@ export function tapEither<M extends URIS2>(
   F: FromEither2<M>,
   M: Chain2<M>
 ): <A, E, B>(self: Kind2<M, E, A>, f: (a: A) => Either<E, B>) => Kind2<M, E, A> {
-  const fromEither = fromEitherK(F)
-  const tapM = tap(M)
-  return (self, f) => tapM(self, fromEither(f))
+    throw new Error("STUB");
 }

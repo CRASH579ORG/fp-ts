@@ -35,19 +35,19 @@ const _ap: Monad1<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
 /* istanbul ignore next */
 const _reduce: Foldable1<URI>['reduce'] = (fa, b, f) => pipe(fa, reduce(b, f))
 /* istanbul ignore next */
-const _foldMap: Foldable1<URI>['foldMap'] = (M) => (fa, f) => pipe(fa, foldMap(M)(f))
+const _foldMap: Foldable1<URI>['foldMap'] = (M) => (fa, f) => { throw new Error("STUB"); }
 /* istanbul ignore next */
 const _reduceRight: Foldable1<URI>['reduceRight'] = (fa, b, f) => pipe(fa, reduceRight(b, f))
 /* istanbul ignore next */
-const _alt: Alt1<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt1<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 /* istanbul ignore next */
-const _extend: Extend1<URI>['extend'] = (wa, f) => pipe(wa, extend(f))
+const _extend: Extend1<URI>['extend'] = (wa, f) => { throw new Error("STUB"); }
 /* istanbul ignore next */
 const _traverse = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(ta: Identity<A>, f: (a: A) => HKT<F, B>) => HKT<F, Identity<B>>) => {
   const traverseF = traverse(F)
-  return (ta, f) => pipe(ta, traverseF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 const _chainRec: ChainRec1<URI>['chainRec'] = tailRec
 
@@ -58,12 +58,12 @@ const _chainRec: ChainRec1<URI>['chainRec'] = tailRec
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => (fa: Identity<A>) => Identity<B> = (f) => (fa) => f(fa)
+export const map: <A, B>(f: (a: A) => B) => (fa: Identity<A>) => Identity<B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
  */
-export const ap: <A>(fa: Identity<A>) => <B>(fab: Identity<(a: A) => B>) => Identity<B> = (fa) => (fab) => fab(fa)
+export const ap: <A>(fa: Identity<A>) => <B>(fab: Identity<(a: A) => B>) => Identity<B> = (fa) => (fab) => { throw new Error("STUB"); }
 
 /**
  * @category constructors
@@ -78,12 +78,12 @@ export const of: <A>(a: A) => Identity<A> = id
 export const flatMap: {
   <A, B>(f: (a: A) => Identity<B>): (ma: Identity<A>) => Identity<B>
   <A, B>(ma: Identity<A>, f: (a: A) => Identity<B>): Identity<B>
-} = /*#__PURE__*/ dual(2, <A, B>(ma: Identity<A>, f: (a: A) => Identity<B>): Identity<B> => f(ma))
+} = /*#__PURE__*/ dual(2, <A, B>(ma: Identity<A>, f: (a: A) => Identity<B>): Identity<B> => { throw new Error("STUB"); })
 
 /**
  * @since 2.0.0
  */
-export const extend: <A, B>(f: (wa: Identity<A>) => B) => (wa: Identity<A>) => Identity<B> = (f) => (wa) => f(wa)
+export const extend: <A, B>(f: (wa: Identity<A>) => B) => (wa: Identity<A>) => Identity<B> = (f) => (wa) => { throw new Error("STUB"); }
 
 /**
  * @category Extract
@@ -106,19 +106,19 @@ export const flatten: <A>(mma: Identity<Identity<A>>) => Identity<A> = /*#__PURE
  * @category folding
  * @since 2.0.0
  */
-export const reduce: <A, B>(b: B, f: (b: B, a: A) => B) => (fa: Identity<A>) => B = (b, f) => (fa) => f(b, fa)
+export const reduce: <A, B>(b: B, f: (b: B, a: A) => B) => (fa: Identity<A>) => B = (b, f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category folding
  * @since 2.0.0
  */
-export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: Identity<A>) => M = () => (f) => (fa) => f(fa)
+export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: Identity<A>) => M = () => (f) => { throw new Error("STUB"); }
 
 /**
  * @category folding
  * @since 2.0.0
  */
-export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => (fa: Identity<A>) => B = (b, f) => (fa) => f(fa, b)
+export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => (fa: Identity<A>) => B = (b, f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @category traversing
@@ -127,8 +127,7 @@ export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => (fa: Identity<A>
 export const traverse: PipeableTraverse1<URI> =
   <F>(F: ApplicativeHKT<F>): (<A, B>(f: (a: A) => HKT<F, B>) => (ta: Identity<A>) => HKT<F, Identity<B>>) =>
   (f) =>
-  (ta) =>
-    F.map(f(ta), id)
+  { throw new Error("STUB"); }
 
 /**
  * @category traversing
@@ -137,7 +136,7 @@ export const traverse: PipeableTraverse1<URI> =
 export const sequence: Traversable1<URI>['sequence'] =
   <F>(F: ApplicativeHKT<F>) =>
   <A>(ta: Identity<HKT<F, A>>): HKT<F, Identity<A>> => {
-    return F.map(ta, id)
+      throw new Error("STUB");
   }
 
 /**

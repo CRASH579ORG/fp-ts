@@ -148,7 +148,7 @@ export const makeBy = <A>(n: number, f: (i: number) => A): ReadonlyArray<A> => (
  * @category constructors
  * @since 2.5.0
  */
-export const replicate = <A>(n: number, a: A): ReadonlyArray<A> => makeBy(n, () => a)
+export const replicate = <A>(n: number, a: A): ReadonlyArray<A> => { throw new Error("STUB"); }
 
 /**
  * @category lifting
@@ -158,7 +158,7 @@ export function fromPredicate<A, B extends A>(refinement: Refinement<A, B>): (a:
 export function fromPredicate<A>(predicate: Predicate<A>): <B extends A>(b: B) => ReadonlyArray<B>
 export function fromPredicate<A>(predicate: Predicate<A>): (a: A) => ReadonlyArray<A>
 export function fromPredicate<A>(predicate: Predicate<A>): (a: A) => ReadonlyArray<A> {
-  return (a) => (predicate(a) ? [a] : empty)
+  return (a) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -189,8 +189,7 @@ export const fromEither: <A>(fa: Either<unknown, A>) => ReadonlyArray<A> = (e) =
  */
 export const matchW =
   <B, A, C>(onEmpty: LazyArg<B>, onNonEmpty: (as: ReadonlyNonEmptyArray<A>) => C) =>
-  (as: ReadonlyArray<A>): B | C =>
-    isNonEmpty(as) ? onNonEmpty(as) : onEmpty()
+  { throw new Error("STUB"); }
 
 /**
  * @category pattern matching
@@ -209,8 +208,7 @@ export const match: <B, A>(
  */
 export const matchLeftW =
   <B, A, C>(onEmpty: LazyArg<B>, onNonEmpty: (head: A, tail: ReadonlyArray<A>) => C) =>
-  (as: ReadonlyArray<A>): B | C =>
-    isNonEmpty(as) ? onNonEmpty(RNEA.head(as), RNEA.tail(as)) : onEmpty()
+  { throw new Error("STUB"); }
 
 /**
  * Break a `ReadonlyArray` into its first element and remaining elements.
@@ -248,8 +246,7 @@ export const foldLeft: <A, B>(
  */
 export const matchRightW =
   <B, A, C>(onEmpty: LazyArg<B>, onNonEmpty: (init: ReadonlyArray<A>, last: A) => C) =>
-  (as: ReadonlyArray<A>): B | C =>
-    isNonEmpty(as) ? onNonEmpty(RNEA.init(as), RNEA.last(as)) : onEmpty()
+  { throw new Error("STUB"); }
 
 /**
  * Break a `ReadonlyArray` into its initial elements and the last element.
@@ -284,17 +281,7 @@ export const foldRight: <A, B>(
 export const chainWithIndex =
   <A, B>(f: (i: number, a: A) => ReadonlyArray<B>) =>
   (as: ReadonlyArray<A>): ReadonlyArray<B> => {
-    if (isEmpty(as)) {
-      return empty
-    }
-    const out: Array<B> = []
-    for (let i = 0; i < as.length; i++) {
-      const bs = f(i, as[i])
-      for (let j = 0; j < bs.length; j++) {
-        out.push(bs[j])
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 
 /**
@@ -309,15 +296,7 @@ export const chainWithIndex =
  */
 export const scanLeft =
   <A, B>(b: B, f: (b: B, a: A) => B) =>
-  (as: ReadonlyArray<A>): ReadonlyNonEmptyArray<B> => {
-    const len = as.length
-    const out = new Array(len + 1) as NonEmptyArray<B>
-    out[0] = b
-    for (let i = 0; i < len; i++) {
-      out[i + 1] = f(out[i], as[i])
-    }
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Fold an array from the right, keeping all intermediate results instead of only the final result
@@ -331,22 +310,14 @@ export const scanLeft =
  */
 export const scanRight =
   <A, B>(b: B, f: (a: A, b: B) => B) =>
-  (as: ReadonlyArray<A>): ReadonlyNonEmptyArray<B> => {
-    const len = as.length
-    const out = new Array(len + 1) as NonEmptyArray<B>
-    out[len] = b
-    for (let i = len - 1; i >= 0; i--) {
-      out[i] = f(as[i], out[i + 1])
-    }
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Calculate the number of elements in a `ReadonlyArray`.
  *
  * @since 2.10.0
  */
-export const size = <A>(as: ReadonlyArray<A>): number => as.length
+export const size = <A>(as: ReadonlyArray<A>): number => { throw new Error("STUB"); }
 
 /**
  * Test whether an array contains a particular index
@@ -372,7 +343,7 @@ export const isOutOfBound: <A>(i: number, as: ReadonlyArray<A>) => boolean = RNE
 export function lookup(i: number): <A>(as: ReadonlyArray<A>) => Option<A>
 export function lookup<A>(i: number, as: ReadonlyArray<A>): Option<A>
 export function lookup<A>(i: number, as?: ReadonlyArray<A>): Option<A> | (<A>(as: ReadonlyArray<A>) => Option<A>) {
-  return as === undefined ? (as) => lookup(i, as) : isOutOfBound(i, as) ? _.none : _.some(as[i])
+  return as === undefined ? (as) => { throw new Error("STUB"); } : isOutOfBound(i, as) ? _.none : _.some(as[i])
 }
 
 /**
@@ -453,8 +424,7 @@ export const init = <A>(as: ReadonlyArray<A>): Option<ReadonlyArray<A>> =>
  */
 export const takeLeft =
   (n: number) =>
-  <A>(as: ReadonlyArray<A>): ReadonlyArray<A> =>
-    isOutOfBound(n, as) ? as : n === 0 ? empty : as.slice(0, n)
+  { throw new Error("STUB"); }
 
 /**
  * Keep only a max number of elements from the end of an `ReadonlyArray`, creating a new `ReadonlyArray`.
@@ -476,8 +446,7 @@ export const takeLeft =
  */
 export const takeRight =
   (n: number) =>
-  <A>(as: ReadonlyArray<A>): ReadonlyArray<A> =>
-    isOutOfBound(n, as) ? as : n === 0 ? empty : as.slice(-n)
+  { throw new Error("STUB"); }
 
 /**
  * Calculate the longest initial subarray for which all element satisfy the specified predicate, creating a new array
@@ -494,15 +463,7 @@ export function takeLeftWhile<A>(predicate: Predicate<A>): <B extends A>(bs: Rea
 export function takeLeftWhile<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => ReadonlyArray<A>
 export function takeLeftWhile<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => ReadonlyArray<A> {
   return (as: ReadonlyArray<A>) => {
-    const out: Array<A> = []
-    for (const a of as) {
-      if (!predicate(a)) {
-        break
-      }
-      out.push(a)
-    }
-    const len = out.length
-    return len === as.length ? as : len === 0 ? empty : out
+      throw new Error("STUB");
   }
 }
 
@@ -542,8 +503,7 @@ export function spanLeft<A>(predicate: Predicate<A>): <B extends A>(bs: Readonly
 export function spanLeft<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => Spanned<A, A>
 export function spanLeft<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => Spanned<A, A> {
   return (as) => {
-    const [init, rest] = splitAt(spanLeftIndex(as, predicate))(as)
-    return { init, rest }
+      throw new Error("STUB");
   }
 }
 
@@ -566,7 +526,7 @@ export function spanLeft<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => 
 export const dropLeft =
   (n: number) =>
   <A>(as: ReadonlyArray<A>): ReadonlyArray<A> =>
-    n <= 0 || isEmpty(as) ? as : n >= as.length ? empty : as.slice(n, as.length)
+    { throw new Error("STUB"); }
 
 /**
  * Drop a max number of elements from the end of an `ReadonlyArray`, creating a new `ReadonlyArray`.
@@ -586,8 +546,7 @@ export const dropLeft =
  */
 export const dropRight =
   (n: number) =>
-  <A>(as: ReadonlyArray<A>): ReadonlyArray<A> =>
-    n <= 0 || isEmpty(as) ? as : n >= as.length ? empty : as.slice(0, as.length - n)
+  { throw new Error("STUB"); }
 
 /**
  * Remove the longest initial subarray for which all element satisfy the specified predicate, creating a new array
@@ -604,8 +563,7 @@ export function dropLeftWhile<A>(predicate: Predicate<A>): <B extends A>(bs: Rea
 export function dropLeftWhile<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => ReadonlyArray<A>
 export function dropLeftWhile<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => ReadonlyArray<A> {
   return (as) => {
-    const i = spanLeftIndex(as, predicate)
-    return i === 0 ? as : i === as.length ? empty : as.slice(i)
+      throw new Error("STUB");
   }
 }
 
@@ -623,14 +581,7 @@ export function dropLeftWhile<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>
  */
 export const findIndex =
   <A>(predicate: Predicate<A>) =>
-  (as: ReadonlyArray<A>): Option<number> => {
-    for (let i = 0; i < as.length; i++) {
-      if (predicate(as[i])) {
-        return _.some(i)
-      }
-    }
-    return _.none
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Find the first element which satisfies a predicate (or a refinement) function
@@ -653,12 +604,7 @@ export function findFirst<A>(predicate: Predicate<A>): <B extends A>(bs: Readonl
 export function findFirst<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => Option<A>
 export function findFirst<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => Option<A> {
   return (as) => {
-    for (let i = 0; i < as.length; i++) {
-      if (predicate(as[i])) {
-        return _.some(as[i])
-      }
-    }
-    return _.none
+      throw new Error("STUB");
   }
 }
 
@@ -683,15 +629,7 @@ export function findFirst<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) =>
  */
 export const findFirstMap =
   <A, B>(f: (a: A) => Option<B>) =>
-  (as: ReadonlyArray<A>): Option<B> => {
-    for (let i = 0; i < as.length; i++) {
-      const out = f(as[i])
-      if (_.isSome(out)) {
-        return out
-      }
-    }
-    return _.none
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Find the last element which satisfies a predicate function
@@ -714,12 +652,7 @@ export function findLast<A>(predicate: Predicate<A>): <B extends A>(bs: Readonly
 export function findLast<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => Option<A>
 export function findLast<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => Option<A> {
   return (as) => {
-    for (let i = as.length - 1; i >= 0; i--) {
-      if (predicate(as[i])) {
-        return _.some(as[i])
-      }
-    }
-    return _.none
+      throw new Error("STUB");
   }
 }
 
@@ -744,15 +677,7 @@ export function findLast<A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => 
  */
 export const findLastMap =
   <A, B>(f: (a: A) => Option<B>) =>
-  (as: ReadonlyArray<A>): Option<B> => {
-    for (let i = as.length - 1; i >= 0; i--) {
-      const out = f(as[i])
-      if (_.isSome(out)) {
-        return out
-      }
-    }
-    return _.none
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Returns the index of the last element of the list which matches the predicate
@@ -774,14 +699,7 @@ export const findLastMap =
  */
 export const findLastIndex =
   <A>(predicate: Predicate<A>) =>
-  (as: ReadonlyArray<A>): Option<number> => {
-    for (let i = as.length - 1; i >= 0; i--) {
-      if (predicate(as[i])) {
-        return _.some(i)
-      }
-    }
-    return _.none
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Insert an element at the specified index, creating a new array, or returning `None` if the index is out of bounds
@@ -797,7 +715,7 @@ export const findLastIndex =
 export const insertAt =
   <A>(i: number, a: A) =>
   (as: ReadonlyArray<A>): Option<ReadonlyNonEmptyArray<A>> =>
-    i < 0 || i > as.length ? _.none : _.some(RNEA.unsafeInsertAt(i, a, as))
+    { throw new Error("STUB"); }
 
 /**
  * Change the element at the specified index, creating a new array, or returning `None` if the index is out of bounds
@@ -812,7 +730,7 @@ export const insertAt =
  * @since 2.5.0
  */
 export const updateAt = <A>(i: number, a: A): ((as: ReadonlyArray<A>) => Option<ReadonlyArray<A>>) =>
-  modifyAt(i, () => a)
+  modifyAt(i, () => { throw new Error("STUB"); })
 
 /**
  * Delete the element at the specified index, creating a new array, or returning `None` if the index is out of bounds
@@ -829,7 +747,7 @@ export const updateAt = <A>(i: number, a: A): ((as: ReadonlyArray<A>) => Option<
 export const deleteAt =
   (i: number) =>
   <A>(as: ReadonlyArray<A>): Option<ReadonlyArray<A>> =>
-    isOutOfBound(i, as) ? _.none : _.some(unsafeDeleteAt(i, as))
+    { throw new Error("STUB"); }
 
 /**
  * Apply a function to the element at the specified index, creating a new array, or returning `None` if the index is out
@@ -848,7 +766,7 @@ export const deleteAt =
 export const modifyAt =
   <A>(i: number, f: (a: A) => A) =>
   (as: ReadonlyArray<A>): Option<ReadonlyArray<A>> =>
-    isOutOfBound(i, as) ? _.none : _.some(unsafeUpdateAt(i, f(as[i]), as))
+    { throw new Error("STUB"); }
 
 /**
  * Reverse an array, creating a new array
@@ -874,14 +792,7 @@ export const reverse = <A>(as: ReadonlyArray<A>): ReadonlyArray<A> => (as.length
  * @since 2.5.0
  */
 export const rights = <E, A>(as: ReadonlyArray<Either<E, A>>): ReadonlyArray<A> => {
-  const r: Array<A> = []
-  for (let i = 0; i < as.length; i++) {
-    const a = as[i]
-    if (a._tag === 'Right') {
-      r.push(a.right)
-    }
-  }
-  return r
+    throw new Error("STUB");
 }
 
 /**
@@ -896,14 +807,7 @@ export const rights = <E, A>(as: ReadonlyArray<Either<E, A>>): ReadonlyArray<A> 
  * @since 2.5.0
  */
 export const lefts = <E, A>(as: ReadonlyArray<Either<E, A>>): ReadonlyArray<E> => {
-  const r: Array<E> = []
-  for (let i = 0; i < as.length; i++) {
-    const a = as[i]
-    if (a._tag === 'Left') {
-      r.push(a.left)
-    }
-  }
-  return r
+    throw new Error("STUB");
 }
 
 /**
@@ -920,7 +824,7 @@ export const lefts = <E, A>(as: ReadonlyArray<Either<E, A>>): ReadonlyArray<E> =
 export const sort =
   <B>(O: Ord<B>) =>
   <A extends B>(as: ReadonlyArray<A>): ReadonlyArray<A> =>
-    as.length <= 1 ? as : as.slice().sort(O.compare)
+    { throw new Error("STUB"); }
 
 // TODO: curry and make data-last in v3
 /**
@@ -967,9 +871,9 @@ export function zip<A, B>(
   bs?: ReadonlyArray<B>
 ): ReadonlyArray<readonly [A, B]> | ((bs: ReadonlyArray<B>) => ReadonlyArray<readonly [B, A]>) {
   if (bs === undefined) {
-    return (bs) => zip(bs, as)
+    return (bs) => { throw new Error("STUB"); }
   }
-  return zipWith(as, bs, (a, b) => [a, b])
+  return zipWith(as, bs, (a, b) => { throw new Error("STUB"); })
 }
 
 /**
@@ -1004,7 +908,7 @@ export const unzip = <A, B>(as: ReadonlyArray<readonly [A, B]>): readonly [Reado
  */
 export const prependAll = <A>(middle: A): ((as: ReadonlyArray<A>) => ReadonlyArray<A>) => {
   const f = RNEA.prependAll(middle)
-  return (as) => (isNonEmpty(as) ? f(as) : as)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1019,7 +923,7 @@ export const prependAll = <A>(middle: A): ((as: ReadonlyArray<A>) => ReadonlyArr
  */
 export const intersperse = <A>(middle: A): ((as: ReadonlyArray<A>) => ReadonlyArray<A>) => {
   const f = RNEA.intersperse(middle)
-  return (as) => (isNonEmpty(as) ? f(as) : as)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1034,7 +938,7 @@ export const intersperse = <A>(middle: A): ((as: ReadonlyArray<A>) => ReadonlyAr
  */
 export const rotate = (n: number): (<A>(as: ReadonlyArray<A>) => ReadonlyArray<A>) => {
   const f = RNEA.rotate(n)
-  return (as) => (isNonEmpty(as) ? f(as) : as)
+  return (as) => { throw new Error("STUB"); }
 }
 
 // TODO: remove non-curried overloading in v3
@@ -1059,18 +963,7 @@ export function elem<A>(E: Eq<A>): {
 }
 export function elem<A>(E: Eq<A>): (a: A, as?: ReadonlyArray<A>) => boolean | ((as: ReadonlyArray<A>) => boolean) {
   return (a, as?) => {
-    if (as === undefined) {
-      const elemE = elem(E)
-      return (as) => elemE(a, as)
-    }
-    const predicate = (element: A) => E.equals(element, a)
-    let i = 0
-    for (; i < as.length; i++) {
-      if (predicate(as[i])) {
-        return true
-      }
-    }
-    return false
+      throw new Error("STUB");
   }
 }
 
@@ -1087,7 +980,7 @@ export function elem<A>(E: Eq<A>): (a: A, as?: ReadonlyArray<A>) => boolean | ((
  */
 export const uniq = <A>(E: Eq<A>): ((as: ReadonlyArray<A>) => ReadonlyArray<A>) => {
   const f = RNEA.uniq(E)
-  return (as) => (isNonEmpty(as) ? f(as) : as)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1122,7 +1015,7 @@ export const uniq = <A>(E: Eq<A>): ((as: ReadonlyArray<A>) => ReadonlyArray<A>) 
  */
 export const sortBy = <B>(ords: ReadonlyArray<Ord<B>>): (<A extends B>(as: ReadonlyArray<A>) => ReadonlyArray<A>) => {
   const f = RNEA.sortBy(ords)
-  return (as) => (isNonEmpty(as) ? f(as) : as)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1150,7 +1043,7 @@ export const chop = <A, B>(
   f: (as: ReadonlyNonEmptyArray<A>) => readonly [B, ReadonlyArray<A>]
 ): ((as: ReadonlyArray<A>) => ReadonlyArray<B>) => {
   const g = RNEA.chop(f)
-  return (as) => (isNonEmpty(as) ? g(as) : empty)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1166,7 +1059,7 @@ export const chop = <A, B>(
 export const splitAt =
   (n: number) =>
   <A>(as: ReadonlyArray<A>): readonly [ReadonlyArray<A>, ReadonlyArray<A>] =>
-    n >= 1 && isNonEmpty(as) ? RNEA.splitAt(n)(as) : isEmpty(as) ? [as, empty] : [empty, as]
+    { throw new Error("STUB"); }
 
 /**
  * Splits a `ReadonlyArray` into length-`n` pieces. The last piece will be shorter if `n` does not evenly divide the length of
@@ -1188,7 +1081,7 @@ export const splitAt =
  */
 export const chunksOf = (n: number): (<A>(as: ReadonlyArray<A>) => ReadonlyArray<ReadonlyNonEmptyArray<A>>) => {
   const f = RNEA.chunksOf(n)
-  return (as) => (isNonEmpty(as) ? f(as) : empty)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1198,7 +1091,7 @@ export const chunksOf = (n: number): (<A>(as: ReadonlyArray<A>) => ReadonlyArray
 export const fromOptionK =
   <A extends ReadonlyArray<unknown>, B>(f: (...a: A) => Option<B>) =>
   (...a: A): ReadonlyArray<B> =>
-    fromOption(f(...a))
+    { throw new Error("STUB"); }
 
 /**
  * `ReadonlyArray` comprehension.
@@ -1243,15 +1136,9 @@ export function comprehension<A, R>(
 export function comprehension<A, R>(
   input: ReadonlyArray<ReadonlyArray<A>>,
   f: (...xs: ReadonlyArray<A>) => R,
-  g: (...xs: ReadonlyArray<A>) => boolean = () => true
+  g: (...xs: ReadonlyArray<A>) => boolean = () => { throw new Error("STUB"); }
 ): ReadonlyArray<R> {
-  const go = (scope: ReadonlyArray<A>, input: ReadonlyArray<ReadonlyArray<A>>): ReadonlyArray<R> =>
-    isNonEmpty(input)
-      ? flatMap(RNEA.head(input), (a) => go(pipe(scope, append(a)), RNEA.tail(input)))
-      : g(...scope)
-      ? [f(...scope)]
-      : empty
-  return go(empty, input)
+    throw new Error("STUB");
 }
 
 /**
@@ -1260,7 +1147,7 @@ export function comprehension<A, R>(
 export const concatW =
   <B>(second: ReadonlyArray<B>) =>
   <A>(first: ReadonlyArray<A>): ReadonlyArray<A | B> =>
-    isEmpty(first) ? second : isEmpty(second) ? first : (first as ReadonlyArray<A | B>).concat(second)
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
@@ -1289,11 +1176,7 @@ export function union<A>(
 ): (xs: ReadonlyArray<A>, ys?: ReadonlyArray<A>) => ReadonlyArray<A> | ((ys: ReadonlyArray<A>) => ReadonlyArray<A>) {
   const unionE = RNEA.union(E)
   return (first, second?) => {
-    if (second === undefined) {
-      const unionE = union(E)
-      return (second) => unionE(second, first)
-    }
-    return isNonEmpty(first) && isNonEmpty(second) ? unionE(second)(first) : isNonEmpty(first) ? first : second
+      throw new Error("STUB");
   }
 }
 
@@ -1320,11 +1203,7 @@ export function intersection<A>(
 ): (xs: ReadonlyArray<A>, ys?: ReadonlyArray<A>) => ReadonlyArray<A> | ((ys: ReadonlyArray<A>) => ReadonlyArray<A>) {
   const elemE = elem(E)
   return (xs, ys?) => {
-    if (ys === undefined) {
-      const intersectionE = intersection(E)
-      return (ys) => intersectionE(ys, xs)
-    }
-    return xs.filter((a) => elemE(a, ys))
+      throw new Error("STUB");
   }
 }
 
@@ -1351,11 +1230,7 @@ export function difference<A>(
 ): (xs: ReadonlyArray<A>, ys?: ReadonlyArray<A>) => ReadonlyArray<A> | ((ys: ReadonlyArray<A>) => ReadonlyArray<A>) {
   const elemE = elem(E)
   return (xs, ys?) => {
-    if (ys === undefined) {
-      const differenceE = difference(E)
-      return (ys) => differenceE(ys, xs)
-    }
-    return xs.filter((a) => !elemE(a, ys))
+      throw new Error("STUB");
   }
 }
 
@@ -1376,18 +1251,18 @@ const _partitionMapWithIndex: FilterableWithIndex1<URI, number>['partitionMapWit
   fa: ReadonlyArray<A>,
   f: (i: number, a: A) => Either<B, C>
 ) => pipe(fa, partitionMapWithIndex(f))
-const _alt: Alt1<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt1<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 const _reduce: Foldable1<URI>['reduce'] = (fa, b, f) => pipe(fa, reduce(b, f))
 const _foldMap: Foldable1<URI>['foldMap'] = (M) => {
   const foldMapM = foldMap(M)
-  return (fa, f) => pipe(fa, foldMapM(f))
+  return (fa, f) => { throw new Error("STUB"); }
 }
 const _reduceRight: Foldable1<URI>['reduceRight'] = (fa, b, f) => pipe(fa, reduceRight(b, f))
 const _reduceWithIndex: FoldableWithIndex1<URI, number>['reduceWithIndex'] = (fa, b, f) =>
   pipe(fa, reduceWithIndex(b, f))
 const _foldMapWithIndex: FoldableWithIndex1<URI, number>['foldMapWithIndex'] = (M) => {
   const foldMapWithIndexM = foldMapWithIndex(M)
-  return (fa, f) => pipe(fa, foldMapWithIndexM(f))
+  return (fa, f) => { throw new Error("STUB"); }
 }
 const _reduceRightWithIndex: FoldableWithIndex1<URI, number>['reduceRightWithIndex'] = (fa, b, f) =>
   pipe(fa, reduceRightWithIndex(b, f))
@@ -1399,24 +1274,24 @@ const _filterWithIndex: FilterableWithIndex1<URI, number>['filterWithIndex'] = <
   fa: ReadonlyArray<A>,
   predicateWithIndex: (i: number, a: A) => boolean
 ) => pipe(fa, filterWithIndex(predicateWithIndex))
-const _extend: Extend1<URI>['extend'] = (fa, f) => pipe(fa, extend(f))
+const _extend: Extend1<URI>['extend'] = (fa, f) => { throw new Error("STUB"); }
 const _traverse: Traversable1<URI>['traverse'] = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(ta: ReadonlyArray<A>, f: (a: A) => HKT<F, B>) => HKT<F, ReadonlyArray<B>>) => {
   const traverseF = traverse(F)
-  return (ta, f) => pipe(ta, traverseF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 /* istanbul ignore next */
 const _traverseWithIndex: TraversableWithIndex1<URI, number>['traverseWithIndex'] = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(ta: ReadonlyArray<A>, f: (i: number, a: A) => HKT<F, B>) => HKT<F, ReadonlyArray<B>>) => {
   const traverseWithIndexF = traverseWithIndex(F)
-  return (ta, f) => pipe(ta, traverseWithIndexF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 /** @internal */
-export const _chainRecDepthFirst: ChainRec1<URI>['chainRec'] = (a, f) => pipe(a, chainRecDepthFirst(f))
+export const _chainRecDepthFirst: ChainRec1<URI>['chainRec'] = (a, f) => { throw new Error("STUB"); }
 /** @internal */
-export const _chainRecBreadthFirst: ChainRec1<URI>['chainRec'] = (a, f) => pipe(a, chainRecBreadthFirst(f))
+export const _chainRecBreadthFirst: ChainRec1<URI>['chainRec'] = (a, f) => { throw new Error("STUB"); }
 
 /**
  * @category constructors
@@ -1452,7 +1327,7 @@ export const zero: <A>() => ReadonlyArray<A> = () => empty
 export const altW =
   <B>(that: LazyArg<ReadonlyArray<B>>) =>
   <A>(fa: ReadonlyArray<A>): ReadonlyArray<A | B> =>
-    (fa as ReadonlyArray<A | B>).concat(that())
+    { throw new Error("STUB"); }
 
 /**
  * Identifies an associative operation on a type constructor. It is similar to `Semigroup`, except that it applies to
@@ -1481,7 +1356,7 @@ export const alt: <A>(that: LazyArg<ReadonlyArray<A>>) => (fa: ReadonlyArray<A>)
  * @since 2.5.0
  */
 export const ap: <A>(fa: ReadonlyArray<A>) => <B>(fab: ReadonlyArray<(a: A) => B>) => ReadonlyArray<B> = (fa) =>
-  flatMap((f) => pipe(fa, map(f)))
+  flatMap((f) => { throw new Error("STUB"); })
 
 /**
  * Composes computations in sequence, using the return value of one computation to determine the next computation.
@@ -1514,10 +1389,7 @@ export const flatMap: {
 } = /*#__PURE__*/ dual(
   2,
   <A, B>(ma: ReadonlyArray<A>, f: (a: A, i: number) => ReadonlyArray<B>): ReadonlyArray<B> =>
-    pipe(
-      ma,
-      chainWithIndex((i, a) => f(a, i))
-    )
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -1534,7 +1406,7 @@ export const flatten: <A>(mma: ReadonlyArray<ReadonlyArray<A>>) => ReadonlyArray
  * @since 2.5.0
  */
 export const map: <A, B>(f: (a: A) => B) => (fa: ReadonlyArray<A>) => ReadonlyArray<B> = (f) => (fa) =>
-  fa.map((a) => f(a))
+  { throw new Error("STUB"); }
 
 /**
  * @category mapping
@@ -1542,23 +1414,14 @@ export const map: <A, B>(f: (a: A) => B) => (fa: ReadonlyArray<A>) => ReadonlyAr
  */
 export const mapWithIndex: <A, B>(f: (i: number, a: A) => B) => (fa: ReadonlyArray<A>) => ReadonlyArray<B> =
   (f) => (fa) =>
-    fa.map((a, i) => f(i, a))
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
  * @since 2.5.0
  */
 export const separate = <A, B>(fa: ReadonlyArray<Either<A, B>>): Separated<ReadonlyArray<A>, ReadonlyArray<B>> => {
-  const left: Array<A> = []
-  const right: Array<B> = []
-  for (const e of fa) {
-    if (e._tag === 'Left') {
-      left.push(e.left)
-    } else {
-      right.push(e.right)
-    }
-  }
-  return separated(left, right)
+    throw new Error("STUB");
 }
 
 /**
@@ -1572,7 +1435,7 @@ export const filter: {
 } =
   <A>(predicate: Predicate<A>) =>
   <B extends A>(as: ReadonlyArray<B>) =>
-    as.filter(predicate)
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -1581,14 +1444,7 @@ export const filter: {
 export const filterMapWithIndex =
   <A, B>(f: (i: number, a: A) => Option<B>) =>
   (fa: ReadonlyArray<A>): ReadonlyArray<B> => {
-    const out: Array<B> = []
-    for (let i = 0; i < fa.length; i++) {
-      const optionB = f(i, fa[i])
-      if (_.isSome(optionB)) {
-        out.push(optionB.value)
-      }
-    }
-    return out
+      throw new Error("STUB");
   }
 
 /**
@@ -1596,7 +1452,7 @@ export const filterMapWithIndex =
  * @since 2.5.0
  */
 export const filterMap: <A, B>(f: (a: A) => Option<B>) => (fa: ReadonlyArray<A>) => ReadonlyArray<B> = (f) =>
-  filterMapWithIndex((_, a) => f(a))
+  filterMapWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * @category filtering
@@ -1615,7 +1471,7 @@ export const partition: {
   <A>(predicate: Predicate<A>): <B extends A>(bs: ReadonlyArray<B>) => Separated<ReadonlyArray<B>, ReadonlyArray<B>>
   <A>(predicate: Predicate<A>): (as: ReadonlyArray<A>) => Separated<ReadonlyArray<A>, ReadonlyArray<A>>
 } = <A>(predicate: Predicate<A>): ((as: ReadonlyArray<A>) => Separated<ReadonlyArray<A>, ReadonlyArray<A>>) =>
-  partitionWithIndex((_, a) => predicate(a))
+  partitionWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * @category filtering
@@ -1634,17 +1490,7 @@ export const partitionWithIndex: {
 } =
   <A>(predicateWithIndex: PredicateWithIndex<number, A>) =>
   (as: ReadonlyArray<A>): Separated<ReadonlyArray<A>, ReadonlyArray<A>> => {
-    const left: Array<A> = []
-    const right: Array<A> = []
-    for (let i = 0; i < as.length; i++) {
-      const a = as[i]
-      if (predicateWithIndex(i, a)) {
-        right.push(a)
-      } else {
-        left.push(a)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 
 /**
@@ -1654,7 +1500,7 @@ export const partitionWithIndex: {
 export const partitionMap: <A, B, C>(
   f: (a: A) => Either<B, C>
 ) => (fa: ReadonlyArray<A>) => Separated<ReadonlyArray<B>, ReadonlyArray<C>> = (f) =>
-  partitionMapWithIndex((_, a) => f(a))
+  partitionMapWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * @category filtering
@@ -1663,17 +1509,7 @@ export const partitionMap: <A, B, C>(
 export const partitionMapWithIndex =
   <A, B, C>(f: (i: number, a: A) => Either<B, C>) =>
   (fa: ReadonlyArray<A>): Separated<ReadonlyArray<B>, ReadonlyArray<C>> => {
-    const left: Array<B> = []
-    const right: Array<C> = []
-    for (let i = 0; i < fa.length; i++) {
-      const e = f(i, fa[i])
-      if (e._tag === 'Left') {
-        left.push(e.left)
-      } else {
-        right.push(e.right)
-      }
-    }
-    return separated(left, right)
+      throw new Error("STUB");
   }
 
 /**
@@ -1687,14 +1523,14 @@ export const filterWithIndex: {
 } =
   <A>(predicateWithIndex: PredicateWithIndex<number, A>) =>
   (as: ReadonlyArray<A>): ReadonlyArray<A> =>
-    as.filter((a, i) => predicateWithIndex(i, a))
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.5.0
  */
 export const extend: <A, B>(f: (fa: ReadonlyArray<A>) => B) => (wa: ReadonlyArray<A>) => ReadonlyArray<B> =
   (f) => (wa) =>
-    wa.map((_, i) => f(wa.slice(i)))
+    { throw new Error("STUB"); }
 
 /**
  * @since 2.5.0
@@ -1708,15 +1544,14 @@ export const duplicate: <A>(wa: ReadonlyArray<A>) => ReadonlyArray<ReadonlyArray
 export const foldMapWithIndex =
   <M>(M: Monoid<M>) =>
   <A>(f: (i: number, a: A) => M) =>
-  (fa: ReadonlyArray<A>): M =>
-    fa.reduce((b, a, i) => M.concat(b, f(i, a)), M.empty)
+  { throw new Error("STUB"); }
 
 /**
  * @category folding
  * @since 2.5.0
  */
 export const reduce: <A, B>(b: B, f: (b: B, a: A) => B) => (fa: ReadonlyArray<A>) => B = (b, f) =>
-  reduceWithIndex(b, (_, b, a) => f(b, a))
+  reduceWithIndex(b, (_, b, a) => { throw new Error("STUB"); })
 
 /**
  * @category folding
@@ -1724,7 +1559,7 @@ export const reduce: <A, B>(b: B, f: (b: B, a: A) => B) => (fa: ReadonlyArray<A>
  */
 export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: ReadonlyArray<A>) => M = (M) => {
   const foldMapWithIndexM = foldMapWithIndex(M)
-  return (f) => foldMapWithIndexM((_, a) => f(a))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1733,12 +1568,7 @@ export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: ReadonlyA
  */
 export const reduceWithIndex: <A, B>(b: B, f: (i: number, b: B, a: A) => B) => (fa: ReadonlyArray<A>) => B =
   (b, f) => (fa) => {
-    const len = fa.length
-    let out = b
-    for (let i = 0; i < len; i++) {
-      out = f(i, out, fa[i])
-    }
-    return out
+      throw new Error("STUB");
   }
 
 /**
@@ -1746,7 +1576,7 @@ export const reduceWithIndex: <A, B>(b: B, f: (i: number, b: B, a: A) => B) => (
  * @since 2.5.0
  */
 export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => (fa: ReadonlyArray<A>) => B = (b, f) =>
-  reduceRightWithIndex(b, (_, a, b) => f(a, b))
+  reduceRightWithIndex(b, (_, a, b) => { throw new Error("STUB"); })
 
 /**
  * @category folding
@@ -1754,7 +1584,7 @@ export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => (fa: ReadonlyArr
  */
 export const reduceRightWithIndex: <A, B>(b: B, f: (i: number, a: A, b: B) => B) => (fa: ReadonlyArray<A>) => B =
   (b, f) => (fa) =>
-    fa.reduceRight((b, a, i) => f(i, a, b), b)
+    { throw new Error("STUB"); }
 
 /**
  * @category traversing
@@ -1764,7 +1594,7 @@ export const traverse: PipeableTraverse1<URI> = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(f: (a: A) => HKT<F, B>) => (ta: ReadonlyArray<A>) => HKT<F, ReadonlyArray<B>>) => {
   const traverseWithIndexF = traverseWithIndex(F)
-  return (f) => traverseWithIndexF((_, a) => f(a))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1774,12 +1604,7 @@ export const traverse: PipeableTraverse1<URI> = <F>(
 export const sequence: Traversable1<URI>['sequence'] =
   <F>(F: ApplicativeHKT<F>) =>
   <A>(ta: ReadonlyArray<HKT<F, A>>): HKT<F, ReadonlyArray<A>> => {
-    return _reduce(ta, F.of(zero()), (fas, fa) =>
-      F.ap(
-        F.map(fas, (as) => (a: A) => pipe(as, append(a))),
-        fa
-      )
-    )
+      throw new Error("STUB");
   }
 
 /**
@@ -1789,12 +1614,7 @@ export const sequence: Traversable1<URI>['sequence'] =
 export const traverseWithIndex: PipeableTraverseWithIndex1<URI, number> =
   <F>(F: ApplicativeHKT<F>) =>
   <A, B>(f: (i: number, a: A) => HKT<F, B>): ((ta: ReadonlyArray<A>) => HKT<F, ReadonlyArray<B>>) =>
-    reduceWithIndex(F.of(zero()), (i, fbs, a) =>
-      F.ap(
-        F.map(fbs, (bs) => (b: B) => pipe(bs, append(b))),
-        f(i, a)
-      )
-    )
+    { throw new Error("STUB"); }
 
 /**
  * @category filtering
@@ -1803,8 +1623,7 @@ export const traverseWithIndex: PipeableTraverseWithIndex1<URI, number> =
 export const wither: PipeableWither1<URI> = <F>(
   F: ApplicativeHKT<F>
 ): (<A, B>(f: (a: A) => HKT<F, Option<B>>) => (fa: ReadonlyArray<A>) => HKT<F, ReadonlyArray<B>>) => {
-  const _witherF = _wither(F)
-  return (f) => (fa) => _witherF(fa, f)
+    throw new Error("STUB");
 }
 
 /**
@@ -1816,8 +1635,7 @@ export const wilt: PipeableWilt1<URI> = <F>(
 ): (<A, B, C>(
   f: (a: A) => HKT<F, Either<B, C>>
 ) => (fa: ReadonlyArray<A>) => HKT<F, Separated<ReadonlyArray<B>, ReadonlyArray<C>>>) => {
-  const _wiltF = _wilt(F)
-  return (f) => (fa) => _wiltF(fa, f)
+    throw new Error("STUB");
 }
 
 /**
@@ -1862,16 +1680,14 @@ declare module './HKT' {
  * @category instances
  * @since 2.5.0
  */
-export const getShow = <A>(S: Show<A>): Show<ReadonlyArray<A>> => ({
-  show: (as) => `[${as.map(S.show).join(', ')}]`
-})
+export const getShow = <A>(S: Show<A>): Show<ReadonlyArray<A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
  * @since 2.5.0
  */
 export const getSemigroup = <A = never>(): Semigroup<ReadonlyArray<A>> => ({
-  concat: (first, second) => (isEmpty(first) ? second : isEmpty(second) ? first : first.concat(second))
+  concat: (first, second) => { throw new Error("STUB"); }
 })
 
 /**
@@ -1908,7 +1724,7 @@ export const getMonoid = <A = never>(): Monoid<ReadonlyArray<A>> => ({
  * @since 2.5.0
  */
 export const getEq = <A>(E: Eq<A>): Eq<ReadonlyArray<A>> =>
-  fromEquals((xs, ys) => xs.length === ys.length && xs.every((x, i) => E.equals(x, ys[i])))
+  fromEquals((xs, ys) => { throw new Error("STUB"); })
 
 /**
  * Derives an `Ord` over the `ReadonlyArray` of a given element type from the `Ord` of that type. The ordering between two such
@@ -1930,18 +1746,7 @@ export const getEq = <A>(E: Eq<A>): Eq<ReadonlyArray<A>> =>
  * @since 2.5.0
  */
 export const getOrd = <A>(O: Ord<A>): Ord<ReadonlyArray<A>> =>
-  fromCompare((a, b) => {
-    const aLen = a.length
-    const bLen = b.length
-    const len = Math.min(aLen, bLen)
-    for (let i = 0; i < len; i++) {
-      const ordering = O.compare(a[i], b[i])
-      if (ordering !== 0) {
-        return ordering
-      }
-    }
-    return N.Ord.compare(aLen, bLen)
-  })
+  { throw new Error("STUB"); }
 
 /**
  * @category instances
@@ -1950,7 +1755,7 @@ export const getOrd = <A>(O: Ord<A>): Ord<ReadonlyArray<A>> =>
 export const getUnionSemigroup = <A>(E: Eq<A>): Semigroup<ReadonlyArray<A>> => {
   const unionE = union(E)
   return {
-    concat: (first, second) => unionE(second)(first)
+    concat: (first, second) => { throw new Error("STUB"); }
   }
 }
 
@@ -1958,20 +1763,14 @@ export const getUnionSemigroup = <A>(E: Eq<A>): Semigroup<ReadonlyArray<A>> => {
  * @category instances
  * @since 2.11.0
  */
-export const getUnionMonoid = <A>(E: Eq<A>): Monoid<ReadonlyArray<A>> => ({
-  concat: getUnionSemigroup(E).concat,
-  empty
-})
+export const getUnionMonoid = <A>(E: Eq<A>): Monoid<ReadonlyArray<A>> => { throw new Error("STUB"); }
 
 /**
  * @category instances
  * @since 2.11.0
  */
 export const getIntersectionSemigroup = <A>(E: Eq<A>): Semigroup<ReadonlyArray<A>> => {
-  const intersectionE = intersection(E)
-  return {
-    concat: (first, second) => intersectionE(second)(first)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -1979,10 +1778,7 @@ export const getIntersectionSemigroup = <A>(E: Eq<A>): Semigroup<ReadonlyArray<A
  * @since 2.11.0
  */
 export const getDifferenceMagma = <A>(E: Eq<A>): Magma<ReadonlyArray<A>> => {
-  const differenceE = difference(E)
-  return {
-    concat: (first, second) => differenceE(second)(first)
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -2273,19 +2069,7 @@ export const TraversableWithIndex: TraversableWithIndex1<URI, number> = {
 export const chainRecDepthFirst =
   <A, B>(f: (a: A) => ReadonlyArray<Either<A, B>>) =>
   (a: A): ReadonlyArray<B> => {
-    const todo: Array<Either<A, B>> = [...f(a)]
-    const out: Array<B> = []
-
-    while (todo.length > 0) {
-      const e = todo.shift()!
-      if (_.isLeft(e)) {
-        todo.unshift(...f(e.left))
-      } else {
-        out.push(e.right)
-      }
-    }
-
-    return out
+      throw new Error("STUB");
   }
 
 /**
@@ -2307,27 +2091,7 @@ export const ChainRecDepthFirst: ChainRec1<URI> = {
 export const chainRecBreadthFirst =
   <A, B>(f: (a: A) => ReadonlyArray<Either<A, B>>) =>
   (a: A): ReadonlyArray<B> => {
-    const initial = f(a)
-    const todo: Array<Either<A, B>> = []
-    const out: Array<B> = []
-
-    function go(e: Either<A, B>): void {
-      if (_.isLeft(e)) {
-        f(e.left).forEach((v) => todo.push(v))
-      } else {
-        out.push(e.right)
-      }
-    }
-
-    for (const e of initial) {
-      go(e)
-    }
-
-    while (todo.length > 0) {
-      go(todo.shift()!)
-    }
-
-    return out
+      throw new Error("STUB");
   }
 
 /**
@@ -2476,7 +2240,7 @@ export const empty: ReadonlyArray<never> = RNEA.empty
 export function every<A, B extends A>(refinement: Refinement<A, B>): Refinement<ReadonlyArray<A>, ReadonlyArray<B>>
 export function every<A>(predicate: Predicate<A>): Predicate<ReadonlyArray<A>>
 export function every<A>(predicate: Predicate<A>): Predicate<ReadonlyArray<A>> {
-  return (as) => as.every(predicate)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -2496,7 +2260,7 @@ export function every<A>(predicate: Predicate<A>): Predicate<ReadonlyArray<A>> {
 export const some =
   <A>(predicate: Predicate<A>) =>
   (as: ReadonlyArray<A>): as is ReadonlyNonEmptyArray<A> =>
-    as.some(predicate)
+    { throw new Error("STUB"); }
 
 /**
  * Alias of [`some`](#some)
@@ -2519,7 +2283,7 @@ export const exists: <A>(predicate: Predicate<A>) => (as: ReadonlyArray<A>) => a
  */
 export const intercalate = <A>(M: Monoid<A>): ((middle: A) => (as: ReadonlyArray<A>) => A) => {
   const intercalateM = RNEA.intercalate(M)
-  return (middle) => match(() => M.empty, intercalateM(middle))
+  return (middle) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------

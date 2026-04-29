@@ -68,7 +68,7 @@ export function rightF<F extends URIS2, FE>(
 export function rightF<F extends URIS>(F: Functor1<F>): <A, E = never>(fa: Kind<F, A>) => Kind<F, Either<E, A>>
 export function rightF<F>(F: Functor<F>): <A, E = never>(fa: HKT<F, A>) => HKT<F, Either<E, A>>
 export function rightF<F>(F: Functor<F>): <A, E = never>(fa: HKT<F, A>) => HKT<F, Either<E, A>> {
-  return (fa) => F.map(fa, E.right)
+  return (fa) => { throw new Error("STUB"); }
 }
 
 /**
@@ -89,7 +89,7 @@ export function leftF<F extends URIS2, FE>(
 export function leftF<F extends URIS>(F: Functor1<F>): <E, A = never>(fe: Kind<F, E>) => Kind<F, Either<E, A>>
 export function leftF<F>(F: Functor<F>): <E, A = never>(fe: HKT<F, E>) => HKT<F, Either<E, A>>
 export function leftF<F>(F: Functor<F>): <E, A = never>(fe: HKT<F, E>) => HKT<F, Either<E, A>> {
-  return (fe) => F.map(fe, E.left)
+  return (fe) => { throw new Error("STUB"); }
 }
 
 /**
@@ -112,7 +112,7 @@ export function fromNullable<F extends URIS>(
 ): <E>(e: E) => <A>(a: A) => Kind<F, Either<E, NonNullable<A>>>
 export function fromNullable<F>(F: Pointed<F>): <E>(e: E) => <A>(a: A) => HKT<F, Either<E, NonNullable<A>>>
 export function fromNullable<F>(F: Pointed<F>): <E>(e: E) => <A>(a: A) => HKT<F, Either<E, NonNullable<A>>> {
-  return (e) => flow(E.fromNullable(e), F.of)
+  return (e) => { throw new Error("STUB"); }
 }
 
 /**
@@ -169,8 +169,7 @@ export function fromNullableK<F>(
 ) => (...a: A) => HKT<F, Either<E, NonNullable<B>>> {
   const fromNullableF = fromNullable(F)
   return (e) => {
-    const fromNullableFE = fromNullableF(e)
-    return (f) => flow(f, fromNullableFE)
+      throw new Error("STUB");
   }
 }
 
@@ -223,8 +222,7 @@ export function chainNullableK<M>(
   const chainM = chain(M)
   const fromNullableKM = fromNullableK(M)
   return (e) => {
-    const fromNullableKMe = fromNullableKM(e)
-    return (f) => chainM(fromNullableKMe(f))
+      throw new Error("STUB");
   }
 }
 
@@ -317,7 +315,7 @@ export function chain<M>(
   M: Monad<M>
 ): <A, E, B>(f: (a: A) => HKT<M, Either<E, B>>) => (ma: HKT<M, Either<E, A>>) => HKT<M, Either<E, B>> {
   const flatMapM = flatMap(M)
-  return (f) => (ma) => flatMapM(ma, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -336,7 +334,7 @@ export function flatMap<M>(
 export function flatMap<M>(
   M: Monad<M>
 ): <E, A, B>(ma: HKT<M, Either<E, A>>, f: (a: A) => HKT<M, Either<E, B>>) => HKT<M, Either<E, B>> {
-  return (ma, f) => M.chain(ma, (e) => (E.isLeft(e) ? M.of(e) : f(e.right)))
+  return (ma, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -371,7 +369,7 @@ export function alt<M>(
 export function alt<M>(
   M: Monad<M>
 ): <E, A>(second: LazyArg<HKT<M, Either<E, A>>>) => (first: HKT<M, Either<E, A>>) => HKT<M, Either<E, A>> {
-  return (second) => (first) => M.chain(first, (e) => (E.isLeft(e) ? second() : M.of(e)))
+  return (second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -405,7 +403,7 @@ export function bimap<F>(
   F: Functor<F>
 ): <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (self: HKT<F, Either<E, A>>) => HKT<F, Either<G, B>> {
   const mapBothF = mapBoth(F)
-  return (f, g) => (self) => mapBothF(self, f, g)
+  return (f, g) => { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -424,7 +422,7 @@ export function mapBoth<F>(
 export function mapBoth<F>(
   F: Functor<F>
 ): <E, A, G, B>(self: HKT<F, Either<E, A>>, f: (e: E) => G, g: (a: A) => B) => HKT<F, Either<G, B>> {
-  return (self, f, g) => F.map(self, E.bimap(f, g))
+  return (self, f, g) => { throw new Error("STUB"); }
 }
 
 /**
@@ -452,7 +450,7 @@ export function mapLeft<F>(
   F: Functor<F>
 ): <E, G>(f: (e: E) => G) => <A>(self: HKT<F, Either<E, A>>) => HKT<F, Either<G, A>> {
   const mapErrorF = mapError(F)
-  return (f) => (self) => mapErrorF(self, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -471,7 +469,7 @@ export function mapError<F>(
 export function mapError<F>(
   F: Functor<F>
 ): <E, A, G>(self: HKT<F, Either<E, A>>, f: (e: E) => G) => HKT<F, Either<G, A>> {
-  return (self, f) => F.map(self, E.mapLeft(f))
+  return (self, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -512,18 +510,7 @@ export function altValidation<M, E>(
   M: Monad<M>,
   S: Semigroup<E>
 ): <A>(second: LazyArg<HKT<M, Either<E, A>>>) => (first: HKT<M, Either<E, A>>) => HKT<M, Either<E, A>> {
-  return (second) => (first) =>
-    M.chain(
-      first,
-      E.match(
-        (e1) =>
-          M.map(
-            second(),
-            E.mapLeft((e2) => S.concat(e1, e2))
-          ),
-        right(M)
-      )
-    )
+  return (second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -554,7 +541,7 @@ export function match<F>(
 export function match<F>(
   F: Functor<F>
 ): <E, B, A>(onLeft: (e: E) => B, onRight: (a: A) => B) => (ma: HKT<F, Either<E, A>>) => HKT<F, B> {
-  return (onLeft, onRight) => (ma) => F.map(ma, E.match(onLeft, onRight))
+  return (onLeft, onRight) => { throw new Error("STUB"); }
 }
 
 /**
@@ -593,7 +580,7 @@ export function matchE<M>(
 export function matchE<M>(
   M: Chain<M>
 ): <E, B, A>(onLeft: (e: E) => HKT<M, B>, onRight: (a: A) => HKT<M, B>) => (ma: HKT<M, Either<E, A>>) => HKT<M, B> {
-  return (onLeft, onRight) => (ma) => M.chain(ma, E.match(onLeft, onRight))
+  return (onLeft, onRight) => { throw new Error("STUB"); }
 }
 
 /**
@@ -620,7 +607,7 @@ export function getOrElse<M>(
 export function getOrElse<M>(
   M: Monad<M>
 ): <E, A>(onLeft: (e: E) => HKT<M, A>) => (ma: HKT<M, Either<E, A>>) => HKT<M, A> {
-  return (onLeft) => (ma) => M.chain(ma, E.match(onLeft, M.of))
+  return (onLeft) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -659,7 +646,7 @@ export function orElse<M>(
 export function orElse<M>(
   M: Monad<M>
 ): <E1, E2, A>(onLeft: (e: E1) => HKT<M, Either<E2, A>>) => (ma: HKT<M, Either<E1, A>>) => HKT<M, Either<E2, A>> {
-  return (onLeft) => (ma) => M.chain(ma, (e) => (E.isLeft(e) ? onLeft(e.left) : M.of(e)))
+  return (onLeft) => { throw new Error("STUB"); }
 }
 
 /**
@@ -696,7 +683,7 @@ export function orElseFirst<M>(
   M: Monad<M>
 ): <E, B>(onLeft: (e: E) => HKT<M, Either<E, B>>) => <A>(ma: HKT<M, Either<E, A>>) => HKT<M, Either<E, A>> {
   const tapErrorM = tapError(M)
-  return (onLeft) => (ma) => tapErrorM(ma, onLeft)
+  return (onLeft) => { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -717,10 +704,7 @@ export function tapError<M>(
 ): <E, A, B>(ma: HKT<M, Either<E, A>>, onLeft: (e: E) => HKT<M, Either<E, B>>) => HKT<M, Either<E, A>> {
   const orElseM = orElse(M)
   return (ma, onLeft) =>
-    pipe(
-      ma,
-      orElseM((e) => M.map(onLeft(e), (eb) => (E.isLeft(eb) ? eb : E.left(e))))
-    )
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -754,14 +738,7 @@ export function orLeft<M>(
 export function orLeft<M>(
   M: Monad<M>
 ): <E1, E2>(onLeft: (e: E1) => HKT<M, E2>) => <A>(fa: HKT<M, Either<E1, A>>) => HKT<M, Either<E2, A>> {
-  return (onLeft) => (ma) =>
-    M.chain(
-      ma,
-      E.match(
-        (e) => M.map(onLeft(e), E.left),
-        (a) => M.of(E.right(a))
-      )
-    )
+  return (onLeft) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -786,7 +763,7 @@ export function swap<F extends URIS2, FE>(
 export function swap<F extends URIS>(F: Functor1<F>): <E, A>(ma: Kind<F, Either<E, A>>) => Kind<F, Either<A, E>>
 export function swap<F>(F: Functor<F>): <E, A>(ma: HKT<F, Either<E, A>>) => HKT<F, Either<A, E>>
 export function swap<F>(F: Functor<F>): <E, A>(ma: HKT<F, Either<E, A>>) => HKT<F, Either<A, E>> {
-  return (ma) => F.map(ma, E.swap)
+  return (ma) => { throw new Error("STUB"); }
 }
 
 /**
@@ -807,7 +784,7 @@ export function toUnion<F extends URIS2, FE>(
 export function toUnion<F extends URIS>(F: Functor1<F>): <E, A>(fa: Kind<F, Either<E, A>>) => Kind<F, E | A>
 export function toUnion<F>(F: Functor<F>): <E, A>(fa: HKT<F, Either<E, A>>) => HKT<F, E | A>
 export function toUnion<F>(F: Functor<F>): <E, A>(fa: HKT<F, Either<E, A>>) => HKT<F, E | A> {
-  return (fa) => F.map(fa, E.toUnion)
+  return (fa) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -919,30 +896,5 @@ export function getEitherM<M>(M: Monad<M>): EitherM<M>
 /** @deprecated  */
 /* istanbul ignore next */
 export function getEitherM<M>(M: Monad<M>): EitherM<M> {
-  const _ap = ap(M)
-  const _map = map(M)
-  const _chain = chain(M)
-  const _alt = alt(M)
-  const _bimap = bimap(M)
-  const _mapLeft = mapLeft(M)
-  const _fold = matchE(M)
-  const _getOrElse = getOrElse(M)
-  const _orElse = orElse(M)
-
-  return {
-    map: (fa, f) => pipe(fa, _map(f)),
-    ap: (fab, fa) => pipe(fab, _ap(fa)),
-    of: right(M),
-    chain: (ma, f) => pipe(ma, _chain(f)),
-    alt: (fa, that) => pipe(fa, _alt(that)),
-    bimap: (fea, f, g) => pipe(fea, _bimap(f, g)),
-    mapLeft: (fea, f) => pipe(fea, _mapLeft(f)),
-    fold: (fa, onLeft, onRight) => pipe(fa, _fold(onLeft, onRight)),
-    getOrElse: (fa, onLeft) => pipe(fa, _getOrElse(onLeft)),
-    orElse: (fa, f) => pipe(fa, _orElse(f)),
-    swap: swap(M),
-    rightM: rightF(M),
-    leftM: leftF(M),
-    left: left(M)
-  }
+    throw new Error("STUB");
 }

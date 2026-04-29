@@ -21,7 +21,7 @@ export class IORef<A> {
    */
   readonly read: IO<A>
   constructor(private value: A) {
-    this.read = () => this.value
+    this.read = () => { throw new Error("STUB"); }
     this.write = this.write.bind(this)
     this.modify = this.modify.bind(this)
   }
@@ -29,17 +29,13 @@ export class IORef<A> {
    * @since 2.0.0
    */
   write(a: A): IO<void> {
-    return () => {
-      this.value = a
-    }
+      throw new Error("STUB");
   }
   /**
    * @since 2.0.0
    */
   modify(f: (a: A) => A): IO<void> {
-    return () => {
-      this.value = f(this.value)
-    }
+      throw new Error("STUB");
   }
 }
 
@@ -48,5 +44,5 @@ export class IORef<A> {
  * @since 2.0.0
  */
 export function newIORef<A>(a: A): IO<IORef<A>> {
-  return () => new IORef(a)
+    throw new Error("STUB");
 }

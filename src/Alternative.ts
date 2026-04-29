@@ -99,7 +99,7 @@ export function altAll<F extends URIS2, E>(
 export function altAll<F extends URIS>(F: Alternative1<F>): <A>(as: ReadonlyArray<Kind<F, A>>) => Kind<F, A>
 export function altAll<F>(F: Alternative<F>): <A>(as: ReadonlyArray<HKT<F, A>>) => HKT<F, A>
 export function altAll<F>(F: Alternative<F>): <A>(as: ReadonlyArray<HKT<F, A>>) => HKT<F, A> {
-  return altAll_(F)(F.zero())
+    throw new Error("STUB");
 }
 
 /**
@@ -124,13 +124,5 @@ export function getAlternativeMonoid<F extends URIS2, E>(
 export function getAlternativeMonoid<F extends URIS>(F: Alternative1<F>): <A>(S: Semigroup<A>) => Monoid<Kind<F, A>>
 export function getAlternativeMonoid<F>(F: Alternative<F>): <A>(S: Semigroup<A>) => Monoid<HKT<F, A>>
 export function getAlternativeMonoid<F>(F: Alternative<F>): <A>(S: Semigroup<A>) => Monoid<HKT<F, A>> {
-  const f = getApplySemigroup(F)
-  return <A>(S: Semigroup<A>) => {
-    const SF = f(S)
-    return {
-      concat: (first: HKT<F, A>, second: HKT<F, A>) =>
-        F.alt(SF.concat(first, second), () => F.alt(first, () => second)),
-      empty: F.zero()
-    }
-  }
+    throw new Error("STUB");
 }

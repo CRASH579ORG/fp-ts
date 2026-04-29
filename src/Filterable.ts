@@ -322,7 +322,7 @@ export function filter<F, G>(
   F: Functor<F>,
   G: Filterable<G>
 ): <A>(predicate: Predicate<A>) => (fga: HKT<F, HKT<G, A>>) => HKT<F, HKT<G, A>> {
-  return (predicate) => (fga) => F.map(fga, (ga) => G.filter(ga, predicate))
+  return (predicate) => { throw new Error("STUB"); }
 }
 
 /**
@@ -350,7 +350,7 @@ export function filterMap<F, G>(
   F: Functor<F>,
   G: Filterable<G>
 ): <A, B>(f: (a: A) => Option<B>) => (fga: HKT<F, HKT<G, A>>) => HKT<F, HKT<G, B>> {
-  return (f) => (fga) => F.map(fga, (ga) => G.filterMap(ga, f))
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -414,9 +414,7 @@ export function partition<F, G>(
 ): <A>(predicate: Predicate<A>) => (fga: HKT<F, HKT<G, A>>) => Separated<HKT<F, HKT<G, A>>, HKT<F, HKT<G, A>>> {
   const _filter = filter(F, G)
   return (predicate) => {
-    const left = _filter(not(predicate))
-    const right = _filter(predicate)
-    return (fgb) => separated(left(fgb), right(fgb))
+      throw new Error("STUB");
   }
 }
 
@@ -452,17 +450,7 @@ export function partitionMap<F, G>(
   G: Filterable<G>
 ): <A, B, C>(f: (a: A) => Either<B, C>) => (fa: HKT<F, HKT<G, A>>) => Separated<HKT<F, HKT<G, B>>, HKT<F, HKT<G, C>>> {
   const _filterMap = filterMap(F, G)
-  return (f) => (fga) =>
-    separated(
-      pipe(
-        fga,
-        _filterMap((a) => getLeft(f(a)))
-      ),
-      pipe(
-        fga,
-        _filterMap((a) => getRight(f(a)))
-      )
-    )
+  return (f) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -719,20 +707,5 @@ export function getFilterableComposition<F extends URIS, G extends URIS>(
 export function getFilterableComposition<F, G>(F: Functor<F>, G: Filterable<G>): FilterableComposition<F, G>
 /** @deprecated */
 export function getFilterableComposition<F, G>(F: Functor<F>, G: Filterable<G>): FilterableComposition<F, G> {
-  const map = getFunctorComposition(F, G).map
-  const _compact = compact(F, G)
-  const _separate = separate(F, G, G)
-  const _filter = filter(F, G)
-  const _filterMap = filterMap(F, G)
-  const _partition = partition(F, G)
-  const _partitionMap = partitionMap(F, G)
-  return {
-    map,
-    compact: _compact,
-    separate: _separate,
-    filter: (fga, f) => pipe(fga, _filter(f)),
-    filterMap: (fga, f) => pipe(fga, _filterMap(f)),
-    partition: (fga, p) => pipe(fga, _partition(p)),
-    partitionMap: (fga, f) => pipe(fga, _partitionMap(f))
-  }
+    throw new Error("STUB");
 }

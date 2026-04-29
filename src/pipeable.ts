@@ -129,7 +129,7 @@ export function map<F extends URIS2, E>(
 export function map<F extends URIS>(F: Functor1<F>): <A, B>(f: (a: A) => B) => (fa: Kind<F, A>) => Kind<F, B>
 export function map<F>(F: Functor<F>): <A, B>(f: (a: A) => B) => (fa: HKT<F, A>) => HKT<F, B>
 export function map<F>(F: Functor<F>): <A, B>(f: (a: A) => B) => (fa: HKT<F, A>) => HKT<F, B> {
-  return (f) => (fa) => F.map(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -158,7 +158,7 @@ export function contramap<F extends URIS>(
 ): <A, B>(f: (b: B) => A) => (fa: Kind<F, A>) => Kind<F, B>
 export function contramap<F>(F: Contravariant<F>): <A, B>(f: (b: B) => A) => (fa: HKT<F, A>) => HKT<F, B>
 export function contramap<F>(F: Contravariant<F>): <A, B>(f: (b: B) => A) => (fa: HKT<F, A>) => HKT<F, B> {
-  return (f) => (fa) => F.contramap(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -191,7 +191,7 @@ export function mapWithIndex<F, I>(
 export function mapWithIndex<F, I>(
   F: FunctorWithIndex<F, I>
 ): <A, B>(f: (i: I, a: A) => B) => (fa: HKT<F, A>) => HKT<F, B> {
-  return (f) => (fa) => F.mapWithIndex(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -218,7 +218,7 @@ export function ap<F extends URIS2, E>(
 export function ap<F extends URIS>(F: Apply1<F>): <A>(fa: Kind<F, A>) => <B>(fab: Kind<F, (a: A) => B>) => Kind<F, B>
 export function ap<F>(F: Apply<F>): <A>(fa: HKT<F, A>) => <B>(fab: HKT<F, (a: A) => B>) => HKT<F, B>
 export function ap<F>(F: Apply<F>): <A>(fa: HKT<F, A>) => <B>(fab: HKT<F, (a: A) => B>) => HKT<F, B> {
-  return (fa) => (fab) => F.ap(fab, fa)
+  return (fa) => { throw new Error("STUB"); }
 }
 
 /**
@@ -245,7 +245,7 @@ export function chain<F extends URIS2, E>(
 export function chain<F extends URIS>(F: Chain1<F>): <A, B>(f: (a: A) => Kind<F, B>) => (fa: Kind<F, A>) => Kind<F, B>
 export function chain<F>(F: Chain<F>): <A, B>(f: (a: A) => HKT<F, B>) => (fa: HKT<F, A>) => HKT<F, B>
 export function chain<F>(F: Chain<F>): <A, B>(f: (a: A) => HKT<F, B>) => (fa: HKT<F, A>) => HKT<F, B> {
-  return (f) => (fa) => F.chain(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -275,7 +275,7 @@ export function bimap<F>(
 export function bimap<F>(
   F: Bifunctor<F>
 ): <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (fea: HKT2<F, E, A>) => HKT2<F, G, B> {
-  return (f, g) => (fea) => F.bimap(fea, f, g)
+  return (f, g) => { throw new Error("STUB"); }
 }
 
 /**
@@ -301,7 +301,7 @@ export function mapLeft<F extends URIS2, E>(
 ): <E, G>(f: (e: E) => G) => <A>(fea: Kind2<F, E, A>) => Kind2<F, G, A>
 export function mapLeft<F>(F: Bifunctor<F>): <E, G>(f: (e: E) => G) => <A>(fea: HKT2<F, E, A>) => HKT2<F, G, A>
 export function mapLeft<F>(F: Bifunctor<F>): <E, G>(f: (e: E) => G) => <A>(fea: HKT2<F, E, A>) => HKT2<F, G, A> {
-  return (f) => (fea) => F.mapLeft(fea, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -330,7 +330,7 @@ export function extend<F extends URIS>(
 ): <A, B>(f: (wa: Kind<F, A>) => B) => (wa: Kind<F, A>) => Kind<F, B>
 export function extend<F>(F: Extend<F>): <A, B>(f: (wa: HKT<F, A>) => B) => (wa: HKT<F, A>) => HKT<F, B>
 export function extend<F>(F: Extend<F>): <A, B>(f: (wa: HKT<F, A>) => B) => (wa: HKT<F, A>) => HKT<F, B> {
-  return (f) => (wa) => F.extend(wa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -357,7 +357,7 @@ export function reduce<F extends URIS2, E>(
 export function reduce<F extends URIS>(F: Foldable1<F>): <A, B>(b: B, f: (b: B, a: A) => B) => (fa: Kind<F, A>) => B
 export function reduce<F>(F: Foldable<F>): <A, B>(b: B, f: (b: B, a: A) => B) => (fa: HKT<F, A>) => B
 export function reduce<F>(F: Foldable<F>): <A, B>(b: B, f: (b: B, a: A) => B) => (fa: HKT<F, A>) => B {
-  return (b, f) => (fa) => F.reduce(fa, b, f)
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -387,8 +387,7 @@ export function foldMap<F extends URIS>(
 export function foldMap<F>(F: Foldable<F>): <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: HKT<F, A>) => M
 export function foldMap<F>(F: Foldable<F>): <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fa: HKT<F, A>) => M {
   return (M) => {
-    const foldMapM = F.foldMap(M)
-    return (f) => (fa) => foldMapM(fa, f)
+      throw new Error("STUB");
   }
 }
 
@@ -418,7 +417,7 @@ export function reduceRight<F extends URIS>(
 ): <A, B>(b: B, f: (a: A, b: B) => B) => (fa: Kind<F, A>) => B
 export function reduceRight<F>(F: Foldable<F>): <A, B>(b: B, f: (a: A, b: B) => B) => (fa: HKT<F, A>) => B
 export function reduceRight<F>(F: Foldable<F>): <A, B>(b: B, f: (a: A, b: B) => B) => (fa: HKT<F, A>) => B {
-  return (b, f) => (fa) => F.reduceRight(fa, b, f)
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -451,7 +450,7 @@ export function reduceWithIndex<F, I>(
 export function reduceWithIndex<F, I>(
   F: FoldableWithIndex<F, I>
 ): <A, B>(b: B, f: (i: I, b: B, a: A) => B) => (fa: HKT<F, A>) => B {
-  return (b, f) => (fa) => F.reduceWithIndex(fa, b, f)
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -485,8 +484,7 @@ export function foldMapWithIndex<F, I>(
   F: FoldableWithIndex<F, I>
 ): <M>(M: Monoid<M>) => <A>(f: (i: I, a: A) => M) => (fa: HKT<F, A>) => M {
   return (M) => {
-    const foldMapWithIndexM = F.foldMapWithIndex(M)
-    return (f) => (fa) => foldMapWithIndexM(fa, f)
+      throw new Error("STUB");
   }
 }
 
@@ -520,7 +518,7 @@ export function reduceRightWithIndex<F, I>(
 export function reduceRightWithIndex<F, I>(
   F: FoldableWithIndex<F, I>
 ): <A, B>(b: B, f: (i: I, a: A, b: B) => B) => (fa: HKT<F, A>) => B {
-  return (b, f) => (fa) => F.reduceRightWithIndex(fa, b, f)
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -547,7 +545,7 @@ export function alt<F extends URIS2, E>(
 export function alt<F extends URIS>(F: Alt1<F>): <A>(that: LazyArg<Kind<F, A>>) => (fa: Kind<F, A>) => Kind<F, A>
 export function alt<F>(F: Alt<F>): <A>(that: LazyArg<HKT<F, A>>) => (fa: HKT<F, A>) => HKT<F, A>
 export function alt<F>(F: Alt<F>): <A>(that: LazyArg<HKT<F, A>>) => (fa: HKT<F, A>) => HKT<F, A> {
-  return (that) => (fa) => F.alt(fa, that)
+  return (that) => { throw new Error("STUB"); }
 }
 
 /**
@@ -597,7 +595,7 @@ export function filter<F>(F: Filterable<F>): {
   <A>(predicate: Predicate<A>): (fa: HKT<F, A>) => HKT<F, A>
 }
 export function filter<F>(F: Filterable<F>): <A>(predicate: Predicate<A>) => (fa: HKT<F, A>) => HKT<F, A> {
-  return (predicate) => (fa) => F.filter(fa, predicate)
+  return (predicate) => { throw new Error("STUB"); }
 }
 
 /**
@@ -626,7 +624,7 @@ export function filterMap<F extends URIS>(
 ): <A, B>(f: (a: A) => Option<B>) => (fa: Kind<F, A>) => Kind<F, B>
 export function filterMap<F>(F: Filterable<F>): <A, B>(f: (a: A) => Option<B>) => (fa: HKT<F, A>) => HKT<F, B>
 export function filterMap<F>(F: Filterable<F>): <A, B>(f: (a: A) => Option<B>) => (fa: HKT<F, A>) => HKT<F, B> {
-  return (f) => (fa) => F.filterMap(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -686,7 +684,7 @@ export function partition<F>(F: Filterable<F>): {
 export function partition<F>(
   F: Filterable<F>
 ): <A>(predicate: Predicate<A>) => (fa: HKT<F, A>) => Separated<HKT<F, A>, HKT<F, A>> {
-  return (f) => (fa) => F.partition(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -723,7 +721,7 @@ export function partitionMap<F>(
 export function partitionMap<F>(
   F: Filterable<F>
 ): <A, B, C>(f: (a: A) => Either<B, C>) => (fa: HKT<F, A>) => Separated<HKT<F, B>, HKT<F, C>> {
-  return (f) => (fa) => F.partitionMap(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -779,7 +777,7 @@ export function filterWithIndex<F, I>(
 export function filterWithIndex<F, I>(
   F: FilterableWithIndex<F, I>
 ): <A>(predicate: PredicateWithIndex<I, A>) => (fa: HKT<F, A>) => HKT<F, A> {
-  return (predicate) => (fa) => F.filterWithIndex(fa, predicate)
+  return (predicate) => { throw new Error("STUB"); }
 }
 
 /**
@@ -812,7 +810,7 @@ export function filterMapWithIndex<F, I>(
 export function filterMapWithIndex<F, I>(
   F: FilterableWithIndex<F, I>
 ): <A, B>(f: (i: I, a: A) => Option<B>) => (fa: HKT<F, A>) => HKT<F, B> {
-  return (f) => (fa) => F.filterMapWithIndex(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -882,7 +880,7 @@ export function partitionWithIndex<F, I>(
 export function partitionWithIndex<F, I>(
   F: FilterableWithIndex<F, I>
 ): <A>(predicate: PredicateWithIndex<I, A>) => (fa: HKT<F, A>) => Separated<HKT<F, A>, HKT<F, A>> {
-  return (f) => (fa) => F.partitionWithIndex(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -921,7 +919,7 @@ export function partitionMapWithIndex<F, I>(
 export function partitionMapWithIndex<F, I>(
   F: FilterableWithIndex<F, I>
 ): <A, B, C>(f: (i: I, a: A) => Either<B, C>) => (fa: HKT<F, A>) => Separated<HKT<F, B>, HKT<F, C>> {
-  return (f) => (fa) => F.partitionMapWithIndex(fa, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -951,7 +949,7 @@ export function promap<F>(
 export function promap<F>(
   F: Profunctor<F>
 ): <E, A, D, B>(f: (d: D) => E, g: (a: A) => B) => (fbc: HKT2<F, E, A>) => HKT2<F, D, B> {
-  return (f, g) => (fbc) => F.promap(fbc, f, g)
+  return (f, g) => { throw new Error("STUB"); }
 }
 
 /**
@@ -977,7 +975,7 @@ export function compose<F extends URIS2, E>(
 ): <A>(ea: Kind2<F, E, A>) => <B>(ab: Kind2<F, A, B>) => Kind2<F, E, B>
 export function compose<F>(F: Semigroupoid<F>): <E, A>(ea: HKT2<F, E, A>) => <B>(ab: HKT2<F, A, B>) => HKT2<F, E, B>
 export function compose<F>(F: Semigroupoid<F>): <E, A>(ea: HKT2<F, E, A>) => <B>(ab: HKT2<F, A, B>) => HKT2<F, E, B> {
-  return (ea) => (ab) => F.compose(ab, ea)
+  return (ea) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -2583,17 +2581,17 @@ export function pipeable<F, I>(I: { readonly URI: F } & I): Record<string, unkno
   }
   if (isMonadThrow<F>(I)) {
     const fromOption: PipeableMonadThrow<F>['fromOption'] = (onNone) => (ma) =>
-      ma._tag === 'None' ? I.throwError(onNone()) : I.of(ma.value)
+      { throw new Error("STUB"); }
     const fromEither: PipeableMonadThrow<F>['fromEither'] = (ma) =>
       ma._tag === 'Left' ? I.throwError(ma.left) : I.of(ma.right)
     const fromPredicate: PipeableMonadThrow<F>['fromPredicate'] =
       <E, A>(predicate: Predicate<A>, onFalse: (a: A) => E) =>
       (a: A) =>
-        predicate(a) ? I.of(a) : I.throwError(onFalse(a))
+        { throw new Error("STUB"); }
     const filterOrElse: PipeableMonadThrow<F>['filterOrElse'] =
       <E, A>(predicate: Predicate<A>, onFalse: (a: A) => E) =>
       (ma: HKT<F, A>) =>
-        I.chain(ma, (a) => (predicate(a) ? I.of(a) : I.throwError(onFalse(a))))
+        { throw new Error("STUB"); }
     r.fromOption = fromOption
     r.fromEither = fromEither
     r.fromPredicate = fromPredicate

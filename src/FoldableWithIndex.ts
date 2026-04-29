@@ -127,8 +127,7 @@ export function reduceWithIndex<F, I, G, J>(
   F: FoldableWithIndex<F, I>,
   G: FoldableWithIndex<G, J>
 ): <B, A>(b: B, f: (ij: readonly [I, J], b: B, a: A) => B) => (fga: HKT<F, HKT<G, A>>) => B {
-  return (b, f) => (fga) =>
-    F.reduceWithIndex(fga, b, (i, b, ga) => G.reduceWithIndex(ga, b, (j, b, a) => f([i, j], b, a)))
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -149,9 +148,7 @@ export function foldMapWithIndex<F, I, G, J>(
   G: FoldableWithIndex<G, J>
 ): <M>(M: Monoid<M>) => <A>(f: (ij: readonly [I, J], a: A) => M) => (fga: HKT<F, HKT<G, A>>) => M {
   return (M) => {
-    const foldMapWithIndexF = F.foldMapWithIndex(M)
-    const foldMapWithIndexG = G.foldMapWithIndex(M)
-    return (f) => (fga) => foldMapWithIndexF(fga, (i, ga) => foldMapWithIndexG(ga, (j, a) => f([i, j], a)))
+      throw new Error("STUB");
   }
 }
 
@@ -172,8 +169,7 @@ export function reduceRightWithIndex<F, I, G, J>(
   F: FoldableWithIndex<F, I>,
   G: FoldableWithIndex<G, J>
 ): <B, A>(b: B, f: (ij: readonly [I, J], a: A, b: B) => B) => (fga: HKT<F, HKT<G, A>>) => B {
-  return (b, f) => (fga) =>
-    F.reduceRightWithIndex(fga, b, (i, ga, b) => G.reduceRightWithIndex(ga, b, (j, a, b) => f([i, j], a, b)))
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -350,19 +346,5 @@ export function getFoldableWithIndexComposition<F, FI, G, GI>(
   F: FoldableWithIndex<F, FI>,
   G: FoldableWithIndex<G, GI>
 ): FoldableWithIndexComposition<F, FI, G, GI> {
-  const FC = getFoldableComposition(F, G)
-  const _reduceWithIndex = reduceWithIndex(F, G)
-  const _foldMapWithIndex = foldMapWithIndex(F, G)
-  const _reduceRightWithIndex = reduceRightWithIndex(F, G)
-  return {
-    reduce: FC.reduce,
-    foldMap: FC.foldMap,
-    reduceRight: FC.reduceRight,
-    reduceWithIndex: (fga, b, f: any) => pipe(fga, _reduceWithIndex(b, f)),
-    foldMapWithIndex: (M) => {
-      const foldMapWithIndexM = _foldMapWithIndex(M)
-      return (fga, f: any) => pipe(fga, foldMapWithIndexM(f))
-    },
-    reduceRightWithIndex: (fga, b, f: any) => pipe(fga, _reduceRightWithIndex(b, f))
-  }
+    throw new Error("STUB");
 }

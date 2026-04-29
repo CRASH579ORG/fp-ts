@@ -32,18 +32,8 @@ export interface Show<A> {
  */
 export const struct = <A>(shows: { [K in keyof A]: Show<A[K]> }): Show<{ readonly [K in keyof A]: A[K] }> => ({
   show: (a) => {
-    let s = '{'
-    for (const k in shows) {
-      if (_.has.call(shows, k)) {
-        s += ` ${k}: ${shows[k].show(a[k])},`
-      }
+        throw new Error("STUB");
     }
-    if (s.length > 1) {
-      s = s.slice(0, -1) + ' '
-    }
-    s += '}'
-    return s
-  }
 })
 
 /**
@@ -52,7 +42,7 @@ export const struct = <A>(shows: { [K in keyof A]: Show<A[K]> }): Show<{ readonl
 export const tuple = <A extends ReadonlyArray<unknown>>(
   ...shows: { [K in keyof A]: Show<A[K]> }
 ): Show<Readonly<A>> => ({
-  show: (t) => `[${t.map((a, i) => shows[i].show(a)).join(', ')}]`
+  show: (t) => { throw new Error("STUB"); }
 })
 
 // -------------------------------------------------------------------------------------
@@ -88,7 +78,7 @@ export const getStructShow: <O extends ReadonlyRecord<string, any>>(shows: { [K 
  * @deprecated
  */
 export const showBoolean: Show<boolean> = {
-  show: (a) => JSON.stringify(a)
+  show: (a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -99,7 +89,7 @@ export const showBoolean: Show<boolean> = {
  * @deprecated
  */
 export const showString: Show<string> = {
-  show: (a) => JSON.stringify(a)
+  show: (a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -110,5 +100,5 @@ export const showString: Show<string> = {
  * @deprecated
  */
 export const showNumber: Show<number> = {
-  show: (a) => JSON.stringify(a)
+  show: (a) => { throw new Error("STUB"); }
 }

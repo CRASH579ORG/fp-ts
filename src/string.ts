@@ -24,7 +24,7 @@ import * as Sh from './Show'
  * @since 2.10.0
  */
 export const Eq: E.Eq<string> = {
-  equals: (first, second) => first === second
+  equals: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -39,7 +39,7 @@ export const Eq: E.Eq<string> = {
  * @since 2.10.0
  */
 export const Semigroup: S.Semigroup<string> = {
-  concat: (first, second) => first + second
+  concat: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -81,7 +81,7 @@ export const Monoid: M.Monoid<string> = {
  */
 export const Ord: O.Ord<string> = {
   equals: Eq.equals,
-  compare: (first, second) => (first < second ? -1 : first > second ? 1 : 0)
+  compare: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -94,7 +94,7 @@ export const Ord: O.Ord<string> = {
  * @since 2.10.0
  */
 export const Show: Sh.Show<string> = {
-  show: (s) => JSON.stringify(s)
+  show: (s) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -111,7 +111,7 @@ export const Show: Sh.Show<string> = {
  * @category refinements
  * @since 2.11.0
  */
-export const isString: Refinement<unknown, string> = (u: unknown): u is string => typeof u === 'string'
+export const isString: Refinement<unknown, string> = (u: unknown): u is string => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // combinators
@@ -151,7 +151,7 @@ export const toLowerCase = (s: string): string => s.toLowerCase()
 export const replace =
   (searchValue: string | RegExp, replaceValue: string) =>
   (s: string): string =>
-    s.replace(searchValue, replaceValue)
+    { throw new Error("STUB"); }
 
 /**
  * @example
@@ -198,7 +198,7 @@ export const trimRight = (s: string): string => s.trimRight()
 export const slice =
   (start: number, end: number) =>
   (s: string): string =>
-    s.slice(start, end)
+    { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // utils
@@ -229,7 +229,7 @@ export const isEmpty = (s: string): boolean => s.length === 0
  *
  * @since 2.10.0
  */
-export const size = (s: string): number => s.length
+export const size = (s: string): number => { throw new Error("STUB"); }
 
 /**
  * @example
@@ -244,8 +244,7 @@ export const size = (s: string): number => s.length
 export const split =
   (separator: string | RegExp) =>
   (s: string): ReadonlyNonEmptyArray<string> => {
-    const out = s.split(separator)
-    return isNonEmpty(out) ? out : [s]
+      throw new Error("STUB");
   }
 
 /**
@@ -261,7 +260,7 @@ export const split =
 export const includes =
   (searchString: string, position?: number) =>
   (s: string): boolean =>
-    s.includes(searchString, position)
+    { throw new Error("STUB"); }
 
 /**
  * @example
@@ -276,7 +275,7 @@ export const includes =
 export const startsWith =
   (searchString: string, position?: number) =>
   (s: string): boolean =>
-    s.startsWith(searchString, position)
+    { throw new Error("STUB"); }
 
 /**
  * @example
@@ -291,4 +290,4 @@ export const startsWith =
 export const endsWith =
   (searchString: string, position?: number) =>
   (s: string): boolean =>
-    s.endsWith(searchString, position)
+    { throw new Error("STUB"); }

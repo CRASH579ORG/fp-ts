@@ -353,11 +353,7 @@ export function ap<F, G>(
   G: Apply<G>
 ): <A>(fa: HKT<F, HKT<G, A>>) => <B>(fab: HKT<F, HKT<G, (a: A) => B>>) => HKT<F, HKT<G, B>> {
   return <A>(fa: HKT<F, HKT<G, A>>) =>
-    <B>(fab: HKT<F, HKT<G, (a: A) => B>>): HKT<F, HKT<G, B>> =>
-      F.ap(
-        F.map(fab, (gab) => (ga: HKT<G, A>) => G.ap(gab, ga)),
-        fa
-      )
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -381,11 +377,7 @@ export function apFirst<F extends URIS2, E>(
 export function apFirst<F extends URIS>(A: Apply1<F>): <B>(second: Kind<F, B>) => <A>(first: Kind<F, A>) => Kind<F, A>
 export function apFirst<F>(A: Apply<F>): <B>(second: HKT<F, B>) => <A>(first: HKT<F, A>) => HKT<F, A>
 export function apFirst<F>(A: Apply<F>): <B>(second: HKT<F, B>) => <A>(first: HKT<F, A>) => HKT<F, A> {
-  return (second) => (first) =>
-    A.ap(
-      A.map(first, (a) => () => a),
-      second
-    )
+    throw new Error("STUB");
 }
 
 /**
@@ -409,12 +401,7 @@ export function apSecond<F extends URIS2, E>(
 export function apSecond<F extends URIS>(A: Apply1<F>): <B>(second: Kind<F, B>) => <A>(first: Kind<F, A>) => Kind<F, B>
 export function apSecond<F>(A: Apply<F>): <B>(second: HKT<F, B>) => <A>(first: HKT<F, A>) => HKT<F, B>
 export function apSecond<F>(A: Apply<F>): <B>(second: HKT<F, B>) => <A>(first: HKT<F, A>) => HKT<F, B> {
-  return <B>(second: HKT<F, B>) =>
-    (first) =>
-      A.ap(
-        A.map(first, () => (b: B) => b),
-        second
-      )
+    throw new Error("STUB");
 }
 
 /**
@@ -469,11 +456,7 @@ export function apS<F>(
   fb: HKT<F, B>
 ) => (fa: HKT<F, A>) => HKT<F, { readonly [K in keyof A | N]: K extends keyof A ? A[K] : B }> {
   return <B>(name: string, fb: HKT<F, B>) =>
-    (fa) =>
-      F.ap(
-        F.map(fa, (a) => (b: B) => Object.assign({}, a, { [name]: b }) as any),
-        fb
-      )
+    { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -501,32 +484,21 @@ export function getApplySemigroup<F extends URIS2, E>(
 export function getApplySemigroup<F extends URIS>(F: Apply1<F>): <A>(S: Semigroup<A>) => Semigroup<Kind<F, A>>
 export function getApplySemigroup<F>(F: Apply<F>): <A>(S: Semigroup<A>) => Semigroup<HKT<F, A>>
 export function getApplySemigroup<F>(F: Apply<F>): <A>(S: Semigroup<A>) => Semigroup<HKT<F, A>> {
-  return <A>(S: Semigroup<A>) => ({
-    concat: (first: HKT<F, A>, second: HKT<F, A>) =>
-      F.ap(
-        F.map(first, (x: A) => (y: A) => S.concat(x, y)),
-        second
-      )
-  })
+  return <A>(S: Semigroup<A>) => { throw new Error("STUB"); }
 }
 
 function curried(f: Function, n: number, acc: ReadonlyArray<unknown>) {
   return function (x: unknown) {
-    const combined = Array(acc.length + 1)
-    for (let i = 0; i < acc.length; i++) {
-      combined[i] = acc[i]
-    }
-    combined[acc.length] = x
-    return n === 0 ? f.apply(null, combined) : curried(f, n - 1, combined)
+      throw new Error("STUB");
   }
 }
 
 const tupleConstructors: Record<number, (a: unknown) => any> = {
-  1: (a) => [a],
-  2: (a) => (b: any) => [a, b],
-  3: (a) => (b: any) => (c: any) => [a, b, c],
-  4: (a) => (b: any) => (c: any) => (d: any) => [a, b, c, d],
-  5: (a) => (b: any) => (c: any) => (d: any) => (e: any) => [a, b, c, d, e]
+  1: (a) => { throw new Error("STUB"); },
+  2: (a) => { throw new Error("STUB"); },
+  3: (a) => { throw new Error("STUB"); },
+  4: (a) => { throw new Error("STUB"); },
+  5: (a) => { throw new Error("STUB"); }
 }
 
 function getTupleConstructor(len: number): (a: unknown) => any {
@@ -587,13 +559,7 @@ export function sequenceT<F>(
 ) => HKT<F, { [K in keyof T]: [T[K]] extends [HKT<F, infer A>] ? A : never }>
 export function sequenceT<F>(F: Apply<F>): any {
   return <A>(...args: Array<HKT<F, A>>) => {
-    const len = args.length
-    const f = getTupleConstructor(len)
-    let fas = F.map(args[0], f)
-    for (let i = 1; i < len; i++) {
-      fas = F.ap(fas, args[i])
-    }
-    return fas
+      throw new Error("STUB");
   }
 }
 
@@ -603,35 +569,20 @@ function getRecordConstructor(keys: ReadonlyArray<string>) {
   const len = keys.length
   switch (len) {
     case 1:
-      return (a: any) => ({ [keys[0]]: a })
+      return (a: any) => { throw new Error("STUB"); }
     case 2:
-      return (a: any) => (b: any) => ({ [keys[0]]: a, [keys[1]]: b })
+      return (a: any) => { throw new Error("STUB"); }
     case 3:
-      return (a: any) => (b: any) => (c: any) => ({ [keys[0]]: a, [keys[1]]: b, [keys[2]]: c })
+      return (a: any) => { throw new Error("STUB"); }
     case 4:
-      return (a: any) => (b: any) => (c: any) => (d: any) => ({
-        [keys[0]]: a,
-        [keys[1]]: b,
-        [keys[2]]: c,
-        [keys[3]]: d
-      })
+      return (a: any) => { throw new Error("STUB"); }
     case 5:
-      return (a: any) => (b: any) => (c: any) => (d: any) => (e: any) => ({
-        [keys[0]]: a,
-        [keys[1]]: b,
-        [keys[2]]: c,
-        [keys[3]]: d,
-        [keys[4]]: e
-      })
+      return (a: any) => { throw new Error("STUB"); }
     default:
       return curried(
         (...args: ReadonlyArray<unknown>) => {
-          const r: Record<string, unknown> = {}
-          for (let i = 0; i < len; i++) {
-            r[keys[i]] = args[i]
-          }
-          return r
-        },
+              throw new Error("STUB");
+          },
         len - 1,
         []
       )
@@ -701,13 +652,6 @@ export function sequenceS<F>(
 ) => HKT<F, { [K in keyof NER]: [NER[K]] extends [HKT<F, infer A>] ? A : never }>
 export function sequenceS<F>(F: Apply<F>): (r: Record<string, HKT<F, any>>) => HKT<F, Record<string, any>> {
   return (r) => {
-    const keys = Object.keys(r)
-    const len = keys.length
-    const f = getRecordConstructor(keys)
-    let fr = F.map(r[keys[0]], f)
-    for (let i = 1; i < len; i++) {
-      fr = F.ap(fr, r[keys[i]])
-    }
-    return fr
+      throw new Error("STUB");
   }
 }

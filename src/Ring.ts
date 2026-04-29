@@ -46,11 +46,11 @@ export interface Ring<A> extends Semiring<A> {
  */
 export const tuple = <A extends ReadonlyArray<unknown>>(...rings: { [K in keyof A]: Ring<A[K]> }): Ring<Readonly<A>> =>
   ({
-    add: (x: any, y: any) => rings.map((R, i) => R.add(x[i], y[i])),
-    zero: rings.map((R) => R.zero),
-    mul: (x: any, y: any) => rings.map((R, i) => R.mul(x[i], y[i])),
-    one: rings.map((R) => R.one),
-    sub: (x: any, y: any) => rings.map((R, i) => R.sub(x[i], y[i]))
+    add: (x: any, y: any) => { throw new Error("STUB"); },
+    zero: rings.map((R) => { throw new Error("STUB"); }),
+    mul: (x: any, y: any) => { throw new Error("STUB"); },
+    one: rings.map((R) => { throw new Error("STUB"); }),
+    sub: (x: any, y: any) => { throw new Error("STUB"); }
   } as any)
 
 // -------------------------------------------------------------------------------------
@@ -64,8 +64,7 @@ export const tuple = <A extends ReadonlyArray<unknown>>(...rings: { [K in keyof 
  */
 export const negate =
   <A>(R: Ring<A>) =>
-  (a: A): A =>
-    R.sub(R.zero, a)
+  { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // deprecated

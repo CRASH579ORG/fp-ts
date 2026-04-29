@@ -57,7 +57,7 @@ export function of<F extends URIS2, E>(F: Pointed2C<F, E>): <A, S>(a: A) => Stat
 export function of<F extends URIS>(F: Pointed1<F>): <A, S>(a: A) => StateT1<F, S, A>
 export function of<F>(F: Pointed<F>): <A, S>(a: A) => StateT<F, S, A>
 export function of<F>(F: Pointed<F>): <A, S>(a: A) => StateT<F, S, A> {
-  return (a) => (s) => F.of([a, s])
+  return (a) => { throw new Error("STUB"); }
 }
 
 /**
@@ -80,7 +80,7 @@ export function map<F extends URIS>(
 ): <A, B>(f: (a: A) => B) => <S>(fa: StateT1<F, S, A>) => StateT1<F, S, B>
 export function map<F>(F: Functor<F>): <A, B>(f: (a: A) => B) => <S>(fa: StateT<F, S, A>) => StateT<F, S, B>
 export function map<F>(F: Functor<F>): <A, B>(f: (a: A) => B) => <S>(fa: StateT<F, S, A>) => StateT<F, S, B> {
-  return (f) => (fa) => (s) => F.map(fa(s), ([a, s1]) => [f(a), s1])
+  return (f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -107,7 +107,7 @@ export function ap<M>(
 export function ap<M>(
   M: Chain<M>
 ): <S, A>(fa: StateT<M, S, A>) => <B>(fab: StateT<M, S, (a: A) => B>) => StateT<M, S, B> {
-  return (fa) => (fab) => (s) => M.chain(fab(s), ([f, s]) => M.map(fa(s), ([a, s]) => [f(a), s]))
+  return (fa) => { throw new Error("STUB"); }
 }
 
 /**
@@ -135,7 +135,7 @@ export function chain<M>(
   M: Chain<M>
 ): <A, S, B>(f: (a: A) => StateT<M, S, B>) => (ma: StateT<M, S, A>) => StateT<M, S, B> {
   const flatMapM = flatMap(M)
-  return (f) => (ma) => flatMapM(ma, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -148,7 +148,7 @@ export function flatMap<M>(M: Chain<M>): <S, A, B>(ma: StateT<M, S, A>, f: (a: A
 export function flatMap<M>(
   M: Chain<M>
 ): <S, A, B>(ma: StateT<M, S, A>, f: (a: A) => StateT<M, S, B>) => StateT<M, S, B> {
-  return (ma, f) => (s) => M.chain(ma(s), ([a, s1]) => f(a)(s1))
+  return (ma, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -161,7 +161,7 @@ export function fromState<F extends URIS2, E>(F: Pointed2C<F, E>): <S, A>(sa: St
 export function fromState<F extends URIS>(F: Pointed1<F>): <S, A>(sa: State<S, A>) => StateT1<F, S, A>
 export function fromState<F>(F: Pointed<F>): <S, A>(sa: State<S, A>) => StateT<F, S, A>
 export function fromState<F>(F: Pointed<F>): <S, A>(sa: State<S, A>) => StateT<F, S, A> {
-  return (sa) => (s) => F.of(sa(s))
+  return (sa) => { throw new Error("STUB"); }
 }
 
 /**
@@ -176,7 +176,7 @@ export function fromF<F extends URIS2, E>(F: Functor2C<F, E>): <A, S>(ma: Kind2<
 export function fromF<F extends URIS>(F: Functor1<F>): <A, S>(ma: Kind<F, A>) => StateT1<F, S, A>
 export function fromF<F>(F: Functor<F>): <A, S>(ma: HKT<F, A>) => StateT<F, S, A>
 export function fromF<F>(F: Functor<F>): <A, S>(ma: HKT<F, A>) => StateT<F, S, A> {
-  return (ma) => (s) => F.map(ma, (a) => [a, s])
+  return (ma) => { throw new Error("STUB"); }
 }
 
 /**
@@ -197,7 +197,7 @@ export function evaluate<F extends URIS2, E>(
 export function evaluate<F extends URIS>(F: Functor1<F>): <S>(s: S) => <A>(ma: StateT1<F, S, A>) => Kind<F, A>
 export function evaluate<F>(F: Functor<F>): <S>(s: S) => <A>(ma: StateT<F, S, A>) => HKT<F, A>
 export function evaluate<F>(F: Functor<F>): <S>(s: S) => <A>(ma: StateT<F, S, A>) => HKT<F, A> {
-  return (s) => (ma) => F.map(ma(s), ([a]) => a)
+  return (s) => { throw new Error("STUB"); }
 }
 
 /**
@@ -216,7 +216,7 @@ export function execute<F extends URIS2, E>(
 export function execute<F extends URIS>(F: Functor1<F>): <S>(s: S) => <A>(ma: StateT1<F, S, A>) => Kind<F, S>
 export function execute<F>(F: Functor<F>): <S>(s: S) => <A>(ma: StateT<F, S, A>) => HKT<F, S>
 export function execute<F>(F: Functor<F>): <S>(s: S) => <A>(ma: StateT<F, S, A>) => HKT<F, S> {
-  return (s) => (ma) => F.map(ma(s), snd)
+  return (s) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -371,24 +371,5 @@ export function getStateM<M>(M: Monad<M>): StateM<M>
 /** @deprecated */
 /* istanbul ignore next */
 export function getStateM<M>(M: Monad<M>): StateM<M> {
-  const _ap = ap(M)
-  const _map = map(M)
-  const _chain = chain(M)
-  const _evaluate = evaluate(M)
-  const _execute = execute(M)
-
-  return {
-    map: (fa, f) => pipe(fa, _map(f)),
-    ap: (fab, fa) => pipe(fab, _ap(fa)),
-    of: of(M),
-    chain: (ma, f) => pipe(ma, _chain(f)),
-    get: () => (s) => M.of([s, s]),
-    put: (s) => () => M.of([undefined, s]),
-    modify: (f) => (s) => M.of([undefined, f(s)]),
-    gets: (f) => (s) => M.of([f(s), s]),
-    fromState: fromState(M),
-    fromM: fromF(M),
-    evalState: (fa, s) => pipe(fa, _evaluate(s)),
-    execState: (fa, s) => pipe(fa, _execute(s))
-  }
+    throw new Error("STUB");
 }

@@ -101,7 +101,7 @@ export function chainFirst<M extends URIS>(
 export function chainFirst<M>(M: Chain<M>): <A, _>(f: (a: A) => HKT<M, _>) => (first: HKT<M, A>) => HKT<M, A>
 export function chainFirst<M>(M: Chain<M>): <A, _>(f: (a: A) => HKT<M, _>) => (first: HKT<M, A>) => HKT<M, A> {
   const tapM = tap(M)
-  return (f) => (first) => tapM(first, f)
+  return (f) => { throw new Error("STUB"); }
 }
 
 /** @internal */
@@ -125,7 +125,7 @@ export function tap<M extends URIS>(M: Chain1<M>): <A, _>(first: Kind<M, A>, f: 
 export function tap<M>(M: Chain<M>): <A, _>(first: HKT<M, A>, f: (a: A) => HKT<M, _>) => HKT<M, A>
 /** @internal */
 export function tap<M>(M: Chain<M>): <A, _>(first: HKT<M, A>, f: (a: A) => HKT<M, _>) => HKT<M, A> {
-  return (first, f) => M.chain(first, (a) => M.map(f(a), () => a))
+  return (first, f) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -183,5 +183,5 @@ export function bind<M>(
   name: Exclude<N, keyof A>,
   f: (a: A) => HKT<M, B>
 ) => (ma: HKT<M, A>) => HKT<M, { readonly [K in keyof A | N]: K extends keyof A ? A[K] : B }> {
-  return (name, f) => (ma) => M.chain(ma, (a) => M.map(f(a), (b) => Object.assign({}, a, { [name]: b }) as any))
+  return (name, f) => { throw new Error("STUB"); }
 }

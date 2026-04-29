@@ -111,10 +111,7 @@ export function getApplicativeMonoid<F extends URIS>(F: Applicative1<F>): <A>(M:
 export function getApplicativeMonoid<F>(F: Applicative<F>): <A>(M: Monoid<A>) => Monoid<HKT<F, A>>
 export function getApplicativeMonoid<F>(F: Applicative<F>): <A>(M: Monoid<A>) => Monoid<HKT<F, A>> {
   const f = getApplySemigroup(F)
-  return <A>(M: Monoid<A>) => ({
-    concat: f(M).concat,
-    empty: F.of(M.empty)
-  })
+  return <A>(M: Monoid<A>) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -307,7 +304,7 @@ export function getApplicativeComposition<F, G>(F: Applicative<F>, G: Applicativ
   const _ap = ap(F, G)
   return {
     map,
-    of: (a) => F.of(G.of(a)),
-    ap: (fgab, fga) => pipe(fgab, _ap(fga))
+    of: (a) => { throw new Error("STUB"); },
+    ap: (fgab, fga) => { throw new Error("STUB"); }
   }
 }

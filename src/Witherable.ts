@@ -567,8 +567,7 @@ export function wiltDefault<W>(T: Traversable<W>, C: Compactable<W>): Witherable
   return <F>(
     F: Applicative<F>
   ): (<A, B, C>(wa: HKT<W, A>, f: (a: A) => HKT<F, Either<B, C>>) => HKT<F, Separated<HKT<W, B>, HKT<W, C>>>) => {
-    const traverseF = T.traverse(F)
-    return (wa, f) => F.map(traverseF(wa, f), C.separate)
+      throw new Error("STUB");
   }
 }
 
@@ -590,8 +589,7 @@ export function witherDefault<W extends URIS>(T: Traversable1<W>, C: Compactable
 export function witherDefault<W>(T: Traversable<W>, C: Compactable<W>): Witherable<W>['wither']
 export function witherDefault<W>(T: Traversable<W>, C: Compactable<W>): Witherable<W>['wither'] {
   return <F>(F: Applicative<F>): (<A, B>(wa: HKT<W, A>, f: (a: A) => HKT<F, Option<B>>) => HKT<F, HKT<W, B>>) => {
-    const traverseF = T.traverse(F)
-    return (wa, f) => F.map(traverseF(wa, f), C.compact)
+      throw new Error("STUB");
   }
 }
 
@@ -635,8 +633,5 @@ export function filterE<G>(
 export function filterE<G>(
   W: Witherable<G>
 ): <F>(F: Applicative<F>) => <A>(predicate: (a: A) => HKT<F, boolean>) => (ga: HKT<G, A>) => HKT<F, HKT<G, A>> {
-  return (F) => {
-    const witherF = W.wither(F)
-    return (predicate) => (ga) => witherF(ga, (a) => F.map(predicate(a), (b) => (b ? _.some(a) : _.none)))
-  }
+    throw new Error("STUB");
 }

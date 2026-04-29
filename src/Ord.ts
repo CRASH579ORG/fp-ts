@@ -39,7 +39,7 @@ export interface Ord<A> extends Eq<A> {
 export const equalsDefault =
   <A>(compare: Ord<A>['compare']): Eq<A>['equals'] =>
   (first, second) =>
-    first === second || compare(first, second) === 0
+    { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // constructors
@@ -51,7 +51,7 @@ export const equalsDefault =
  */
 export const fromCompare = <A>(compare: Ord<A>['compare']): Ord<A> => ({
   equals: equalsDefault(compare),
-  compare: (first, second) => (first === second ? 0 : compare(first, second))
+  compare: (first, second) => { throw new Error("STUB"); }
 })
 
 // -------------------------------------------------------------------------------------
@@ -76,23 +76,16 @@ export const fromCompare = <A>(compare: Ord<A>['compare']): Ord<A> => ({
  */
 export const tuple = <A extends ReadonlyArray<unknown>>(...ords: { [K in keyof A]: Ord<A[K]> }): Ord<Readonly<A>> =>
   fromCompare((first, second) => {
-    let i = 0
-    for (; i < ords.length - 1; i++) {
-      const r = ords[i].compare(first[i], second[i])
-      if (r !== 0) {
-        return r
-      }
-    }
-    return ords[i].compare(first[i], second[i])
+      throw new Error("STUB");
   })
 
 /**
  * @since 2.10.0
  */
-export const reverse = <A>(O: Ord<A>): Ord<A> => fromCompare((first, second) => O.compare(second, first))
+export const reverse = <A>(O: Ord<A>): Ord<A> => fromCompare((first, second) => { throw new Error("STUB"); })
 
 /* istanbul ignore next */
-const contramap_: <A, B>(fa: Ord<A>, f: (b: B) => A) => Ord<B> = (fa, f) => pipe(fa, contramap(f))
+const contramap_: <A, B>(fa: Ord<A>, f: (b: B) => A) => Ord<B> = (fa, f) => { throw new Error("STUB"); }
 
 /**
  * A typical use case for `contramap` would be like, given some `User` type, to construct an `Ord<User>`.
@@ -138,7 +131,7 @@ const contramap_: <A, B>(fa: Ord<A>, f: (b: B) => A) => Ord<B> = (fa, f) => pipe
  * @since 2.0.0
  */
 export const contramap: <A, B>(f: (b: B) => A) => (fa: Ord<A>) => Ord<B> = (f) => (fa) =>
-  fromCompare((first, second) => fa.compare(f(first), f(second)))
+  { throw new Error("STUB"); }
 
 /**
  * @category type lambdas
@@ -210,10 +203,7 @@ declare module './HKT' {
  */
 export const getSemigroup = <A = never>(): Semigroup<Ord<A>> => ({
   concat: (first, second) =>
-    fromCompare((a, b) => {
-      const ox = first.compare(a, b)
-      return ox !== 0 ? ox : second.compare(a, b)
-    })
+    { throw new Error("STUB"); }
 })
 
 /**
@@ -285,7 +275,7 @@ export const getSemigroup = <A = never>(): Semigroup<Ord<A>> => ({
  */
 export const getMonoid = <A = never>(): Monoid<Ord<A>> => ({
   concat: getSemigroup<A>().concat,
-  empty: fromCompare(() => 0)
+  empty: fromCompare(() => { throw new Error("STUB"); })
 })
 
 /**
@@ -315,8 +305,7 @@ export const trivial: Ord<unknown> = {
 export const equals =
   <A>(O: Ord<A>) =>
   (second: A) =>
-  (first: A): boolean =>
-    first === second || O.compare(first, second) === 0
+  { throw new Error("STUB"); }
 
 // TODO: curry in v3
 /**
@@ -327,7 +316,7 @@ export const equals =
 export const lt =
   <A>(O: Ord<A>) =>
   (first: A, second: A): boolean =>
-    O.compare(first, second) === -1
+    { throw new Error("STUB"); }
 
 // TODO: curry in v3
 /**
@@ -338,7 +327,7 @@ export const lt =
 export const gt =
   <A>(O: Ord<A>) =>
   (first: A, second: A): boolean =>
-    O.compare(first, second) === 1
+    { throw new Error("STUB"); }
 
 // TODO: curry in v3
 /**
@@ -348,8 +337,7 @@ export const gt =
  */
 export const leq =
   <A>(O: Ord<A>) =>
-  (first: A, second: A): boolean =>
-    O.compare(first, second) !== 1
+  { throw new Error("STUB"); }
 
 // TODO: curry in v3
 /**
@@ -359,8 +347,7 @@ export const leq =
  */
 export const geq =
   <A>(O: Ord<A>) =>
-  (first: A, second: A): boolean =>
-    O.compare(first, second) !== -1
+  { throw new Error("STUB"); }
 
 // TODO: curry in v3
 /**
@@ -371,7 +358,7 @@ export const geq =
 export const min =
   <A>(O: Ord<A>) =>
   (first: A, second: A): A =>
-    first === second || O.compare(first, second) < 1 ? first : second
+    { throw new Error("STUB"); }
 
 // TODO: curry in v3
 /**
@@ -382,7 +369,7 @@ export const min =
 export const max =
   <A>(O: Ord<A>) =>
   (first: A, second: A): A =>
-    first === second || O.compare(first, second) > -1 ? first : second
+    { throw new Error("STUB"); }
 
 /**
  * Clamp a value between a minimum and a maximum
@@ -392,7 +379,7 @@ export const max =
 export const clamp = <A>(O: Ord<A>): ((low: A, hi: A) => (a: A) => A) => {
   const minO = min(O)
   const maxO = max(O)
-  return (low, hi) => (a) => maxO(minO(a, hi), low)
+  return (low, hi) => { throw new Error("STUB"); }
 }
 
 /**
@@ -401,9 +388,7 @@ export const clamp = <A>(O: Ord<A>): ((low: A, hi: A) => (a: A) => A) => {
  * @since 2.0.0
  */
 export const between = <A>(O: Ord<A>): ((low: A, hi: A) => (a: A) => boolean) => {
-  const ltO = lt(O)
-  const gtO = gt(O)
-  return (low, hi) => (a) => ltO(a, low) || gtO(a, hi) ? false : true
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -486,5 +471,5 @@ export const ordNumber: Ord<number> = strictOrd
 export const ordDate: Ord<Date> = /*#__PURE__*/ pipe(
   ordNumber,
   /*#__PURE__*/
-  contramap((date) => date.valueOf())
+  contramap((date) => { throw new Error("STUB"); })
 )

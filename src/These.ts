@@ -138,16 +138,7 @@ export function both<E, A>(left: E, right: A): These<E, A> {
  */
 export const matchW =
   <E, B, A, C, D>(onLeft: (e: E) => B, onRight: (a: A) => C, onBoth: (e: E, a: A) => D) =>
-  (fa: These<E, A>): B | C | D => {
-    switch (fa._tag) {
-      case 'Left':
-        return onLeft(fa.left)
-      case 'Right':
-        return onRight(fa.right)
-      case 'Both':
-        return onBoth(fa.left, fa.right)
-    }
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Alias of [`matchW`](#matchw).
@@ -178,20 +169,14 @@ export const fold = match
 /**
  * @since 2.4.0
  */
-export const swap: <E, A>(fa: These<E, A>) => These<A, E> = match(right, left, (e, a) => both(a, e))
+export const swap: <E, A>(fa: These<E, A>) => These<A, E> = match(right, left, (e, a) => { throw new Error("STUB"); })
 
 /**
  * @category instances
  * @since 2.0.0
  */
 export function getShow<E, A>(SE: Show<E>, SA: Show<A>): Show<These<E, A>> {
-  return {
-    show: match(
-      (l) => `left(${SE.show(l)})`,
-      (a) => `right(${SA.show(a)})`,
-      (l, a) => `both(${SE.show(l)}, ${SA.show(a)})`
-    )
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -200,11 +185,7 @@ export function getShow<E, A>(SE: Show<E>, SA: Show<A>): Show<These<E, A>> {
  */
 export function getEq<E, A>(EE: Eq<E>, EA: Eq<A>): Eq<These<E, A>> {
   return fromEquals((x, y) =>
-    isLeft(x)
-      ? isLeft(y) && EE.equals(x.left, y.left)
-      : isRight(x)
-      ? isRight(y) && EA.equals(x.right, y.right)
-      : isBoth(y) && EE.equals(x.left, y.left) && EA.equals(x.right, y.right)
+    { throw new Error("STUB"); }
   )
 }
 
@@ -215,23 +196,7 @@ export function getEq<E, A>(EE: Eq<E>, EA: Eq<A>): Eq<These<E, A>> {
 export function getSemigroup<E, A>(SE: Semigroup<E>, SA: Semigroup<A>): Semigroup<These<E, A>> {
   return {
     concat: (x, y) =>
-      isLeft(x)
-        ? isLeft(y)
-          ? left(SE.concat(x.left, y.left))
-          : isRight(y)
-          ? both(x.left, y.right)
-          : both(SE.concat(x.left, y.left), y.right)
-        : isRight(x)
-        ? isLeft(y)
-          ? both(y.left, x.right)
-          : isRight(y)
-          ? right(SA.concat(x.right, y.right))
-          : both(y.left, SA.concat(x.right, y.right))
-        : isLeft(y)
-        ? both(SE.concat(x.left, y.left), x.right)
-        : isRight(y)
-        ? both(x.left, SA.concat(x.right, y.right))
-        : both(SE.concat(x.left, y.left), SA.concat(x.right, y.right))
+      { throw new Error("STUB"); }
   }
 }
 
@@ -244,23 +209,7 @@ export const getApply = <E>(S: Semigroup<E>): Apply2C<URI, E> => ({
   _E: undefined as any,
   map: _map,
   ap: (fab, fa) =>
-    isLeft(fab)
-      ? isLeft(fa)
-        ? left(S.concat(fab.left, fa.left))
-        : isRight(fa)
-        ? left(fab.left)
-        : left(S.concat(fab.left, fa.left))
-      : isRight(fab)
-      ? isLeft(fa)
-        ? left(fa.left)
-        : isRight(fa)
-        ? right(fab.right(fa.right))
-        : both(fa.left, fab.right(fa.right))
-      : isLeft(fa)
-      ? left(S.concat(fab.left, fa.left))
-      : isRight(fa)
-      ? both(fab.left, fab.right(fa.right))
-      : both(S.concat(fab.left, fa.left), fab.right(fa.right))
+    { throw new Error("STUB"); }
 })
 
 /**
@@ -268,14 +217,7 @@ export const getApply = <E>(S: Semigroup<E>): Apply2C<URI, E> => ({
  * @since 2.7.0
  */
 export function getApplicative<E>(S: Semigroup<E>): Applicative2C<URI, E> {
-  const A = getApply(S)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: A.ap,
-    of
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -314,16 +256,7 @@ export function getChain<E>(S: Semigroup<E>): Chain2C<URI, E> {
  * @since 2.0.0
  */
 export function getMonad<E>(S: Semigroup<E>): Monad2C<URI, E> & MonadThrow2C<URI, E> {
-  const C = getChain(S)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    of,
-    ap: C.ap,
-    chain: C.chain,
-    throwError: left
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -375,7 +308,7 @@ export function getRight<E, A>(fa: These<E, A>): Option<A> {
  * @since 2.0.0
  */
 export function leftOrBoth<E>(e: E): <A>(ma: Option<A>) => These<E, A> {
-  return (ma) => (_.isNone(ma) ? left(e) : both(e, ma.value))
+    throw new Error("STUB");
 }
 
 // TODO: make lazy in v3
@@ -391,7 +324,7 @@ export function leftOrBoth<E>(e: E): <A>(ma: Option<A>) => These<E, A> {
  * @since 2.0.0
  */
 export function rightOrBoth<A>(a: A): <E>(me: Option<E>) => These<E, A> {
-  return (me) => (_.isNone(me) ? right(a) : both(me.value, a))
+    throw new Error("STUB");
 }
 
 /**
@@ -409,7 +342,7 @@ export function rightOrBoth<A>(a: A): <E>(me: Option<E>) => These<E, A> {
  * @since 2.0.0
  */
 export function getLeftOnly<E, A>(fa: These<E, A>): Option<E> {
-  return isLeft(fa) ? _.some(fa.left) : _.none
+    throw new Error("STUB");
 }
 
 /**
@@ -427,7 +360,7 @@ export function getLeftOnly<E, A>(fa: These<E, A>): Option<E> {
  * @since 2.0.0
  */
 export function getRightOnly<E, A>(fa: These<E, A>): Option<A> {
-  return isRight(fa) ? _.some(fa.right) : _.none
+    throw new Error("STUB");
 }
 
 /**
@@ -446,13 +379,7 @@ export function getRightOnly<E, A>(fa: These<E, A>): Option<A> {
  * @since 2.0.0
  */
 export const fromOptions = <E, A>(fe: Option<E>, fa: Option<A>): Option<These<E, A>> =>
-  _.isNone(fe)
-    ? _.isNone(fa)
-      ? _.none
-      : _.some(right(fa.value))
-    : _.isNone(fa)
-    ? _.some(left(fe.value))
-    : _.some(both(fe.value, fa.value))
+  { throw new Error("STUB"); }
 
 const _map: Functor2<URI>['map'] = (fa, f) => pipe(fa, map(f))
 /* istanbul ignore next */
@@ -464,7 +391,7 @@ const _reduce: Foldable2<URI>['reduce'] = (fa, b, f) => pipe(fa, reduce(b, f))
 /* istanbul ignore next */
 const _foldMap: Foldable2<URI>['foldMap'] = (M) => {
   const foldMapM = foldMap(M)
-  return (fa, f) => pipe(fa, foldMapM(f))
+  return (fa, f) => { throw new Error("STUB"); }
 }
 /* istanbul ignore next */
 const _reduceRight: Foldable2<URI>['reduceRight'] = (fa, b, f) => pipe(fa, reduceRight(b, f))
@@ -473,7 +400,7 @@ const _traverse = <F>(
   F: Applicative<F>
 ): (<E, A, B>(ta: These<E, A>, f: (a: A) => HKT<F, B>) => HKT<F, These<E, B>>) => {
   const traverseF = traverse(F)
-  return (ta, f) => pipe(ta, traverseF(f))
+  return (ta, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -483,7 +410,7 @@ const _traverse = <F>(
  * @since 2.0.0
  */
 export const bimap: <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (fa: These<E, A>) => These<G, B> = (f, g) => (fa) =>
-  isLeft(fa) ? left(f(fa.left)) : isRight(fa) ? right(g(fa.right)) : both(f(fa.left), g(fa.right))
+  { throw new Error("STUB"); }
 
 /**
  * Map a function over the first type argument of a bifunctor.
@@ -492,7 +419,7 @@ export const bimap: <E, G, A, B>(f: (e: E) => G, g: (a: A) => B) => (fa: These<E
  * @since 2.0.0
  */
 export const mapLeft: <E, G>(f: (e: E) => G) => <A>(fa: These<E, A>) => These<G, A> = (f) => (fa) =>
-  isLeft(fa) ? left(f(fa.left)) : isBoth(fa) ? both(f(fa.left), fa.right) : fa
+  { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -502,28 +429,27 @@ export const mapLeft: <E, G>(f: (e: E) => G) => <A>(fa: These<E, A>) => These<G,
  * @since 2.0.0
  */
 export const map: <A, B>(f: (a: A) => B) => <E>(fa: These<E, A>) => These<E, B> = (f) => (fa) =>
-  isLeft(fa) ? fa : isRight(fa) ? right(f(fa.right)) : both(fa.left, f(fa.right))
+  { throw new Error("STUB"); }
 
 /**
  * @category folding
  * @since 2.0.0
  */
 export const reduce: <A, B>(b: B, f: (b: B, a: A) => B) => <E>(fa: These<E, A>) => B = (b, f) => (fa) =>
-  isLeft(fa) ? b : f(b, fa.right)
+  { throw new Error("STUB"); }
 
 /**
  * @category folding
  * @since 2.0.0
  */
-export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => <E>(fa: These<E, A>) => M = (M) => (f) => (fa) =>
-  isLeft(fa) ? M.empty : f(fa.right)
+export const foldMap: <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => <E>(fa: These<E, A>) => M = (M) => (f) => { throw new Error("STUB"); }
 
 /**
  * @category folding
  * @since 2.0.0
  */
 export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => <E>(fa: These<E, A>) => B = (b, f) => (fa) =>
-  isLeft(fa) ? b : f(fa.right, b)
+  { throw new Error("STUB"); }
 
 /**
  * @category traversing
@@ -532,8 +458,7 @@ export const reduceRight: <A, B>(b: B, f: (a: A, b: B) => B) => <E>(fa: These<E,
 export const traverse: PipeableTraverse2<URI> =
   <F>(F: Applicative<F>): (<A, B>(f: (a: A) => HKT<F, B>) => <E>(ta: These<E, A>) => HKT<F, These<E, B>>) =>
   (f) =>
-  (ta) =>
-    isLeft(ta) ? F.of(ta) : isRight(ta) ? F.map(f(ta.right), right) : F.map(f(ta.right), (b) => both(ta.left, b))
+  { throw new Error("STUB"); }
 
 /**
  * @category traversing
@@ -542,7 +467,7 @@ export const traverse: PipeableTraverse2<URI> =
 export const sequence: Traversable2<URI>['sequence'] =
   <F>(F: Applicative<F>) =>
   <E, A>(ta: These<E, HKT<F, A>>): HKT<F, These<E, A>> => {
-    return isLeft(ta) ? F.of(ta) : isRight(ta) ? F.map(ta.right, right) : F.map(ta.right, (b) => both(ta.left, b))
+      throw new Error("STUB");
   }
 
 /**
@@ -682,8 +607,7 @@ export const fromOptionK: <E>(
 export const elem =
   <A>(E: Eq<A>) =>
   (a: A) =>
-  <E>(ma: These<E, A>): boolean =>
-    isLeft(ma) ? false : E.equals(a, ma.right)
+  { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
@@ -691,7 +615,7 @@ export const elem =
 export const exists =
   <A>(predicate: Predicate<A>) =>
   (ma: These<unknown, A>): boolean =>
-    isLeft(ma) ? false : predicate(ma.right)
+    { throw new Error("STUB"); }
 
 /**
  * @example
@@ -707,7 +631,7 @@ export const exists =
 export const toTuple2 =
   <E, A>(e: LazyArg<E>, a: LazyArg<A>) =>
   (fa: These<E, A>): readonly [E, A] =>
-    isLeft(fa) ? [fa.left, a()] : isRight(fa) ? [e(), fa.right] : [fa.left, fa.right]
+    { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // deprecated
@@ -721,10 +645,7 @@ export const toTuple2 =
  * @deprecated
  */
 export const toTuple = <E, A>(e: E, a: A): ((fa: These<E, A>) => [E, A]) =>
-  toTuple2(
-    () => e,
-    () => a
-  ) as any
+  { throw new Error("STUB"); }
 
 /**
  * @since 2.11.0
@@ -744,28 +665,7 @@ export const ApT: These<never, readonly []> = /*#__PURE__*/ of(_.emptyReadonlyAr
 export const traverseReadonlyNonEmptyArrayWithIndex =
   <E>(S: Semigroup<E>) =>
   <A, B>(f: (index: number, a: A) => These<E, B>) =>
-  (as: ReadonlyNonEmptyArray<A>): These<E, ReadonlyNonEmptyArray<B>> => {
-    let e: Option<E> = _.none
-    const t = f(0, _.head(as))
-    if (isLeft(t)) {
-      return t
-    }
-    if (isBoth(t)) {
-      e = _.some(t.left)
-    }
-    const out: NonEmptyArray<B> = [t.right]
-    for (let i = 1; i < as.length; i++) {
-      const t = f(i, as[i])
-      if (isLeft(t)) {
-        return t
-      }
-      if (isBoth(t)) {
-        e = _.isNone(e) ? _.some(t.left) : _.some(S.concat(e.value, t.left))
-      }
-      out.push(t.right)
-    }
-    return _.isNone(e) ? right(out) : both(e.value, out)
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(getApplicative(S))`.
@@ -776,8 +676,7 @@ export const traverseReadonlyNonEmptyArrayWithIndex =
 export const traverseReadonlyArrayWithIndex =
   <E>(S: Semigroup<E>) =>
   <A, B>(f: (index: number, a: A) => These<E, B>): ((as: ReadonlyArray<A>) => These<E, ReadonlyArray<B>>) => {
-    const g = traverseReadonlyNonEmptyArrayWithIndex(S)(f)
-    return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+      throw new Error("STUB");
   }
 
 // -------------------------------------------------------------------------------------

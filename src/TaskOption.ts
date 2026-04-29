@@ -200,11 +200,7 @@ export const fromNullable: <A>(a: A) => TaskOption<NonNullable<A>> = /*#__PURE__
 export const tryCatch =
   <A>(f: LazyArg<Promise<A>>): TaskOption<A> =>
   async () => {
-    try {
-      return await f().then(_.some)
-    } catch (reason) {
-      return _.none
-    }
+      throw new Error("STUB");
   }
 
 /**
@@ -215,8 +211,7 @@ export const tryCatch =
  */
 export const tryCatchK =
   <A extends ReadonlyArray<unknown>, B>(f: (...a: A) => Promise<B>): ((...a: A) => TaskOption<B>) =>
-  (...a) =>
-    tryCatch(() => f(...a))
+  { throw new Error("STUB"); }
 
 /**
  * @category lifting
@@ -414,7 +409,7 @@ export const partitionMap: <A, B, C>(
 const _map: Functor1<URI>['map'] = (fa, f) => pipe(fa, map(f))
 const _ap: Apply1<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
 /* istanbul ignore next */
-const _alt: Alt1<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt1<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 /* istanbul ignore next */
 const _filter: Filterable1<URI>['filter'] = <A>(fa: TaskOption<A>, predicate: Predicate<A>) =>
   pipe(fa, filter(predicate))
@@ -526,7 +521,7 @@ export const ApplicativePar: Applicative1<URI> = {
   of
 }
 
-const _apSeq: Apply1<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => pipe(fa, map(f)))
+const _apSeq: Apply1<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
 
 /**
  * Runs computations sequentially.
@@ -939,7 +934,7 @@ export const traverseReadonlyArrayWithIndex = <A, B>(
   f: (index: number, a: A) => TaskOption<B>
 ): ((as: ReadonlyArray<A>) => TaskOption<ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -951,22 +946,7 @@ export const traverseReadonlyArrayWithIndex = <A, B>(
 export const traverseReadonlyNonEmptyArrayWithIndexSeq =
   <A, B>(f: (index: number, a: A) => TaskOption<B>) =>
   (as: ReadonlyNonEmptyArray<A>): TaskOption<ReadonlyNonEmptyArray<B>> =>
-  () =>
-    _.tail(as).reduce<Promise<Option<NonEmptyArray<B>>>>(
-      (acc, a, i) =>
-        acc.then((obs) =>
-          _.isNone(obs)
-            ? acc
-            : f(i + 1, a)().then((ob) => {
-                if (_.isNone(ob)) {
-                  return ob
-                }
-                obs.value.push(ob.value)
-                return obs
-              })
-        ),
-      f(0, _.head(as))().then(O.map(_.singleton))
-    )
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(ApplicativeSeq)`.
@@ -978,7 +958,7 @@ export const traverseReadonlyArrayWithIndexSeq = <A, B>(
   f: (index: number, a: A) => TaskOption<B>
 ): ((as: ReadonlyArray<A>) => TaskOption<ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndexSeq(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -999,7 +979,7 @@ export const traverseArrayWithIndex: <A, B>(
  */
 export const traverseArray: <A, B>(
   f: (a: A) => TaskOption<B>
-) => (as: ReadonlyArray<A>) => TaskOption<ReadonlyArray<B>> = (f) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+) => (as: ReadonlyArray<A>) => TaskOption<ReadonlyArray<B>> = (f) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -1028,7 +1008,7 @@ export const traverseSeqArrayWithIndex: <A, B>(
  */
 export const traverseSeqArray: <A, B>(
   f: (a: A) => TaskOption<B>
-) => (as: ReadonlyArray<A>) => TaskOption<ReadonlyArray<B>> = (f) => traverseReadonlyArrayWithIndexSeq((_, a) => f(a))
+) => (as: ReadonlyArray<A>) => TaskOption<ReadonlyArray<B>> = (f) => traverseReadonlyArrayWithIndexSeq((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(ApplicativeSeq)`.

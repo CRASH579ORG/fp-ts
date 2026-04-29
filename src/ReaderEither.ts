@@ -297,7 +297,7 @@ const _map: Monad3<URI>['map'] = (fa, f) => pipe(fa, map(f))
 /* istanbul ignore next */
 const _ap: Monad3<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
 /* istanbul ignore next */
-const _alt: Alt3<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt3<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -503,10 +503,10 @@ export function getFilterable<E>(M: Monoid<E>): Filterable3C<URI, E> {
     map: _map,
     compact: C.compact,
     separate: C.separate,
-    filter: <R, A>(fa: ReaderEither<R, E, A>, predicate: Predicate<A>) => pipe(fa, filter(predicate)),
-    filterMap: (fa, f) => pipe(fa, filterMap(f)),
-    partition: <R, A>(fa: ReaderEither<R, E, A>, predicate: Predicate<A>) => pipe(fa, partition(predicate)),
-    partitionMap: (fa, f) => pipe(fa, partitionMap(f))
+    filter: <R, A>(fa: ReaderEither<R, E, A>, predicate: Predicate<A>) => { throw new Error("STUB"); },
+    filterMap: (fa, f) => { throw new Error("STUB"); },
+    partition: <R, A>(fa: ReaderEither<R, E, A>, predicate: Predicate<A>) => { throw new Error("STUB"); },
+    partitionMap: (fa, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -520,14 +520,7 @@ export function getFilterable<E>(M: Monoid<E>): Filterable3C<URI, E> {
  * @since 2.7.0
  */
 export function getApplicativeReaderValidation<E>(S: Semigroup<E>): Applicative3C<URI, E> {
-  const ap = ap_(R.Apply, E.getApplicativeValidation(S))
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: (fab, fa) => pipe(fab, ap(fa)),
-    of
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -540,13 +533,7 @@ export function getApplicativeReaderValidation<E>(S: Semigroup<E>): Applicative3
  * @since 2.7.0
  */
 export function getAltReaderValidation<E>(S: Semigroup<E>): Alt3C<URI, E> {
-  const alt = ET.altValidation(R.Monad, S)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    alt: (fa, that) => pipe(fa, alt(that))
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -1173,7 +1160,7 @@ export const traverseReadonlyArrayWithIndex = <A, R, E, B>(
   f: (index: number, a: A) => ReaderEither<R, E, B>
 ): ((as: ReadonlyArray<A>) => ReaderEither<R, E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1194,7 +1181,7 @@ export const traverseArrayWithIndex: <R, E, A, B>(
  */
 export const traverseArray = <R, E, A, B>(
   f: (a: A) => ReaderEither<R, E, B>
-): ((as: ReadonlyArray<A>) => ReaderEither<R, E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => ReaderEither<R, E, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -1335,18 +1322,5 @@ export const getSemigroup = <R, E, A>(S: Semigroup<A>): Semigroup<ReaderEither<R
 export function getReaderValidation<E>(
   SE: Semigroup<E>
 ): Monad3C<URI, E> & Bifunctor3<URI> & Alt3C<URI, E> & MonadThrow3C<URI, E> {
-  const applicativeReaderValidation = getApplicativeReaderValidation(SE)
-  const altReaderValidation = getAltReaderValidation(SE)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    ap: applicativeReaderValidation.ap,
-    of,
-    chain: flatMap,
-    bimap: mapBoth,
-    mapLeft: mapError,
-    alt: altReaderValidation.alt,
-    throwError
-  }
+    throw new Error("STUB");
 }

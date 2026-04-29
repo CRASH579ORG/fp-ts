@@ -54,7 +54,7 @@ export interface Task<A> {
  * @category conversions
  * @since 2.0.0
  */
-export const fromIO: <A>(fa: IO<A>) => Task<A> = (ma) => () => Promise.resolve().then(ma)
+export const fromIO: <A>(fa: IO<A>) => Task<A> = (ma) => () => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // combinators
@@ -87,17 +87,12 @@ export const fromIO: <A>(fa: IO<A>) => Task<A> = (ma) => () => Promise.resolve()
  * @since 2.0.0
  */
 export function delay(millis: number): <A>(ma: Task<A>) => Task<A> {
-  return (ma) => () =>
-    new Promise((resolve) => {
-      setTimeout(() => {
-        Promise.resolve().then(ma).then(resolve)
-      }, millis)
-    })
+    throw new Error("STUB");
 }
 
 const _map: Functor1<URI>['map'] = (fa, f) => pipe(fa, map(f))
-const _apPar: Apply1<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
-const _apSeq: Apply1<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => pipe(fa, map(f)))
+const _apPar: Apply1<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
+const _apSeq: Apply1<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -106,20 +101,18 @@ const _apSeq: Apply1<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => pipe(fa, map(
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => (fa: Task<A>) => Task<B> = (f) => (fa) => () =>
-  Promise.resolve().then(fa).then(f)
+export const map: <A, B>(f: (a: A) => B) => (fa: Task<A>) => Task<B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
  */
-export const ap: <A>(fa: Task<A>) => <B>(fab: Task<(a: A) => B>) => Task<B> = (fa) => (fab) => () =>
-  Promise.all([Promise.resolve().then(fab), Promise.resolve().then(fa)]).then(([f, a]) => f(a))
+export const ap: <A>(fa: Task<A>) => <B>(fab: Task<(a: A) => B>) => Task<B> = (fa) => (fab) => { throw new Error("STUB"); }
 
 /**
  * @category constructors
  * @since 2.0.0
  */
-export const of: <A>(a: A) => Task<A> = (a) => () => Promise.resolve(a)
+export const of: <A>(a: A) => Task<A> = (a) => () => { throw new Error("STUB"); }
 
 /**
  * @category sequencing
@@ -131,10 +124,7 @@ export const flatMap: {
 } = /*#__PURE__*/ dual(
   2,
   <A, B>(ma: Task<A>, f: (a: A) => Task<B>): Task<B> =>
-    () =>
-      Promise.resolve()
-        .then(ma)
-        .then((a) => f(a)())
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -182,10 +172,7 @@ declare module './HKT' {
  * @since 2.0.0
  */
 export function getRaceMonoid<A = never>(): Monoid<Task<A>> {
-  return {
-    concat: (x, y) => () => Promise.race([Promise.resolve().then(x), Promise.resolve().then(y)]),
-    empty: never
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -468,7 +455,7 @@ export const FromTask: FromTask1<URI> = {
  *
  * @since 2.0.0
  */
-export const never: Task<never> = () => new Promise((_) => undefined)
+export const never: Task<never> = () => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // do notation
@@ -526,8 +513,7 @@ export const ApT: Task<readonly []> = /*#__PURE__*/ of(_.emptyReadonlyArray)
 export const traverseReadonlyNonEmptyArrayWithIndex =
   <A, B>(f: (index: number, a: A) => Task<B>) =>
   (as: ReadonlyNonEmptyArray<A>): Task<ReadonlyNonEmptyArray<B>> =>
-  () =>
-    Promise.all(as.map((a, i) => Promise.resolve().then(() => f(i, a)()))) as any
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(ApplicativePar)`.
@@ -539,7 +525,7 @@ export const traverseReadonlyArrayWithIndex = <A, B>(
   f: (index: number, a: A) => Task<B>
 ): ((as: ReadonlyArray<A>) => Task<ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -551,21 +537,7 @@ export const traverseReadonlyArrayWithIndex = <A, B>(
 export const traverseReadonlyNonEmptyArrayWithIndexSeq =
   <A, B>(f: (index: number, a: A) => Task<B>) =>
   (as: ReadonlyNonEmptyArray<A>): Task<ReadonlyNonEmptyArray<B>> =>
-  () =>
-    _.tail(as).reduce<Promise<NonEmptyArray<B>>>(
-      (acc, a, i) =>
-        acc.then((bs) =>
-          Promise.resolve()
-            .then(f(i + 1, a))
-            .then((b) => {
-              bs.push(b)
-              return bs
-            })
-        ),
-      Promise.resolve()
-        .then(f(0, _.head(as)))
-        .then(_.singleton)
-    )
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(ApplicativeSeq)`.
@@ -577,7 +549,7 @@ export const traverseReadonlyArrayWithIndexSeq = <A, B>(
   f: (index: number, a: A) => Task<B>
 ): ((as: ReadonlyArray<A>) => Task<ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndexSeq(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -597,7 +569,7 @@ export const traverseArrayWithIndex: <A, B>(
  * @since 2.9.0
  */
 export const traverseArray = <A, B>(f: (a: A) => Task<B>): ((as: ReadonlyArray<A>) => Task<ReadonlyArray<B>>) =>
-  traverseReadonlyArrayWithIndex((_, a) => f(a))
+  traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -625,7 +597,7 @@ export const traverseSeqArrayWithIndex: <A, B>(
  * @since 2.9.0
  */
 export const traverseSeqArray = <A, B>(f: (a: A) => Task<B>): ((as: ReadonlyArray<A>) => Task<ReadonlyArray<B>>) =>
-  traverseReadonlyArrayWithIndexSeq((_, a) => f(a))
+  traverseReadonlyArrayWithIndexSeq((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(ApplicativeSeq)`.

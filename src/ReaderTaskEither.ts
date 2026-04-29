@@ -130,14 +130,14 @@ export const leftTask: <R, E = never, A = never>(me: Task<E>) => ReaderTaskEithe
  * @since 2.0.0
  */
 export const rightReader: <R, E = never, A = never>(ma: Reader<R, A>) => ReaderTaskEither<R, E, A> = (ma) =>
-  flow(ma, TE.right)
+  { throw new Error("STUB"); }
 
 /**
  * @category constructors
  * @since 2.0.0
  */
 export const leftReader: <R, E = never, A = never>(me: Reader<R, E>) => ReaderTaskEither<R, E, A> = (me) =>
-  flow(me, TE.left)
+  { throw new Error("STUB"); }
 
 /**
  * @category constructors
@@ -471,10 +471,10 @@ export const fromReaderEitherK = <R, E, A extends ReadonlyArray<unknown>, B>(
 ): ((...a: A) => ReaderTaskEither<R, E, B>) => flow(f, fromReaderEither)
 
 const _map: Functor3<URI>['map'] = (fa, f) => pipe(fa, map(f))
-const _apPar: Apply3<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
-const _apSeq: Apply3<URI>['ap'] = (fab, fa) => flatMap(fab, (f) => pipe(fa, map(f)))
+const _apPar: Apply3<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
+const _apSeq: Apply3<URI>['ap'] = (fab, fa) => { throw new Error("STUB"); }
 /* istanbul ignore next */
-const _alt: Alt3<URI>['alt'] = (fa, that) => pipe(fa, alt(that))
+const _alt: Alt3<URI>['alt'] = (fa, that) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -691,10 +691,10 @@ export function getFilterable<E>(M: Monoid<E>): Filterable3C<URI, E> {
     map: _map,
     compact: C.compact,
     separate: C.separate,
-    filter: <R, A>(fa: ReaderTaskEither<R, E, A>, predicate: Predicate<A>) => pipe(fa, filter(predicate)),
-    filterMap: (fa, f) => pipe(fa, filterMap(f)),
-    partition: <R, A>(fa: ReaderTaskEither<R, E, A>, predicate: Predicate<A>) => pipe(fa, partition(predicate)),
-    partitionMap: (fa, f) => pipe(fa, partitionMap(f))
+    filter: <R, A>(fa: ReaderTaskEither<R, E, A>, predicate: Predicate<A>) => { throw new Error("STUB"); },
+    filterMap: (fa, f) => { throw new Error("STUB"); },
+    partition: <R, A>(fa: ReaderTaskEither<R, E, A>, predicate: Predicate<A>) => { throw new Error("STUB"); },
+    partitionMap: (fa, f) => { throw new Error("STUB"); }
   }
 }
 
@@ -713,7 +713,7 @@ export function getApplicativeReaderTaskValidation<E>(A: Apply1<T.URI>, S: Semig
     URI,
     _E: undefined as any,
     map: _map,
-    ap: (fab, fa) => pipe(fab, ap(fa)),
+    ap: (fab, fa) => { throw new Error("STUB"); },
     of
   }
 }
@@ -733,7 +733,7 @@ export function getAltReaderTaskValidation<E>(S: Semigroup<E>): Alt3C<URI, E> {
     URI,
     _E: undefined as any,
     map: _map,
-    alt: (fa, that) => pipe(fa, alt(that))
+    alt: (fa, that) => { throw new Error("STUB"); }
   }
 }
 
@@ -1105,7 +1105,7 @@ export const tapReaderEither: {
   <R1, E1, A, R2, E2, _>(
     self: ReaderTaskEither<R1, E1, A>,
     f: (a: A) => ReaderEither<R2, E2, _>
-  ): ReaderTaskEither<R1 & R2, E1 | E2, A> => tap(self, fromReaderEitherK(f))
+  ): ReaderTaskEither<R1 & R2, E1 | E2, A> => { throw new Error("STUB"); }
 )
 
 /**
@@ -1125,7 +1125,7 @@ export const tapTaskEither: {
   <R, E1, A, E2, _>(
     self: ReaderTaskEither<R, E1, A>,
     f: (a: A) => TaskEither<E2, _>
-  ): ReaderTaskEither<R, E1 | E2, A> => tap(self, fromTaskEitherK(f))
+  ): ReaderTaskEither<R, E1 | E2, A> => { throw new Error("STUB"); }
 )
 
 /**
@@ -1145,7 +1145,7 @@ export const tapReaderTask: {
   <R1, E, A, R2, _>(
     self: ReaderTaskEither<R1, E, A>,
     f: (a: A) => ReaderTask<R2, _>
-  ): ReaderTaskEither<R1 & R2, E, A> => tap(self, fromReaderTaskK(f))
+  ): ReaderTaskEither<R1 & R2, E, A> => { throw new Error("STUB"); }
 )
 
 /**
@@ -1161,7 +1161,7 @@ export const tapReaderIO: {
 } = /*#__PURE__*/ dual(
   2,
   <R1, E, A, R2, _>(self: ReaderTaskEither<R1, E, A>, f: (a: A) => ReaderIO<R2, _>): ReaderTaskEither<R1 & R2, E, A> =>
-    tap(self, fromReaderIOK(f))
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -1289,7 +1289,7 @@ export const fromReaderTaskK =
     f: (...a: A) => ReaderTask<R, B>
   ): (<E = never>(...a: A) => ReaderTaskEither<R, E, B>) =>
   (...a) =>
-    rightReaderTask(f(...a))
+    { throw new Error("STUB"); }
 
 /**
  * Alias of `tapReaderTask`.
@@ -1324,7 +1324,7 @@ export const fromReaderIOK =
     f: (...a: A) => ReaderIO<R, B>
   ): (<E = never>(...a: A) => ReaderTaskEither<R, E, B>) =>
   (...a) =>
-    rightReaderIO(f(...a))
+    { throw new Error("STUB"); }
 
 /**
  * Alias of `tapReaderIO`.
@@ -1490,7 +1490,7 @@ export const flatMapTaskEither: {
   <R, E1, A, E2, B>(
     self: ReaderTaskEither<R, E1, A>,
     f: (a: A) => TaskEither<E2, B>
-  ): ReaderTaskEither<R, E1 | E2, B> => flatMap(self, fromTaskEitherK(f))
+  ): ReaderTaskEither<R, E1 | E2, B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -1507,7 +1507,7 @@ export const flatMapReaderTask: {
   <R1, E, A, R2, B>(
     self: ReaderTaskEither<R1, E, A>,
     f: (a: A) => ReaderTask<R2, B>
-  ): ReaderTaskEither<R1 & R2, E, B> => flatMap(self, fromReaderTaskK(f))
+  ): ReaderTaskEither<R1 & R2, E, B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -1547,7 +1547,7 @@ export const flatMapReaderIO: {
 } = /*#__PURE__*/ dual(
   2,
   <R1, E, A, R2, B>(self: ReaderTaskEither<R1, E, A>, f: (a: A) => ReaderIO<R2, B>): ReaderTaskEither<R1 & R2, E, B> =>
-    flatMap(self, fromReaderIOK(f))
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -1560,7 +1560,7 @@ export const flatMapIOEither: {
 } = /*#__PURE__*/ dual(
   2,
   <R, E1, A, E2, B>(self: ReaderTaskEither<R, E1, A>, f: (a: A) => IOEither<E2, B>): ReaderTaskEither<R, E1 | E2, B> =>
-    flatMap(self, fromIOEitherK(f))
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -1581,7 +1581,7 @@ export const flatMapReaderEither: {
   <R1, E1, A, R2, E2, B>(
     self: ReaderTaskEither<R1, E1, A>,
     f: (a: A) => ReaderEither<R2, E2, B>
-  ): ReaderTaskEither<R1 & R2, E1 | E2, B> => flatMap(self, fromReaderEitherK(f))
+  ): ReaderTaskEither<R1 & R2, E1 | E2, B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -1898,7 +1898,7 @@ export function bracket<R, E, A, B>(
   use: (a: A) => ReaderTaskEither<R, E, B>,
   release: (a: A, e: Either<E, B>) => ReaderTaskEither<R, E, void>
 ): ReaderTaskEither<R, E, B> {
-  return bracketW(acquire, use, release)
+    throw new Error("STUB");
 }
 
 /**
@@ -1912,11 +1912,7 @@ export function bracketW<R1, E1, A, R2, E2, B, R3, E3>(
   release: (a: A, e: Either<E2, B>) => ReaderTaskEither<R3, E3, void>
 ): ReaderTaskEither<R1 & R2 & R3, E1 | E2 | E3, B> {
   return (r) =>
-    TE.bracketW(
-      acquire(r),
-      (a) => use(a)(r),
-      (a, e) => release(a, e)(r)
-    )
+    { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -2015,7 +2011,7 @@ export const traverseReadonlyArrayWithIndex = <A, R, E, B>(
   f: (index: number, a: A) => ReaderTaskEither<R, E, B>
 ): ((as: ReadonlyArray<A>) => ReaderTaskEither<R, E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -2039,7 +2035,7 @@ export const traverseReadonlyArrayWithIndexSeq = <A, R, E, B>(
   f: (index: number, a: A) => ReaderTaskEither<R, E, B>
 ): ((as: ReadonlyArray<A>) => ReaderTaskEither<R, E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndexSeq(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -2061,7 +2057,7 @@ export const traverseArrayWithIndex: <R, E, A, B>(
 export const traverseArray = <R, E, A, B>(
   f: (a: A) => ReaderTaskEither<R, E, B>
 ): ((as: ReadonlyArray<A>) => ReaderTaskEither<R, E, ReadonlyArray<B>>) =>
-  traverseReadonlyArrayWithIndex((_, a) => f(a))
+  traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -2092,7 +2088,7 @@ export const traverseSeqArrayWithIndex: <R, E, A, B>(
 export const traverseSeqArray = <R, E, A, B>(
   f: (a: A) => ReaderTaskEither<R, E, B>
 ): ((as: ReadonlyArray<A>) => ReaderTaskEither<R, E, ReadonlyArray<B>>) =>
-  traverseReadonlyArrayWithIndexSeq((_, a) => f(a))
+  traverseReadonlyArrayWithIndexSeq((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(ApplicativeSeq)`.
@@ -2262,22 +2258,7 @@ export const getSemigroup = <R, E, A>(S: Semigroup<A>): Semigroup<ReaderTaskEith
 export function getReaderTaskValidation<E>(
   SE: Semigroup<E>
 ): Monad3C<URI, E> & Bifunctor3<URI> & Alt3C<URI, E> & MonadTask3C<URI, E> & MonadThrow3C<URI, E> {
-  const applicativeReaderTaskValidation = getApplicativeReaderTaskValidation(T.ApplicativePar, SE)
-  const altReaderTaskValidation = getAltReaderTaskValidation(SE)
-  return {
-    URI,
-    _E: undefined as any,
-    map: _map,
-    of,
-    chain: flatMap,
-    bimap: mapBoth,
-    mapLeft: mapError,
-    ap: applicativeReaderTaskValidation.ap,
-    alt: altReaderTaskValidation.alt,
-    fromIO,
-    fromTask,
-    throwError
-  }
+    throw new Error("STUB");
 }
 
 /**

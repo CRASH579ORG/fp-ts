@@ -35,7 +35,7 @@ export interface State<S, A> {
  * @category constructors
  * @since 2.0.0
  */
-export const get: <S>() => State<S, S> = () => (s) => [s, s]
+export const get: <S>() => State<S, S> = () => (s) => { throw new Error("STUB"); }
 
 /**
  * Set the state
@@ -43,7 +43,7 @@ export const get: <S>() => State<S, S> = () => (s) => [s, s]
  * @category constructors
  * @since 2.0.0
  */
-export const put: <S>(s: S) => State<S, void> = (s) => () => [undefined, s]
+export const put: <S>(s: S) => State<S, void> = (s) => { throw new Error("STUB"); }
 
 /**
  * Modify the state by applying a function to the current state
@@ -51,7 +51,7 @@ export const put: <S>(s: S) => State<S, void> = (s) => () => [undefined, s]
  * @category constructors
  * @since 2.0.0
  */
-export const modify: <S>(f: (s: S) => S) => State<S, void> = (f) => (s) => [undefined, f(s)]
+export const modify: <S>(f: (s: S) => S) => State<S, void> = (f) => { throw new Error("STUB"); }
 
 /**
  * Get a value which depends on the current state
@@ -59,7 +59,7 @@ export const modify: <S>(f: (s: S) => S) => State<S, void> = (f) => (s) => [unde
  * @category constructors
  * @since 2.0.0
  */
-export const gets: <S, A>(f: (s: S) => A) => State<S, A> = (f) => (s) => [f(s), s]
+export const gets: <S, A>(f: (s: S) => A) => State<S, A> = (f) => { throw new Error("STUB"); }
 
 /* istanbul ignore next */
 const _map: Monad2<URI>['map'] = (fa, f) => pipe(fa, map(f))
@@ -73,25 +73,18 @@ const _ap: Monad2<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => <E>(fa: State<E, A>) => State<E, B> = (f) => (fa) => (s1) => {
-  const [a, s2] = fa(s1)
-  return [f(a), s2]
-}
+export const map: <A, B>(f: (a: A) => B) => <E>(fa: State<E, A>) => State<E, B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
  */
-export const ap: <E, A>(fa: State<E, A>) => <B>(fab: State<E, (a: A) => B>) => State<E, B> = (fa) => (fab) => (s1) => {
-  const [f, s2] = fab(s1)
-  const [a, s3] = fa(s2)
-  return [f(a), s3]
-}
+export const ap: <E, A>(fa: State<E, A>) => <B>(fab: State<E, (a: A) => B>) => State<E, B> = (fa) => (fab) => { throw new Error("STUB"); }
 
 /**
  * @category constructors
  * @since 2.0.0
  */
-export const of: <S, A>(a: A) => State<S, A> = (a) => (s) => [a, s]
+export const of: <S, A>(a: A) => State<S, A> = (a) => (s) => { throw new Error("STUB"); }
 
 /**
  * @category sequencing
@@ -103,10 +96,7 @@ export const flatMap: {
 } = /*#__PURE__*/ dual(
   2,
   <S, A, B>(ma: State<S, A>, f: (a: A) => State<S, B>): State<S, B> =>
-    (s1) => {
-      const [a, s2] = ma(s1)
-      return f(a)(s2)
-    }
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -248,7 +238,7 @@ export const FromState: FromState2<URI> = {
 export const evaluate =
   <S>(s: S) =>
   <A>(ma: State<S, A>): A =>
-    ma(s)[0]
+    { throw new Error("STUB"); }
 
 /**
  * Run a computation in the `State` monad discarding the result
@@ -258,7 +248,7 @@ export const evaluate =
 export const execute =
   <S>(s: S) =>
   <A>(ma: State<S, A>): S =>
-    ma(s)[1]
+    { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // do notation
@@ -305,17 +295,7 @@ export const apS = /*#__PURE__*/ apS_(Apply)
 export const traverseReadonlyNonEmptyArrayWithIndex =
   <A, S, B>(f: (index: number, a: A) => State<S, B>) =>
   (as: ReadonlyNonEmptyArray<A>): State<S, ReadonlyNonEmptyArray<B>> =>
-  (s) => {
-    const [b, s2] = f(0, _.head(as))(s)
-    const bs: NonEmptyArray<B> = [b]
-    let out = s2
-    for (let i = 1; i < as.length; i++) {
-      const [b, s2] = f(i, as[i])(out)
-      bs.push(b)
-      out = s2
-    }
-    return [bs, out]
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(Applicative)`.
@@ -327,7 +307,7 @@ export const traverseReadonlyArrayWithIndex = <A, S, B>(
   f: (index: number, a: A) => State<S, B>
 ): ((as: ReadonlyArray<A>) => State<S, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : of(_.emptyReadonlyArray))
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -348,7 +328,7 @@ export const traverseArrayWithIndex: <A, S, B>(
  */
 export const traverseArray = <A, S, B>(
   f: (a: A) => State<S, B>
-): ((as: ReadonlyArray<A>) => State<S, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => f(a))
+): ((as: ReadonlyArray<A>) => State<S, ReadonlyArray<B>>) => traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -390,7 +370,7 @@ export const chainFirst: <S, A, B>(f: (a: A) => State<S, B>) => (ma: State<S, A>
  * @since 2.0.0
  * @deprecated
  */
-export const evalState: <S, A>(ma: State<S, A>, s: S) => A = (ma, s) => ma(s)[0]
+export const evalState: <S, A>(ma: State<S, A>, s: S) => A = (ma, s) => { throw new Error("STUB"); }
 
 /**
  * Use [`execute`](#execute) instead
@@ -399,7 +379,7 @@ export const evalState: <S, A>(ma: State<S, A>, s: S) => A = (ma, s) => ma(s)[0]
  * @since 2.0.0
  * @deprecated
  */
-export const execState: <S, A>(ma: State<S, A>, s: S) => S = (ma, s) => ma(s)[1]
+export const execState: <S, A>(ma: State<S, A>, s: S) => S = (ma, s) => { throw new Error("STUB"); }
 
 /**
  * This instance is deprecated, use small, specific instances instead.

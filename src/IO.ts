@@ -41,15 +41,9 @@ export interface IO<A> {
   (): A
 }
 
-const _map: Monad1<URI>['map'] = (ma, f) => () => f(ma())
-const _ap: Monad1<URI>['ap'] = (mab, ma) => () => mab()(ma())
-const _chainRec: ChainRec1<URI>['chainRec'] = (a, f) => () => {
-  let e = f(a)()
-  while (e._tag === 'Left') {
-    e = f(e.left)()
-  }
-  return e.right
-}
+const _map: Monad1<URI>['map'] = (ma, f) => () => { throw new Error("STUB"); }
+const _ap: Monad1<URI>['ap'] = (mab, ma) => () => { throw new Error("STUB"); }
+const _chainRec: ChainRec1<URI>['chainRec'] = (a, f) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -58,12 +52,12 @@ const _chainRec: ChainRec1<URI>['chainRec'] = (a, f) => () => {
  * @category mapping
  * @since 2.0.0
  */
-export const map: <A, B>(f: (a: A) => B) => (fa: IO<A>) => IO<B> = (f) => (fa) => _map(fa, f)
+export const map: <A, B>(f: (a: A) => B) => (fa: IO<A>) => IO<B> = (f) => (fa) => { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
  */
-export const ap: <A>(fa: IO<A>) => <B>(fab: IO<(a: A) => B>) => IO<B> = (fa) => (fab) => _ap(fab, fa)
+export const ap: <A>(fa: IO<A>) => <B>(fab: IO<(a: A) => B>) => IO<B> = (fa) => (fab) => { throw new Error("STUB"); }
 
 /**
  * @category constructors
@@ -81,8 +75,7 @@ export const flatMap: {
 } = /*#__PURE__*/ dual(
   2,
   <A, B>(ma: IO<A>, f: (a: A) => IO<B>): IO<B> =>
-    () =>
-      f(ma())()
+    { throw new Error("STUB"); }
 )
 
 /**
@@ -319,13 +312,7 @@ export const ApT: IO<readonly []> = /*#__PURE__*/ of(_.emptyReadonlyArray)
 export const traverseReadonlyNonEmptyArrayWithIndex =
   <A, B>(f: (index: number, a: A) => IO<B>) =>
   (as: ReadonlyNonEmptyArray<A>): IO<ReadonlyNonEmptyArray<B>> =>
-  () => {
-    const out: NonEmptyArray<B> = [f(0, _.head(as))()]
-    for (let i = 1; i < as.length; i++) {
-      out.push(f(i, as[i])())
-    }
-    return out
-  }
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(Applicative)`.
@@ -337,7 +324,7 @@ export const traverseReadonlyArrayWithIndex = <A, B>(
   f: (index: number, a: A) => IO<B>
 ): ((as: ReadonlyArray<A>) => IO<ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : ApT)
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -357,7 +344,7 @@ export const traverseArrayWithIndex: <A, B>(
  * @since 2.9.0
  */
 export const traverseArray = <A, B>(f: (a: A) => IO<B>): ((as: ReadonlyArray<A>) => IO<ReadonlyArray<B>>) =>
-  traverseReadonlyArrayWithIndex((_, a) => f(a))
+  traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.

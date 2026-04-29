@@ -18,7 +18,7 @@ import * as S from './Show'
  * @category refinements
  * @since 2.11.0
  */
-export const isBoolean: Refinement<unknown, boolean> = (u: unknown): u is boolean => typeof u === 'boolean'
+export const isBoolean: Refinement<unknown, boolean> = (u: unknown): u is boolean => { throw new Error("STUB"); }
 
 /**
  * Less strict version of [`match`](#match).
@@ -30,8 +30,7 @@ export const isBoolean: Refinement<unknown, boolean> = (u: unknown): u is boolea
  */
 export const matchW =
   <A, B>(onFalse: LazyArg<A>, onTrue: LazyArg<B>) =>
-  (value: boolean): A | B =>
-    value ? onTrue() : onFalse()
+  { throw new Error("STUB"); }
 
 /**
  * Alias of [`matchW`](#matchw).
@@ -81,7 +80,7 @@ export const fold = match
  * @since 2.10.0
  */
 export const Eq: E.Eq<boolean> = {
-  equals: (first, second) => first === second
+  equals: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -89,12 +88,12 @@ export const Eq: E.Eq<boolean> = {
  * @since 2.10.0
  */
 export const BooleanAlgebra: BA.BooleanAlgebra<boolean> = {
-  meet: (first, second) => first && second,
-  join: (first, second) => first || second,
+  meet: (first, second) => { throw new Error("STUB"); },
+  join: (first, second) => { throw new Error("STUB"); },
   zero: false,
   one: true,
-  implies: (first, second) => !first || second,
-  not: (b) => !b
+  implies: (first, second) => { throw new Error("STUB"); },
+  not: (b) => { throw new Error("STUB"); }
 }
 
 /**
@@ -110,7 +109,7 @@ export const BooleanAlgebra: BA.BooleanAlgebra<boolean> = {
  * @since 2.10.0
  */
 export const SemigroupAll: Semigroup<boolean> = {
-  concat: (first, second) => first && second
+  concat: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -127,7 +126,7 @@ export const SemigroupAll: Semigroup<boolean> = {
  * @since 2.10.0
  */
 export const SemigroupAny: Semigroup<boolean> = {
-  concat: (first, second) => first || second
+  concat: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -175,7 +174,7 @@ export const MonoidAny: Monoid<boolean> = {
  */
 export const Ord: O.Ord<boolean> = {
   equals: Eq.equals,
-  compare: (first, second) => (first < second ? -1 : first > second ? 1 : 0)
+  compare: (first, second) => { throw new Error("STUB"); }
 }
 
 /**
@@ -183,5 +182,5 @@ export const Ord: O.Ord<boolean> = {
  * @since 2.10.0
  */
 export const Show: S.Show<boolean> = {
-  show: (b) => JSON.stringify(b)
+  show: (b) => { throw new Error("STUB"); }
 }

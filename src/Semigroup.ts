@@ -101,7 +101,7 @@ export const max = <A>(O: Ord<A>): Semigroup<A> => ({
  * @since 2.10.0
  */
 export const constant = <A>(a: A): Semigroup<A> => ({
-  concat: () => a
+  concat: () => { throw new Error("STUB"); }
 })
 
 // -------------------------------------------------------------------------------------
@@ -146,14 +146,8 @@ export const struct = <A>(semigroups: { [K in keyof A]: Semigroup<A[K]> }): Semi
   readonly [K in keyof A]: A[K]
 }> => ({
   concat: (first, second) => {
-    const r: A = {} as any
-    for (const k in semigroups) {
-      if (_.has.call(semigroups, k)) {
-        r[k] = semigroups[k].concat(first[k], second[k])
-      }
+        throw new Error("STUB");
     }
-    return r
-  }
 })
 
 /**
@@ -176,7 +170,7 @@ export const struct = <A>(semigroups: { [K in keyof A]: Semigroup<A[K]> }): Semi
 export const tuple = <A extends ReadonlyArray<unknown>>(
   ...semigroups: { [K in keyof A]: Semigroup<A[K]> }
 ): Semigroup<Readonly<A>> => ({
-  concat: (first, second) => semigroups.map((s, i) => s.concat(first[i], second[i])) as any
+  concat: (first, second) => { throw new Error("STUB"); }
 })
 
 /**
@@ -195,9 +189,7 @@ export const tuple = <A extends ReadonlyArray<unknown>>(
  */
 export const intercalate =
   <A>(middle: A) =>
-  (S: Semigroup<A>): Semigroup<A> => ({
-    concat: (x, y) => S.concat(x, S.concat(middle, y))
-  })
+  (S: Semigroup<A>): Semigroup<A> => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // instances
@@ -227,7 +219,7 @@ export const first = <A = never>(): Semigroup<A> => ({ concat: identity })
  * @category instances
  * @since 2.10.0
  */
-export const last = <A = never>(): Semigroup<A> => ({ concat: (_, y) => y })
+export const last = <A = never>(): Semigroup<A> => ({ concat: (_, y) => { throw new Error("STUB"); } })
 
 // -------------------------------------------------------------------------------------
 // utils
@@ -271,9 +263,7 @@ export const semigroupVoid: Semigroup<void> = constant<void>(undefined)
  * @since 2.0.0
  * @deprecated
  */
-export const getObjectSemigroup = <A extends object = never>(): Semigroup<A> => ({
-  concat: (first, second) => Object.assign({}, first, second)
-})
+export const getObjectSemigroup = <A extends object = never>(): Semigroup<A> => { throw new Error("STUB"); }
 
 /**
  * Use [`last`](#last) instead.
@@ -364,7 +354,7 @@ export function fold<A>(S: Semigroup<A>): {
 }
 export function fold<A>(S: Semigroup<A>): (startWith: A, as?: ReadonlyArray<A>) => A | ((as: ReadonlyArray<A>) => A) {
   const concatAllS = concatAll(S)
-  return (startWith, as?) => (as === undefined ? concatAllS(startWith) : concatAllS(startWith)(as))
+  return (startWith, as?) => { throw new Error("STUB"); }
 }
 
 /**
@@ -375,7 +365,7 @@ export function fold<A>(S: Semigroup<A>): (startWith: A, as?: ReadonlyArray<A>) 
  * @deprecated
  */
 export const semigroupAll: Semigroup<boolean> = {
-  concat: (x, y) => x && y
+  concat: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -386,7 +376,7 @@ export const semigroupAll: Semigroup<boolean> = {
  * @deprecated
  */
 export const semigroupAny: Semigroup<boolean> = {
-  concat: (x, y) => x || y
+  concat: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -406,7 +396,7 @@ export const getFunctionSemigroup: <S>(S: Semigroup<S>) => <A = never>() => Semi
  * @deprecated
  */
 export const semigroupString: Semigroup<string> = {
-  concat: (x, y) => x + y
+  concat: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -417,7 +407,7 @@ export const semigroupString: Semigroup<string> = {
  * @deprecated
  */
 export const semigroupSum: Semigroup<number> = {
-  concat: (x, y) => x + y
+  concat: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -428,5 +418,5 @@ export const semigroupSum: Semigroup<number> = {
  * @deprecated
  */
 export const semigroupProduct: Semigroup<number> = {
-  concat: (x, y) => x * y
+  concat: (x, y) => { throw new Error("STUB"); }
 }

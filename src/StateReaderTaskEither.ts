@@ -83,7 +83,7 @@ export interface StateReaderTaskEither<S, R, E, A> {
  * @category constructors
  * @since 2.0.0
  */
-export const left: <S, R, E, A = never>(e: E) => StateReaderTaskEither<S, R, E, A> = (e) => () => RTE.left(e)
+export const left: <S, R, E, A = never>(e: E) => StateReaderTaskEither<S, R, E, A> = (e) => () => { throw new Error("STUB"); }
 
 /**
  * @category constructors
@@ -98,7 +98,7 @@ export const right: <S, R, E = never, A = never>(a: A) => StateReaderTaskEither<
  * @since 2.0.0
  */
 export function rightTask<S, R, E = never, A = never>(ma: Task<A>): StateReaderTaskEither<S, R, E, A> {
-  return fromReaderTaskEither(RTE.rightTask(ma))
+    throw new Error("STUB");
 }
 
 /**
@@ -106,7 +106,7 @@ export function rightTask<S, R, E = never, A = never>(ma: Task<A>): StateReaderT
  * @since 2.0.0
  */
 export function leftTask<S, R, E, A = never>(me: Task<E>): StateReaderTaskEither<S, R, E, A> {
-  return fromReaderTaskEither(RTE.leftTask(me))
+    throw new Error("STUB");
 }
 
 /**
@@ -114,7 +114,7 @@ export function leftTask<S, R, E, A = never>(me: Task<E>): StateReaderTaskEither
  * @since 2.0.0
  */
 export function rightReader<S, R, E = never, A = never>(ma: Reader<R, A>): StateReaderTaskEither<S, R, E, A> {
-  return fromReaderTaskEither(RTE.rightReader(ma))
+    throw new Error("STUB");
 }
 
 /**
@@ -122,7 +122,7 @@ export function rightReader<S, R, E = never, A = never>(ma: Reader<R, A>): State
  * @since 2.0.0
  */
 export function leftReader<S, R, E, A = never>(me: Reader<R, E>): StateReaderTaskEither<S, R, E, A> {
-  return fromReaderTaskEither(RTE.leftReader(me))
+    throw new Error("STUB");
 }
 
 /**
@@ -130,7 +130,7 @@ export function leftReader<S, R, E, A = never>(me: Reader<R, E>): StateReaderTas
  * @since 2.0.0
  */
 export function rightIO<S, R, E = never, A = never>(ma: IO<A>): StateReaderTaskEither<S, R, E, A> {
-  return fromReaderTaskEither(RTE.rightIO(ma))
+    throw new Error("STUB");
 }
 
 /**
@@ -138,7 +138,7 @@ export function rightIO<S, R, E = never, A = never>(ma: IO<A>): StateReaderTaskE
  * @since 2.0.0
  */
 export function leftIO<S, R, E, A = never>(me: IO<E>): StateReaderTaskEither<S, R, E, A> {
-  return fromReaderTaskEither(RTE.leftIO(me))
+    throw new Error("STUB");
 }
 
 /**
@@ -146,14 +146,13 @@ export function leftIO<S, R, E, A = never>(me: IO<E>): StateReaderTaskEither<S, 
  * @since 2.0.0
  */
 export const rightState: <S, R, E = never, A = never>(ma: State<S, A>) => StateReaderTaskEither<S, R, E, A> = (sa) =>
-  flow(sa, RTE.right)
+  { throw new Error("STUB"); }
 
 /**
  * @category constructors
  * @since 2.0.0
  */
-export const leftState: <S, R, E, A = never>(me: State<S, E>) => StateReaderTaskEither<S, R, E, A> = (me) => (s) =>
-  RTE.left(me(s)[0])
+export const leftState: <S, R, E, A = never>(me: State<S, E>) => StateReaderTaskEither<S, R, E, A> = (me) => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // conversions
@@ -164,7 +163,7 @@ export const leftState: <S, R, E, A = never>(me: State<S, E>) => StateReaderTask
  * @since 2.0.0
  */
 export const fromEither: <E, A, S, R = unknown>(fa: Either<E, A>) => StateReaderTaskEither<S, R, E, A> =
-  /*#__PURE__*/ E.match((e) => left(e), right)
+  /*#__PURE__*/ E.match((e) => { throw new Error("STUB"); }, right)
 
 /**
  * @category conversions
@@ -232,7 +231,7 @@ export const fromReaderTaskEither: <R, E, A, S>(fa: ReaderTaskEither<R, E, A>) =
 export const local =
   <R2, R1>(f: (r2: R2) => R1) =>
   <S, E, A>(ma: StateReaderTaskEither<S, R1, E, A>): StateReaderTaskEither<S, R2, E, A> =>
-    flow(ma, R.local(f))
+    { throw new Error("STUB"); }
 
 /**
  * Less strict version of [`asksStateReaderTaskEither`](#asksstatereadertaskeither).
@@ -242,9 +241,7 @@ export const local =
  */
 export const asksStateReaderTaskEitherW =
   <R1, S, R2, E, A>(f: (r1: R1) => StateReaderTaskEither<S, R2, E, A>): StateReaderTaskEither<S, R1 & R2, E, A> =>
-  (s) =>
-  (r) =>
-    f(r)(s)(r)
+  { throw new Error("STUB"); }
 
 /**
  * Effectfully accesses the environment.
@@ -265,7 +262,7 @@ export const fromIOEitherK =
     f: (...a: A) => IOEither<E, B>
   ): (<S, R = unknown>(...a: A) => StateReaderTaskEither<S, R, E, B>) =>
   (...a) =>
-    fromIOEither(f(...a))
+    { throw new Error("STUB"); }
 
 /**
  * @category lifting
@@ -276,7 +273,7 @@ export const fromTaskEitherK =
     f: (...a: A) => TaskEither<E, B>
   ): (<S, R = unknown>(...a: A) => StateReaderTaskEither<S, R, E, B>) =>
   (...a) =>
-    fromTaskEither(f(...a))
+    { throw new Error("STUB"); }
 
 /**
  * @category lifting
@@ -287,7 +284,7 @@ export const fromReaderTaskEitherK =
     f: (...a: A) => ReaderTaskEither<R, E, B>
   ): (<S>(...a: A) => StateReaderTaskEither<S, R, E, B>) =>
   (...a) =>
-    fromReaderTaskEither(f(...a))
+    { throw new Error("STUB"); }
 
 /**
  * Alias of `flatMapReaderTaskEither`.
@@ -300,7 +297,7 @@ export const fromReaderTaskEitherK =
 export const chainReaderTaskEitherKW =
   <R, E2, A, B>(f: (a: A) => ReaderTaskEither<R, E2, B>) =>
   <S, E1>(ma: StateReaderTaskEither<S, R, E1, A>): StateReaderTaskEither<S, R, E1 | E2, B> =>
-    flatMap<S, R, E1, A, R, E1 | E2, B>(ma, fromReaderTaskEitherK(f))
+    { throw new Error("STUB"); }
 
 /**
  * Alias of `flatMapReaderTaskEither`.
@@ -320,24 +317,17 @@ const _ap: Monad4<URI>['ap'] = (fab, fa) => pipe(fab, ap(fa))
 const _alt: <S, R, E, A>(
   fa: StateReaderTaskEither<S, R, E, A>,
   that: LazyArg<StateReaderTaskEither<S, R, E, A>>
-) => StateReaderTaskEither<S, R, E, A> = (fa, that) => (s) =>
-  pipe(
-    fa(s),
-    RTE.alt(() => that()(s))
-  )
+) => StateReaderTaskEither<S, R, E, A> = (fa, that) => { throw new Error("STUB"); }
 const _bimap: <S, R, E, A, G, B>(
   fea: StateReaderTaskEither<S, R, E, A>,
   f: (e: E) => G,
   g: (a: A) => B
 ) => StateReaderTaskEither<S, R, G, B> = (fea, f, g) => (s) =>
-  pipe(
-    fea(s),
-    RTE.bimap(f, ([a, s]) => [g(a), s])
-  )
+  { throw new Error("STUB"); }
 const _mapLeft: <S, R, E, A, G>(
   fea: StateReaderTaskEither<S, R, E, A>,
   f: (e: E) => G
-) => StateReaderTaskEither<S, R, G, A> = (fea, f) => (s) => pipe(fea(s), RTE.mapLeft(f))
+) => StateReaderTaskEither<S, R, G, A> = (fea, f) => (s) => { throw new Error("STUB"); }
 
 /**
  * `map` can be used to turn functions `(a: A) => B` into functions `(fa: F<A>) => F<B>` whose argument and return types
@@ -362,7 +352,7 @@ export const bimap: <E, G, A, B>(
   f: (e: E) => G,
   g: (a: A) => B
 ) => <S, R>(fa: StateReaderTaskEither<S, R, E, A>) => StateReaderTaskEither<S, R, G, B> = (f, g) => (fa) =>
-  _bimap(fa, f, g)
+  { throw new Error("STUB"); }
 
 /**
  * Map a function over the third type argument of a bifunctor.
@@ -373,7 +363,7 @@ export const bimap: <E, G, A, B>(
 export const mapLeft: <E, G>(
   f: (e: E) => G
 ) => <S, R, A>(fa: StateReaderTaskEither<S, R, E, A>) => StateReaderTaskEither<S, R, G, A> = (f) => (fa) =>
-  _mapLeft(fa, f)
+  { throw new Error("STUB"); }
 
 /**
  * @since 2.0.0
@@ -465,7 +455,7 @@ export const flatMapTaskEither: {
   <S, R, E1, A, E2, B>(
     self: StateReaderTaskEither<S, R, E1, A>,
     f: (a: A) => TaskEither<E2, B>
-  ): StateReaderTaskEither<S, R, E1 | E2, B> => flatMap(self, (a: A) => fromTaskEitherK(f)<S, R>(a))
+  ): StateReaderTaskEither<S, R, E1 | E2, B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -521,7 +511,7 @@ export const flatMapIOEither: {
   <S, R, E1, A, E2, B>(
     self: StateReaderTaskEither<S, R, E1, A>,
     f: (a: A) => IOEither<E2, B>
-  ): StateReaderTaskEither<S, R, E1 | E2, B> => flatMap(self, (a: A) => fromIOEitherK(f)<S, R>(a))
+  ): StateReaderTaskEither<S, R, E1 | E2, B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -572,7 +562,7 @@ export const flatMapReaderTaskEither: {
   <S, R1, E1, A, R2, E2, B>(
     self: StateReaderTaskEither<S, R1, E1, A>,
     f: (a: A) => ReaderTaskEither<R2, E2, B>
-  ): StateReaderTaskEither<S, R1 & R2, E1 | E2, B> => flatMap(self, (a: A) => fromReaderTaskEitherK(f)<S>(a))
+  ): StateReaderTaskEither<S, R1 & R2, E1 | E2, B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -589,7 +579,7 @@ export const flatMapState: {
   <S, R, E, A, B>(
     self: StateReaderTaskEither<S, R, E, A>,
     f: (a: A) => State<S, B>
-  ): StateReaderTaskEither<S, R, E, B> => flatMap(self, fromStateK(f))
+  ): StateReaderTaskEither<S, R, E, B> => { throw new Error("STUB"); }
 )
 
 /**
@@ -623,11 +613,7 @@ export const flatten: <S, R, E, A>(
 export const altW =
   <S, R2, E2, B>(that: () => StateReaderTaskEither<S, R2, E2, B>) =>
   <R1, E1, A>(fa: StateReaderTaskEither<S, R1, E1, A>): StateReaderTaskEither<S, R1 & R2, E2, A | B> =>
-  (r) =>
-    pipe(
-      fa(r),
-      RTE.altW(() => that()(r))
-    )
+  { throw new Error("STUB"); }
 
 /**
  * Identifies an associative operation on a type constructor. It is similar to `Semigroup`, except that it applies to
@@ -1452,29 +1438,7 @@ export const apSW: <A, N extends string, S, R2, E2, B>(
 export const traverseReadonlyNonEmptyArrayWithIndex =
   <A, S, R, E, B>(f: (index: number, a: A) => StateReaderTaskEither<S, R, E, B>) =>
   (as: ReadonlyNonEmptyArray<A>): StateReaderTaskEither<S, R, E, ReadonlyNonEmptyArray<B>> =>
-  (s) =>
-  (r) =>
-  () =>
-    _.tail(as).reduce<Promise<Either<E, [NonEmptyArray<B>, S]>>>(
-      (acc, a, i) =>
-        acc.then((ebs) =>
-          _.isLeft(ebs)
-            ? acc
-            : f(
-                i + 1,
-                a
-              )(ebs.right[1])(r)().then((eb) => {
-                if (_.isLeft(eb)) {
-                  return eb
-                }
-                const [b, s] = eb.right
-                ebs.right[0].push(b)
-                ebs.right[1] = s
-                return ebs
-              })
-        ),
-      f(0, _.head(as))(s)(r)().then(E.map(([b, s]) => [[b], s]))
-    )
+  { throw new Error("STUB"); }
 
 /**
  * Equivalent to `ReadonlyArray#traverseWithIndex(Applicative)`.
@@ -1486,7 +1450,7 @@ export const traverseReadonlyArrayWithIndex = <A, S, R, E, B>(
   f: (index: number, a: A) => StateReaderTaskEither<S, R, E, B>
 ): ((as: ReadonlyArray<A>) => StateReaderTaskEither<S, R, E, ReadonlyArray<B>>) => {
   const g = traverseReadonlyNonEmptyArrayWithIndex(f)
-  return (as) => (_.isNonEmpty(as) ? g(as) : of(_.emptyReadonlyArray))
+  return (as) => { throw new Error("STUB"); }
 }
 
 /**
@@ -1508,7 +1472,7 @@ export const traverseArrayWithIndex: <S, R, E, A, B>(
 export const traverseArray = <S, R, E, A, B>(
   f: (a: A) => StateReaderTaskEither<S, R, E, B>
 ): ((as: ReadonlyArray<A>) => StateReaderTaskEither<S, R, E, ReadonlyArray<B>>) =>
-  traverseReadonlyArrayWithIndex((_, a) => f(a))
+  traverseReadonlyArrayWithIndex((_, a) => { throw new Error("STUB"); })
 
 /**
  * Equivalent to `ReadonlyArray#sequence(Applicative)`.
@@ -1627,10 +1591,7 @@ export const evalState: <S, R, E, A>(ma: StateReaderTaskEither<S, R, E, A>, s: S
   fsa,
   s
 ) =>
-  pipe(
-    fsa(s),
-    RTE.map(([a]) => a)
-  )
+  { throw new Error("STUB"); }
 
 /**
  * Use [`execute`](#execute) instead
@@ -1644,10 +1605,7 @@ export const execState: <S, R, E, A>(ma: StateReaderTaskEither<S, R, E, A>, s: S
   fsa,
   s
 ) =>
-  pipe(
-    fsa(s),
-    RTE.map(([_, s]) => s)
-  )
+  { throw new Error("STUB"); }
 
 /**
  * @category zone of death

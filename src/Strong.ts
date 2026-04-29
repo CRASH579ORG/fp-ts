@@ -107,7 +107,7 @@ export function split<F>(
   C: Category<F>
 ): <A, B, C, D>(pab: HKT2<F, A, B>, pcd: HKT2<F, C, D>) => HKT2<F, [A, C], [B, D]> {
   return <A, B, C, D>(pab: HKT2<F, A, B>, pcd: HKT2<F, C, D>) =>
-    C.compose(S.second<B, C, D>(pcd), S.first<A, B, C>(pab))
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -148,12 +148,7 @@ export function fanOut<F>(
   S: Strong<F>,
   C: Category<F>
 ): <A, B, C>(pab: HKT2<F, A, B>, pac: HKT2<F, A, C>) => HKT2<F, A, [B, C]> {
-  const splitSC = split(S, C)
-  return <A, B, C>(pab: HKT2<F, A, B>, pac: HKT2<F, A, C>): HKT2<F, A, [B, C]> =>
-    C.compose(
-      splitSC(pab, pac),
-      S.promap<A, A, A, [A, A]>(C.id<A>(), identity, (a) => [a, a])
-    )
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -185,7 +180,7 @@ export function splitStrong<F>(
 export function splitStrong<F>(
   F: Category<F> & Strong<F>
 ): <A, B, C, D>(pab: HKT2<F, A, B>, pcd: HKT2<F, C, D>) => HKT2<F, [A, C], [B, D]> {
-  return split(F, F)
+    throw new Error("STUB");
 }
 
 /**
@@ -213,5 +208,5 @@ export function fanout<F>(
 export function fanout<F>(
   F: Category<F> & Strong<F>
 ): <A, B, C>(pab: HKT2<F, A, B>, pac: HKT2<F, A, C>) => HKT2<F, A, [B, C]> {
-  return fanOut(F, F)
+    throw new Error("STUB");
 }

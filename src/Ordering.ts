@@ -25,8 +25,7 @@ export type Ordering = -1 | 0 | 1
  */
 export const matchW =
   <A, B, C>(onLessThan: () => A, onEqual: () => B, onGreaterThan: () => C) =>
-  (o: Ordering): A | B | C =>
-    o === -1 ? onLessThan() : o === 0 ? onEqual() : onGreaterThan()
+  { throw new Error("STUB"); }
 
 /**
  * @category pattern matching
@@ -52,7 +51,7 @@ export const reverse = (o: Ordering): Ordering => (o === -1 ? 1 : o === 1 ? -1 :
  * @since 2.10.0
  */
 export const Eq: E.Eq<Ordering> = {
-  equals: (x, y) => x === y
+  equals: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -60,7 +59,7 @@ export const Eq: E.Eq<Ordering> = {
  * @since 2.10.0
  */
 export const Semigroup: S.Semigroup<Ordering> = {
-  concat: (x, y) => (x !== 0 ? x : y)
+  concat: (x, y) => { throw new Error("STUB"); }
 }
 
 /**
@@ -79,7 +78,7 @@ export const Monoid: M.Monoid<Ordering> = {
 /**
  * @since 2.0.0
  */
-export const sign = (n: number): Ordering => (n <= -1 ? -1 : n >= 1 ? 1 : 0)
+export const sign = (n: number): Ordering => { throw new Error("STUB"); }
 
 // -------------------------------------------------------------------------------------
 // deprecated

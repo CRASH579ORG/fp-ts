@@ -111,7 +111,7 @@ export function reduce<F, G>(
   F: Foldable<F>,
   G: Foldable<G>
 ): <B, A>(b: B, f: (b: B, a: A) => B) => (fga: HKT<F, HKT<G, A>>) => B {
-  return (b, f) => (fga) => F.reduce(fga, b, (b, ga) => G.reduce(ga, b, f))
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 /**
@@ -132,9 +132,7 @@ export function foldMap<F, G>(
   G: Foldable<G>
 ): <M>(M: Monoid<M>) => <A>(f: (a: A) => M) => (fga: HKT<F, HKT<G, A>>) => M {
   return (M) => {
-    const foldMapF = F.foldMap(M)
-    const foldMapG = G.foldMap(M)
-    return (f) => (fga) => foldMapF(fga, (ga) => foldMapG(ga, f))
+      throw new Error("STUB");
   }
 }
 
@@ -155,7 +153,7 @@ export function reduceRight<F, G>(
   F: Foldable<F>,
   G: Foldable<G>
 ): <B, A>(b: B, f: (a: A, b: B) => B) => (fga: HKT<F, HKT<G, A>>) => B {
-  return (b, f) => (fga) => F.reduceRight(fga, b, (ga, b) => G.reduceRight(ga, b, f))
+  return (b, f) => { throw new Error("STUB"); }
 }
 
 // -------------------------------------------------------------------------------------
@@ -206,7 +204,7 @@ export function reduceM<M, F>(
   M: Monad<M>,
   F: Foldable<F>
 ): <B, A>(b: B, f: (b: B, a: A) => HKT<M, B>) => (fa: HKT<F, A>) => HKT<M, B> {
-  return (b, f) => (fa) => F.reduce(fa, M.of(b), (mb, a) => M.chain(mb, (b) => f(b, a)))
+    throw new Error("STUB");
 }
 
 // TODO: curry in v3
@@ -240,9 +238,7 @@ export function intercalate<M, F>(M: Monoid<M>, F: Foldable<F>): (middle: M, fm:
     readonly acc: M
   }
   return (middle, fm) => {
-    const go = ({ init, acc }: Acc<M>, x: M): Acc<M> =>
-      init ? { init: false, acc: x } : { init: false, acc: M.concat(M.concat(acc, middle), x) }
-    return F.reduce(fm, { init: true, acc: M.empty }, go).acc
+      throw new Error("STUB");
   }
 }
 
@@ -271,10 +267,7 @@ export function toReadonlyArray<F extends URIS>(F: Foldable1<F>): <A>(fa: Kind<F
 export function toReadonlyArray<F>(F: Foldable<F>): <A>(fa: HKT<F, A>) => ReadonlyArray<A>
 export function toReadonlyArray<F>(F: Foldable<F>): <A>(fa: HKT<F, A>) => ReadonlyArray<A> {
   return <A>(fa: HKT<F, A>) =>
-    F.reduce(fa, [], (acc: Array<A>, a) => {
-      acc.push(a)
-      return acc
-    })
+    { throw new Error("STUB"); }
 }
 
 /**
@@ -317,9 +310,7 @@ export function traverse_<M, F>(
   M: Applicative<M>,
   F: Foldable<F>
 ): <A, B>(fa: HKT<F, A>, f: (a: A) => HKT<M, B>) => HKT<M, void> {
-  const applyFirst = <B>(mu: HKT<M, void>, mb: HKT<M, B>): HKT<M, void> => M.ap(M.map(mu, constant), mb)
-  const mu: HKT<M, void> = M.of(undefined)
-  return (fa, f) => F.reduce(fa, mu, (mu, a) => applyFirst(mu, f(a)))
+    throw new Error("STUB");
 }
 
 // -------------------------------------------------------------------------------------
@@ -366,7 +357,7 @@ export function foldM<M, F>(
   M: Monad<M>,
   F: Foldable<F>
 ): <A, B>(fa: HKT<F, A>, b: B, f: (b: B, a: A) => HKT<M, B>) => HKT<M, B> {
-  return (fa, b, f) => F.reduce(fa, M.of(b), (mb, a) => M.chain(mb, (b) => f(b, a)))
+    throw new Error("STUB");
 }
 
 /**
@@ -517,15 +508,5 @@ export function getFoldableComposition<F extends URIS, G extends URIS>(
 export function getFoldableComposition<F, G>(F: Foldable<F>, G: Foldable<G>): FoldableComposition<F, G>
 /** @deprecated */
 export function getFoldableComposition<F, G>(F: Foldable<F>, G: Foldable<G>): FoldableComposition<F, G> {
-  const _reduce = reduce(F, G)
-  const _foldMap = foldMap(F, G)
-  const _reduceRight = reduceRight(F, G)
-  return {
-    reduce: (fga, b, f) => pipe(fga, _reduce(b, f)),
-    foldMap: (M) => {
-      const foldMapM = _foldMap(M)
-      return (fga, f) => pipe(fga, foldMapM(f))
-    },
-    reduceRight: (fga, b, f) => pipe(fga, _reduceRight(b, f))
-  }
+    throw new Error("STUB");
 }
